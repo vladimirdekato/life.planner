@@ -226,6 +226,96 @@ ul.cl li{padding:2px 0;gap:8px;font-size:12px;border-bottom:0}
 .cloud-dot{width:7px;height:7px;border-radius:50%;background:#8FA02E;display:inline-block}
 @media(max-width:560px){.cloudbar{gap:4px}.cloudbar button{padding:7px;font-size:11px}}
 
+
+/* Адаптация мобильной версии */
+@media (max-width: 760px) {
+  .wrap { padding: 12px 12px 32px; }
+  nav { display:flex; flex-wrap:wrap; gap:9px; margin-bottom:12px; }
+  .logo { margin: 3px 4px 3px 2px; }
+  .tabs { order:3; flex:1 0 100%; width:100%; justify-content:space-between; gap:2px; padding:4px; border-radius:15px; }
+  .tab { flex:1 1 auto; min-width:0; padding:9px 7px; font-size:13px; }
+  .themebtn { margin-left:auto; padding:8px 11px; font-size:12px; }
+  .cloudbar { order:4; flex:1 0 100%; margin:0; justify-content:flex-end; flex-wrap:wrap; white-space:normal; }
+  .card { border-radius:20px; padding:16px; }
+  .hero { grid-template-columns:minmax(0,1fr) auto; gap:12px; padding:17px; }
+  .hero > div:first-child { min-width:0; }
+  .big { font-size:clamp(34px,9vw,48px); overflow-wrap:anywhere; }
+  .hero .ring { width:82px; height:82px; }
+  .hero .ring b { font-size:21px; }
+  .mini { grid-column:1 / -1; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .mini .row { min-width:0; }
+  .weekbar { gap:7px; font-size:13px; }
+  .strip { gap:5px; }
+  .d { min-width:0; padding:8px 1px; border-radius:12px; }
+  .d .n { width:25px; height:25px; }
+  .grid, .two, .mood-grid { grid-template-columns:minmax(0,1fr); }
+  .tiles { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .tile { min-width:0; padding:13px; }
+  .tile b, .sum { overflow-wrap:anywhere; }
+  .f { align-items:stretch; }
+  .f input[type=text] { flex:1 1 100%; }
+  .f input[type=number] { flex:1 1 90px; width:auto !important; }
+  .f select { flex:1 1 100px; }
+  .f .go { min-height:40px; }
+  .cal { gap:4px; }
+  .cell { min-width:0; min-height:54px; padding:6px 4px; border-radius:10px; font-size:13px; }
+  .cell small { font-size:10px; }
+  .hab { padding:13px 12px; }
+  .hab .ch { flex-wrap:wrap; gap:7px; }
+  .hab .ch .addh { margin:0 0 0 auto; }
+  .hab .scroll { width:100%; max-width:100%; overflow-x:auto; overscroll-behavior-x:contain; }
+  .hab table { width:max-content; min-width:100%; }
+  .hab .sk2 { min-width:145px; width:145px; }
+  .hab .dh { min-width:25px; }
+  .hab .th-st { min-width:48px; }
+  .chk { padding:13px; }
+  .chk .ch { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .chk .ch > span:first-child { flex:1 0 auto; }
+  .chk .ch > span:last-child { order:2; margin-left:auto; }
+  .chk .ch .add { order:3; flex:1 0 100%; width:100%; }
+  ul.cl { grid-template-columns:minmax(0,1fr); }
+  ul.cl li { font-size:14px; padding:6px 0; }
+  .chk .t { font-size:14px; }
+  .mood-grid .card { min-width:0; padding:12px; }
+  .mgrid { grid-template-columns:20px repeat(12,minmax(0,1fr)); gap:2px; }
+  .mc { height:clamp(17px,4.7vw,22px); border-radius:3px; }
+  .mh, .dn { font-size:10px; }
+  .leg { gap:5px; }
+  .lg { font-size:11px; padding:5px 7px; }
+  .weekbar > span { min-width:0; }
+  .bars { gap:6px; }
+  .authscreen { padding:14px; }
+  .authcard { padding:21px; border-radius:20px; }
+}
+
+@media (max-width: 390px) {
+  .wrap { padding-left:9px; padding-right:9px; }
+  .tab { padding:8px 4px; font-size:12px; }
+  .themebtn { padding:7px 8px; font-size:11px; }
+  .cloudbar { font-size:10px; }
+  .card { padding:13px; border-radius:18px; }
+  .hero { padding:14px; }
+  .hero .ring { width:72px; height:72px; }
+  .hero .ring b { font-size:18px; }
+  .focus { font-size:13px; gap:6px; }
+  .focus input { font-size:14px; }
+  .mini { gap:8px; font-size:12px; }
+  .d { font-size:10px; }
+  .d .n { width:22px; height:22px; }
+  .tiles { gap:7px; }
+  .tile { padding:11px; }
+  .tile b { font-size:clamp(23px,7vw,31px) !important; }
+  .hab .sk2 { min-width:128px; width:128px; }
+  .hab .dh { min-width:23px; }
+  .hab .hb { width:16px; height:16px; }
+  .mgrid { grid-template-columns:18px repeat(12,minmax(0,1fr)); }
+  .mc { font-size:9px; }
+  .mt { padding:7px 9px; }
+  .mt > span:first-child { min-width:0; overflow-wrap:anywhere; }
+  .er { flex-wrap:wrap; }
+  .er input[type=text]:first-child { flex:1 1 calc(100% - 42px); }
+}
+
 </style>
 </head>
 <body>
