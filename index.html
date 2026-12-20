@@ -18,8 +18,7 @@ button{cursor:pointer}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .wrap{max-width:1120px;margin:0 auto;padding:16px 14px 48px}
 nav{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.logo{width:38px;height:20px;border-radius:12px;border:2px solid var(--ink);position:relative;flex:none;transform:rotate(-35deg)}
-.logo::after{content:"";position:absolute;right:-5px;top:-7px;width:13px;height:13px;border-radius:50%;background:var(--red)}
+.logo{width:38px;height:38px;min-width:38px;border:0;border-radius:12px;background:transparent;color:var(--ink);display:grid;place-items:center;flex:none;font-size:30px;line-height:1;padding:0;cursor:pointer}.logo:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .tabs{display:flex;gap:2px;background:var(--card);border-radius:20px;padding:4px;overflow-x:auto}
 .tab{border:0;background:none;padding:8px 16px;border-radius:16px;white-space:nowrap;color:var(--mut);font-weight:500}
 .tab[aria-current=page]{background:var(--ink);color:var(--on)}
@@ -316,6 +315,56 @@ ul.cl li{padding:2px 0;gap:8px;font-size:12px;border-bottom:0}
   .er input[type=text]:first-child { flex:1 1 calc(100% - 42px); }
 }
 
+
+
+/* Дополнительная коррекция мобильного интерфейса */
+@media (max-width: 760px) {
+  html, body { width:100%; max-width:100%; overflow-x:hidden; }
+  #plannerwrap, .wrap, #view { width:100%; max-width:100%; min-width:0; }
+  nav {
+    display:grid !important;
+    grid-template-columns:38px minmax(0,1fr) auto auto;
+    align-items:center;
+    gap:10px;
+    width:100%;
+  }
+  nav > .logo { grid-column:1; grid-row:1; }
+  nav > .themebtn { grid-column:2; grid-row:1; justify-self:end; margin:0; width:42px; height:42px; padding:0; border-radius:14px; font-size:23px; display:grid; place-items:center; }
+  nav > .cloudbar { display:contents; }
+  nav > .cloudbar > span { grid-column:1 / -1; grid-row:3; font-size:11px; padding-left:3px; }
+  nav > .cloudbar > button:nth-of-type(1) { grid-column:3; grid-row:1; }
+  nav > .cloudbar > button:nth-of-type(2) { grid-column:4; grid-row:1; }
+  nav > .tabs {
+    grid-column:1 / -1; grid-row:2;
+    display:flex; width:100%; min-width:0; max-width:100%;
+    overflow-x:auto; justify-content:stretch;
+  }
+  nav > .tabs .tab { flex:1 1 0; min-width:0; white-space:normal; }
+  nav > .cloudbar { width:100%; min-width:0; margin:0; }
+  .card, .hero, .chk, .hab, .mood-grid, .tiles, .two, .grid { min-width:0; max-width:100%; }
+  .hero { width:100%; grid-template-columns:minmax(0,1fr) 72px; }
+  .hero > div:first-child { min-width:0; }
+  .hero .ring { width:72px; height:72px; max-width:100%; }
+  .focus { min-width:0; width:100%; }
+  .focus input { min-width:0; width:1px; }
+  .mini { width:100%; min-width:0; }
+  .mini .row { width:100%; min-width:0; grid-template-columns:minmax(0,1fr) auto; }
+  .mini .row > .bar { width:100%; min-width:0; max-width:100%; }
+  .weekbar { min-width:0; max-width:100%; }
+  .strip { width:100%; min-width:0; }
+  .d { min-width:0; }
+  .hab .scroll { display:block; width:100%; max-width:100%; overflow-x:auto; }
+  .hab table { width:max-content; }
+}
+@media (max-width: 390px) {
+  nav { grid-template-columns:32px minmax(0,1fr) auto auto; gap:7px; }
+  .hero { grid-template-columns:minmax(0,1fr) 64px; gap:8px; }
+  .hero .ring { width:64px; height:64px; }
+  .big { font-size:clamp(30px,8.5vw,40px); }
+  .cloudbar button { padding:7px 8px; font-size:11px; }
+  nav > .logo { width:32px; min-width:32px; height:36px; font-size:27px; }
+}
+
 </style>
 </head>
 <body>
@@ -337,7 +386,7 @@ ul.cl li{padding:2px 0;gap:8px;font-size:12px;border-bottom:0}
   </section>
 </div>
 <div class="wrap" id="plannerwrap" style="display:none">
-  <nav><span class="logo" aria-hidden="true"></span><div class="tabs" id="tabs" role="navigation"></div><button class="themebtn" id="theme" type="button"></button></nav>
+  <nav><button class="logo" id="logo" type="button" aria-label="Изменить логотип" title="Изменить логотип">◉</button><div class="tabs" id="tabs" role="navigation"></div><button class="themebtn" id="theme" type="button"></button></nav>
   <div id="view"></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -653,8 +702,11 @@ window.addEventListener('hashchange',function(){fromHash();render()});
 var TK='life-planner-theme',root=document.documentElement;
 try{var tv=localStorage.getItem(TK);if(tv==='light'||tv==='dark')root.setAttribute('data-theme',tv)}catch(e){}
 function curTheme(){var t=root.getAttribute('data-theme');if(t)return t;return(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}
-function themeLabel(){document.getElementById('theme').textContent=curTheme()==='dark'?'☀ Светлая тема':'☾ Тёмная тема'}
+function themeLabel(){var b=document.getElementById('theme'),dark=curTheme()==='dark',mobile=window.matchMedia&&window.matchMedia('(max-width: 760px)').matches;b.textContent=mobile?(dark?'☀':'☾'):(dark?'☀ Светлая тема':'☾ Тёмная тема');b.title=dark?'Светлая тема':'Тёмная тема';b.setAttribute('aria-label',b.title)}
 document.getElementById('theme').addEventListener('click',function(){var t=curTheme()==='dark'?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem(TK,t)}catch(e){}themeLabel()});
+window.addEventListener('resize',themeLabel);
+var LOGO_KEY='life-planner-logo';var logoButton=document.getElementById('logo');try{logoButton.textContent=localStorage.getItem(LOGO_KEY)||'◉'}catch(e){logoButton.textContent='◉'}
+logoButton.addEventListener('click',function(){var value=window.prompt('Введите любой символ или эмодзи для логотипа:',logoButton.textContent);if(value===null)return;value=value.trim();if(!value)return;value=Array.from(value).slice(0,4).join('');logoButton.textContent=value;try{localStorage.setItem(LOGO_KEY,value)}catch(e){}});
 fromHash();
 
 // Облачная авторизация и синхронизация
