@@ -214,13 +214,43 @@ ul.cl li{padding:2px 0;gap:8px;font-size:12px;border-bottom:0}
 .prow{display:flex;gap:6px;align-items:center;margin-bottom:5px}
 .prow input[type=text]{flex:1;min-width:0;background:var(--bg);border:0;border-radius:8px;padding:5px 9px;font-size:13px}
 .wide{display:block;width:100%;border:0;background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:12px;margin-top:6px;text-align:left}
+
+.authscreen{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--bg)}
+.authcard{width:min(440px,100%);background:var(--card);border-radius:24px;padding:26px;box-shadow:0 12px 40px rgba(0,0,0,.08)}
+.authcard h1{font-size:30px;letter-spacing:-.04em;margin:0 0 8px}.authcard p{color:var(--mut);font-size:14px;margin:0 0 18px}
+.authcard label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px}
+.authcard input{display:block;width:100%;border:0;background:var(--bg);border-radius:11px;padding:12px;color:var(--ink)}
+.authactions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.authactions button{border:0;border-radius:11px;padding:10px 14px;background:var(--ink);color:var(--on);font-weight:700}.authactions button.secondary{background:var(--bg);color:var(--ink)}
+.authmsg{font-size:13px;color:var(--mut);margin-top:12px;min-height:18px}.authmsg.err{color:var(--red)}
+.cloudbar{display:flex;align-items:center;gap:8px;margin-left:8px;font-size:11px;color:var(--mut);white-space:nowrap}.cloudbar button{border:0;border-radius:10px;background:var(--card);color:var(--ink);padding:7px 9px;font-size:12px}
+.cloud-dot{width:7px;height:7px;border-radius:50%;background:#8FA02E;display:inline-block}
+@media(max-width:560px){.cloudbar{gap:4px}.cloudbar button{padding:7px;font-size:11px}}
+
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="authscreen" id="authscreen">
+  <section class="authcard">
+    <h1>Порядок в голове</h1>
+    <p>Личный планер с облачным сохранением. Войди, чтобы открыть свои данные на любом устройстве.</p>
+    <form id="authform">
+      <label for="auth-email">Электронная почта</label>
+      <input id="auth-email" type="email" autocomplete="email" required placeholder="you@example.com">
+      <label for="auth-password">Пароль</label>
+      <input id="auth-password" type="password" autocomplete="current-password" minlength="6" required placeholder="Не менее 6 символов">
+      <div class="authactions">
+        <button type="submit" id="loginbtn">Войти</button>
+        <button type="button" class="secondary" id="signupbtn">Создать аккаунт</button>
+      </div>
+    </form>
+    <div class="authmsg" id="authmsg" role="status"></div>
+  </section>
+</div>
+<div class="wrap" id="plannerwrap" style="display:none">
   <nav><span class="logo" aria-hidden="true"></span><div class="tabs" id="tabs" role="navigation"></div><button class="themebtn" id="theme" type="button"></button></nav>
   <div id="view"></div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
 var DN=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
@@ -235,7 +265,23 @@ function oldH(p){return p.habits&&p.habits.length&&typeof p.habits[0]==='string'
 function migH(p){if(!p.habits)return DH.slice();if(oldH(p)){var o=[];p.habits.forEach(function(n,i){if(n.trim())o.push({id:'h'+i,name:n})});return o}return p.habits}
 function migL(p){var l=p.hlog||{};if(!oldH(p))return l;var r={};for(var k in l)r[k]=l[k].map(function(i){return 'h'+i});return r}
 function migM(p){var m=p.mood||{};['rating','health','anx'].forEach(function(k){m[k]=m[k]||{}});return m}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var cloudClient=null,cloudUser=null,cloudReady=false,cloudTimer=null,cloudChannel=null,lastCloudUpdatedAt='',loadingUserId=null;
+function setCloudStatus(message,isError){var n=document.getElementById('cloudstatus');if(n){n.textContent=message;n.style.color=isError?'var(--red)':'var(--mut)'}}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(!cloudReady||!cloudUser||!cloudClient)return;
+  clearTimeout(cloudTimer);
+  setCloudStatus('Сохранение…');
+  cloudTimer=setTimeout(async function(){
+    cloudTimer=null;
+    try{
+      var now=new Date().toISOString();
+      var res=await cloudClient.from('planner_data').upsert({user_id:cloudUser.id,data:S,updated_at:now},{onConflict:'user_id'});
+      if(res.error)throw res.error;
+      lastCloudUpdatedAt=now;setCloudStatus('Синхронизировано');
+    }catch(e){console.error(e);setCloudStatus('Ошибка синхронизации',true)}
+  },500);
+}
 function pad(n){return n<10?'0'+n:''+n}
 function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
 function mon(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-(x.getDay()+6)%7);return x}
@@ -519,7 +565,78 @@ try{var tv=localStorage.getItem(TK);if(tv==='light'||tv==='dark')root.setAttribu
 function curTheme(){var t=root.getAttribute('data-theme');if(t)return t;return(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}
 function themeLabel(){document.getElementById('theme').textContent=curTheme()==='dark'?'☀ Светлая тема':'☾ Тёмная тема'}
 document.getElementById('theme').addEventListener('click',function(){var t=curTheme()==='dark'?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem(TK,t)}catch(e){}themeLabel()});
-fromHash();render();
+fromHash();
+
+// Облачная авторизация и синхронизация
+var SUPABASE_URL='https://nrghhqfwlcsdzpiiozqw.supabase.co';
+var SUPABASE_PUBLISHABLE_KEY='sb_publishable_Yz_KG0sct_ncYsOjeKg_cA_c4JVSdZi';
+var authScreen=document.getElementById('authscreen'),plannerWrap=document.getElementById('plannerwrap'),authMsg=document.getElementById('authmsg');
+function authMessage(msg,isError){authMsg.textContent=msg;authMsg.className='authmsg'+(isError?' err':'')}
+function normalizeState(p){
+  p=p||{};
+  return {tasks:p.tasks||{},focus:p.focus||{},money:p.money||[],habits:migH(p),hlog:migL(p),mood:migM(p),mdefs:p.mdefs||defMood(),palettes:p.palettes||defPal(),palActive:p.palActive||'std',custom:p.custom||[],daily:p.daily||[],dchk:p.dchk||{}};
+}
+function setAppVisible(on){authScreen.style.display=on?'none':'grid';plannerWrap.style.display=on?'block':'none'}
+function addAccountBar(){
+  var nav=document.querySelector('nav');if(document.getElementById('cloudbar'))return;
+  var bar=document.createElement('div');bar.className='cloudbar';bar.id='cloudbar';
+  var status=document.createElement('span');status.id='cloudstatus';status.innerHTML='<i class="cloud-dot"></i> Облако подключено';bar.appendChild(status);
+  var backup=document.createElement('button');backup.type='button';backup.textContent='Экспорт';backup.title='Скачать резервную копию';backup.addEventListener('click',function(){
+    var blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='life-planner-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);
+  });bar.appendChild(backup);
+  var signout=document.createElement('button');signout.type='button';signout.textContent='Выйти';signout.addEventListener('click',async function(){await cloudClient.auth.signOut();});bar.appendChild(signout);nav.appendChild(bar);
+}
+async function loadCloudForUser(user){
+  if(loadingUserId===user.id)return;
+  loadingUserId=user.id;
+  cloudUser=user;cloudReady=false;setAppVisible(false);authMessage('Загружаю данные из облака…');
+  try{
+    var result=await cloudClient.from('planner_data').select('data,updated_at').eq('user_id',user.id).maybeSingle();
+    if(result.error)throw result.error;
+    if(result.data&&result.data.data){S=normalizeState(result.data.data);lastCloudUpdatedAt=result.data.updated_at||'';try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+    else{
+      // Первый вход: переносим локальную копию в облако, если она есть.
+      S=normalizeState(S);
+      var stamp=new Date().toISOString();
+      var put=await cloudClient.from('planner_data').upsert({user_id:user.id,data:S,updated_at:stamp},{onConflict:'user_id'});
+      if(put.error)throw put.error;lastCloudUpdatedAt=stamp;
+    }
+    cloudReady=true;loadingUserId=null;setAppVisible(true);addAccountBar();render();setCloudStatus('Синхронизировано');
+    if(cloudChannel){await cloudClient.removeChannel(cloudChannel);cloudChannel=null}
+    cloudChannel=cloudClient.channel('planner-sync-'+user.id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'planner_data',filter:'user_id=eq.'+user.id},function(payload){
+      var row=payload.new;if(!row||!row.data||!row.updated_at||row.updated_at===lastCloudUpdatedAt)return;
+      // Обновления с другого устройства применяем только когда нет ожидающей записи.
+      if(cloudTimer)return;
+      S=normalizeState(row.data);lastCloudUpdatedAt=row.updated_at;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render();setCloudStatus('Обновлено с другого устройства');
+    }).subscribe();
+  }catch(e){console.error(e);loadingUserId=null;cloudReady=false;setAppVisible(false);authMessage('Не удалось загрузить данные: '+(e.message||'ошибка подключения'),true)}
+}
+async function handleLogin(e){
+  e.preventDefault();var email=document.getElementById('auth-email').value.trim(),password=document.getElementById('auth-password').value;
+  authMessage('Проверяю данные…');
+  var r=await cloudClient.auth.signInWithPassword({email:email,password:password});
+  if(r.error){authMessage(r.error.message==='Invalid login credentials'?'Неверная почта или пароль':r.error.message,true);return}
+  authMessage('Вход выполнен. Загружаю планер…');
+}
+document.getElementById('authform').addEventListener('submit',handleLogin);
+document.getElementById('signupbtn').addEventListener('click',async function(){
+  var email=document.getElementById('auth-email').value.trim(),password=document.getElementById('auth-password').value;
+  if(!email||password.length<6){authMessage('Укажи почту и пароль не короче 6 символов.',true);return}
+  authMessage('Создаю аккаунт…');
+  var r=await cloudClient.auth.signUp({email:email,password:password,options:{emailRedirectTo:SUPABASE_URL?location.origin+location.pathname:location.href}});
+  if(r.error){authMessage(r.error.message,true);return}
+  if(r.data.session){authMessage('Аккаунт создан. Открываю планер…')}
+  else{authMessage('Аккаунт создан. Проверь почту и перейди по ссылке подтверждения, затем вернись сюда и войди.')}
+});
+if(!window.supabase||!window.supabase.createClient){authMessage('Не загрузилась библиотека подключения. Проверь интернет и обнови страницу.',true)}
+else{
+  cloudClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+  cloudClient.auth.onAuthStateChange(function(event,session){
+    if(session&&session.user){if(!cloudUser||cloudUser.id!==session.user.id||!cloudReady)loadCloudForUser(session.user)}
+    else{cloudReady=false;cloudUser=null;loadingUserId=null;setAppVisible(false);if(event==='SIGNED_OUT')authMessage('Ты вышел из планера. Войди снова, чтобы продолжить.')}
+  });
+  cloudClient.auth.getSession().then(function(r){if(r.data&&r.data.session)loadCloudForUser(r.data.session.user);else setAppVisible(false)}).catch(function(e){authMessage('Ошибка авторизации: '+e.message,true)});
+}
 })();
 </script>
 </body>
