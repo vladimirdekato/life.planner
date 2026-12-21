@@ -5,7 +5,6 @@
 <title>Порядок в голове</title>
 <meta name="claude:search" content="Личный планер на русском языке с вкладками: сегодня (с трекером привычек), календарь, состояние (рейтинг дня, здоровье, тревожность по дням года), деньги и итоги. Крупный заголовок дня, кольцо прогресса, полоса недели и карточки дел по категориям (работа, спорт, забота). Светлый спокойный дизайн с красным акцентом. Данные хранятся в браузере.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
 <style>
 :root{--bg:#ECEBE8;--card:#F7F6F4;--ink:#171717;--mut:#8A8984;--line:#DAD8D3;--red:#D8342B;--olive:#8FA02E;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--card:#1C1C1C;--ink:#F1F0EC;--mut:#8D8C87;--line:#2D2D2D;--red:#EE5A4F;--olive:#B2C44A;--on:#121212;color-scheme:dark}}
@@ -16,16 +15,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Onest",system-u
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.wrap{max-width:1120px;margin:0 auto;padding:16px 14px 48px}
+.wrap{max-width:1320px;margin:0 auto;padding:18px 20px 48px}
 nav{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.logo{width:38px;height:38px;min-width:38px;border:0;border-radius:12px;background:transparent;color:var(--ink);display:grid;place-items:center;flex:none;font-size:30px;line-height:1;padding:0;cursor:pointer}.logo:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .tabs{display:flex;gap:2px;background:var(--card);border-radius:20px;padding:4px;overflow-x:auto}
 .tab{border:0;background:none;padding:8px 16px;border-radius:16px;white-space:nowrap;color:var(--mut);font-weight:500}
 .tab[aria-current=page]{background:var(--ink);color:var(--on)}
 .card{background:var(--card);border-radius:26px;padding:20px}
 .hero{display:grid;grid-template-columns:1fr auto minmax(180px,260px);gap:20px;align-items:center;padding:26px}
 .pill{display:inline-block;background:var(--ink);color:var(--on);border-radius:12px;padding:3px 12px;font-size:13px;font-weight:500}
-.big{font-size:clamp(52px,10vw,104px);font-weight:700;letter-spacing:-.04em;line-height:1;margin:14px 0 12px}
+.big{font-size:clamp(44px,8vw,82px);font-weight:700;letter-spacing:-.04em;line-height:1;margin:14px 0 12px}
 .focus{display:flex;gap:10px;align-items:center;color:var(--mut);font-size:15px}
 .focus input{border:0;background:none;color:var(--ink);font-size:16px;flex:1;min-width:0;padding:4px 0;border-bottom:1px dashed var(--line)}
 .ring{position:relative;width:140px;height:140px}
@@ -50,8 +48,8 @@ nav{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .ch span{font-weight:500}.sub{color:var(--mut);font-size:13px;margin:6px 0 10px}
 ul{list-style:none;margin:0 0 12px;padding:0}
 li{display:flex;align-items:center;gap:10px;padding:7px 0}
-.cb{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);background:none;flex:none;display:grid;place-items:center;color:var(--on);font-size:12px;padding:0}
-.cb[aria-checked=true]{background:var(--red);border-color:var(--red)}
+.cb{width:22px;height:22px;border-radius:5px;border:1.7px solid var(--line);background:none;flex:none;display:inline-grid;place-items:center;color:var(--on);font-size:12px;line-height:1;padding:0;text-align:center}
+.cb[aria-checked=true]{background:var(--olive);border-color:var(--olive)}
 .t{flex:1;min-width:0;overflow-wrap:anywhere}.t small{display:block;color:var(--mut);font-size:12px}
 li.done .t{color:var(--mut);text-decoration:line-through}
 .x{border:0;background:none;color:var(--mut);font-size:18px;padding:0 4px}.x:hover{color:var(--red)}
@@ -93,7 +91,7 @@ th,td{padding:3px 2px;text-align:center;white-space:nowrap}
 .dh.we,.dh.we b{color:var(--red)}
 .th-st{min-width:58px;padding:0 6px}
 .hn{width:100%;border:0;background:var(--bg);border-radius:10px;padding:6px 10px}
-.hb{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);background:none;padding:0;color:var(--on);font-size:12px;line-height:1}
+.hb{width:22px;height:22px;border-radius:5px;border:1.7px solid var(--mut);background:transparent;padding:0;color:var(--on);font-family:Arial,sans-serif;font-size:12px;font-weight:700;line-height:1;text-align:center;display:inline-grid;place-items:center;vertical-align:middle;transition:background .15s,border-color .15s}
 .hb[aria-checked=true]{background:var(--olive);border-color:var(--olive)}
 .hb:disabled{opacity:.35;cursor:default}
 .st{padding:0 8px;font-variant-numeric:tabular-nums}
@@ -113,7 +111,7 @@ li .t .bar{margin-top:6px}
 .hab .sk{min-width:20px;font-size:11px}
 .hab .sk2{left:20px;min-width:150px;padding-right:6px}
 .hab .hn{font-size:12px;padding:2px 8px;border-radius:7px}
-.hab .hb{width:17px;height:17px;border-radius:5px;border-width:1.5px;font-size:10px}
+.hab .hb{width:17px;height:17px;border-radius:4px;border-width:1.5px;font-size:10px}
 .hab .st{padding:0 5px}
 .hab .cur{background:var(--bg)}
 .hab .foot td{color:var(--mut);border-top:1px solid var(--line)}
@@ -230,7 +228,6 @@ ul.cl li{padding:2px 0;gap:8px;font-size:12px;border-bottom:0}
 @media (max-width: 760px) {
   .wrap { padding: 12px 12px 32px; }
   nav { display:flex; flex-wrap:wrap; gap:9px; margin-bottom:12px; }
-  .logo { margin: 3px 4px 3px 2px; }
   .tabs { order:3; flex:1 0 100%; width:100%; justify-content:space-between; gap:2px; padding:4px; border-radius:15px; }
   .tab { flex:1 1 auto; min-width:0; padding:9px 7px; font-size:13px; }
   .themebtn { margin-left:auto; padding:8px 11px; font-size:12px; }
@@ -296,8 +293,6 @@ ul.cl li{padding:2px 0;gap:8px;font-size:12px;border-bottom:0}
   .hero { padding:14px; }
   .hero .ring { width:72px; height:72px; }
   .hero .ring b { font-size:18px; }
-  .focus { font-size:13px; gap:6px; }
-  .focus input { font-size:14px; }
   .mini { gap:8px; font-size:12px; }
   .d { font-size:10px; }
   .d .n { width:22px; height:22px; }
@@ -306,7 +301,7 @@ ul.cl li{padding:2px 0;gap:8px;font-size:12px;border-bottom:0}
   .tile b { font-size:clamp(23px,7vw,31px) !important; }
   .hab .sk2 { min-width:128px; width:128px; }
   .hab .dh { min-width:23px; }
-  .hab .hb { width:16px; height:16px; }
+  .hab .hb { width:16px; height:16px; border-radius:4px; }
   .mgrid { grid-template-columns:18px repeat(12,minmax(0,1fr)); }
   .mc { font-size:9px; }
   .mt { padding:7px 9px; }
@@ -323,17 +318,16 @@ ul.cl li{padding:2px 0;gap:8px;font-size:12px;border-bottom:0}
   #plannerwrap, .wrap, #view { width:100%; max-width:100%; min-width:0; }
   nav {
     display:grid !important;
-    grid-template-columns:38px minmax(0,1fr) auto auto;
+    grid-template-columns:minmax(0,1fr) auto auto;
     align-items:center;
     gap:10px;
     width:100%;
   }
-  nav > .logo { grid-column:1; grid-row:1; }
-  nav > .themebtn { grid-column:2; grid-row:1; justify-self:end; margin:0; width:42px; height:42px; padding:0; border-radius:14px; font-size:23px; display:grid; place-items:center; }
+  nav > .themebtn { grid-column:1; grid-row:1; justify-self:end; margin:0; width:42px; height:42px; padding:0; border-radius:14px; font-size:23px; display:grid; place-items:center; }
   nav > .cloudbar { display:contents; }
   nav > .cloudbar > span { grid-column:1 / -1; grid-row:3; font-size:11px; padding-left:3px; }
-  nav > .cloudbar > button:nth-of-type(1) { grid-column:3; grid-row:1; }
-  nav > .cloudbar > button:nth-of-type(2) { grid-column:4; grid-row:1; }
+  nav > .cloudbar > button:nth-of-type(1) { grid-column:2; grid-row:1; }
+  nav > .cloudbar > button:nth-of-type(2) { grid-column:3; grid-row:1; }
   nav > .tabs {
     grid-column:1 / -1; grid-row:2;
     display:flex; width:100%; min-width:0; max-width:100%;
@@ -345,8 +339,6 @@ ul.cl li{padding:2px 0;gap:8px;font-size:12px;border-bottom:0}
   .hero { width:100%; grid-template-columns:minmax(0,1fr) 72px; }
   .hero > div:first-child { min-width:0; }
   .hero .ring { width:72px; height:72px; max-width:100%; }
-  .focus { min-width:0; width:100%; }
-  .focus input { min-width:0; width:1px; }
   .mini { width:100%; min-width:0; }
   .mini .row { width:100%; min-width:0; grid-template-columns:minmax(0,1fr) auto; }
   .mini .row > .bar { width:100%; min-width:0; max-width:100%; }
@@ -357,14 +349,770 @@ ul.cl li{padding:2px 0;gap:8px;font-size:12px;border-bottom:0}
   .hab table { width:max-content; }
 }
 @media (max-width: 390px) {
-  nav { grid-template-columns:32px minmax(0,1fr) auto auto; gap:7px; }
+  nav { grid-template-columns:minmax(0,1fr) auto auto; gap:7px; }
   .hero { grid-template-columns:minmax(0,1fr) 64px; gap:8px; }
   .hero .ring { width:64px; height:64px; }
-  .big { font-size:clamp(30px,8.5vw,40px); }
+  .big { font-size:clamp(28px,7.5vw,36px); }
   .cloudbar button { padding:7px 8px; font-size:11px; }
-  nav > .logo { width:32px; min-width:32px; height:36px; font-size:27px; }
 }
 
+
+/* Планы: недельные и месячные отметки */
+.plan-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.plan-period{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:14px}
+.plan-table-wrap{overflow-x:auto;max-width:100%;padding-bottom:6px}
+.plan-table{width:100%;min-width:560px;border-collapse:separate;border-spacing:0;font-size:13px}
+.plan-table th,.plan-table td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:center}
+.plan-table th{color:var(--mut);font-weight:500;background:var(--bg)}
+.plan-table th:first-child,.plan-table td:first-child{text-align:left;position:sticky;left:0;background:var(--card);z-index:1;min-width:220px}
+.plan-table input[type=text]{width:100%;min-width:140px;border:0;background:var(--bg);border-radius:9px;padding:8px 10px;color:var(--ink)}
+.plan-check{width:21px;height:21px;appearance:none;border:1.7px solid var(--mut);border-radius:5px;background:transparent;vertical-align:middle;cursor:pointer;position:relative;display:inline-grid;place-items:center;padding:0;transition:background .15s,border-color .15s}
+.plan-check:checked{background:var(--olive);border-color:var(--olive)}
+.plan-check:checked:after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:var(--on);font-family:Arial,sans-serif;font-size:13px;font-weight:700;line-height:1;text-align:center}
+.plan-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;color:var(--mut);font-size:12px}
+.plan-foot .chip{font-variant-numeric:tabular-nums}
+.plan-add{border:0;background:var(--ink);color:var(--on);border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600}
+.plan-remove{border:0;background:none;color:var(--mut);font-size:18px;padding:2px 6px}
+.plan-remove:hover{color:var(--red)}
+@media(max-width:560px){.plan-head{align-items:flex-start}.plan-table{min-width:500px}.plan-table th:first-child,.plan-table td:first-child{min-width:180px}.plan-period{font-size:13px}}
+
+
+/* Задачи — недельный список в редакционной стилистике */
+.task-view{color:var(--ink)}
+.task-month-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:8px 0 28px}
+.task-month-head h2{font-size:clamp(30px,5vw,48px);margin:0}
+.task-nav{display:flex;align-items:center;gap:8px}
+.task-nav .arr{width:auto;min-width:34px;padding:0 12px}
+.task-today{font-size:12px;border-radius:18px}
+.task-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:16px;align-items:stretch}
+.task-day{min-width:0;min-height:360px;display:flex;flex-direction:column;padding:0 2px 12px;border-bottom:1px solid var(--line)}
+.task-day-head{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:0 1px 9px;border-bottom:2px solid var(--ink);font-size:14px;margin-bottom:8px}
+.task-day-head b{font-size:14px}.task-day-head span{color:var(--mut)}
+.task-day.is-today .task-day-head{color:var(--red);border-color:var(--red)}
+.task-day-list{flex:1;min-width:0}
+.task-empty{min-height:150px}
+.task-row{display:flex;align-items:center;gap:8px;min-width:0;padding:8px 2px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.35}
+.task-name{flex:1;min-width:0;overflow-wrap:anywhere}
+.task-row.done .task-name{color:var(--mut);text-decoration:line-through}
+.task-check{width:21px;height:21px;flex:none;border:1.7px solid var(--ink);border-radius:50%;background:transparent;color:var(--ink);display:grid;place-items:center;padding:0;font-size:13px;font-weight:700;line-height:1;opacity:0;visibility:hidden;transition:opacity .15s ease,background .15s ease;cursor:pointer}
+.task-row:hover .task-check,.task-row:focus-within .task-check,.task-check[aria-pressed=true]{opacity:1;visibility:visible}
+.task-check[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:var(--on)}
+@media (hover:none){.task-check{opacity:1;visibility:visible}}
+.task-del{border:0;background:none;color:var(--mut);font-size:17px;padding:0 2px;opacity:.65}
+.task-add{display:flex;gap:5px;margin-top:8px}
+.task-add input{flex:1 1 auto;min-width:0;width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 3px;font-size:14px}
+.task-add-btn{width:27px;height:27px;flex:none;border:0;border-radius:50%;background:var(--bg);color:var(--ink);font-size:18px;line-height:1}
+.task-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px;width:100%}
+.task-group{min-width:0;width:100%;border-top:1px solid var(--line)}
+.task-group-title{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.task-group-title h3{font-size:15px;margin:0;color:var(--mut)}
+.task-collapse{border:0;background:none;color:var(--mut);font-size:20px;line-height:1;padding:0 5px}
+.task-group-content{display:block}.task-group.collapsed .task-group-content{display:none}.task-group.collapsed .task-collapse{transform:rotate(180deg)}
+.task-group .task-row{font-size:13px;padding:9px 3px}
+@media(max-width:760px){
+ .task-month-head{align-items:flex-start;margin:8px 0 22px}.task-month-head h2{font-size:32px}.task-nav{gap:5px}.task-nav .arr{min-width:30px;padding:0 9px}
+ .task-days{grid-template-columns:1fr;gap:20px}
+ .task-day{min-height:0;padding:0 2px 16px}
+ .task-day-head{font-size:17px;padding:0 1px 10px;margin-bottom:0;border-bottom-width:2px}
+ .task-day-head b{font-size:17px}.task-day-head span{font-size:16px}
+ .task-empty{min-height:42px}
+ .task-row{font-size:15px;padding:11px 3px;gap:10px}
+ .task-check{width:24px;height:24px;font-size:14px}
+ .task-add{margin-top:7px}.task-add input{font-size:14px;padding:8px 2px}
+ .task-groups{grid-template-columns:1fr;gap:24px;margin-top:30px;width:100%}
+ .task-group-title h3{font-size:17px}.task-group .task-row{font-size:15px;padding:12px 3px}
+}
+
+
+/* Typography balance: clearer content, quieter headings */
+h2{font-size:clamp(27px,3.5vw,36px);letter-spacing:-.035em;margin:5px 0 14px;line-height:1.08}
+.big{font-size:clamp(32px,4.2vw,40px);letter-spacing:-.035em;line-height:1.05;margin:8px 0}
+.card{font-size:15px}
+.ch{font-size:17px}
+.sub,.empty{font-size:14px}
+ul li{font-size:14px}
+.t{font-size:14px}
+.add input,.f input,.f select{font-size:14px}
+.task-month-head{margin-bottom:22px}
+.task-month-head h2{font-size:clamp(27px,3.5vw,36px)}
+.task-day-head,.task-day-head b{font-size:15px}
+.task-row,.task-group .task-row{font-size:15px;line-height:1.45;padding:10px 3px}
+.task-add input{font-size:14px}
+.task-group-title h3{font-size:16px}
+/* Habit tracker labels and controls should remain comfortably readable */
+.hab table{font-size:13px}
+.hab .hn{font-size:13px;padding:4px 8px}
+.hab .hb{width:19px;height:19px;font-size:11px}
+.crow{font-size:13px}
+@media(max-width:760px){
+  h2{font-size:clamp(26px,5.5vw,31px);margin-bottom:12px}
+  .big{font-size:clamp(29px,6vw,34px)}
+  .ch,.chk .ch,.hab .ch{font-size:17px}
+  ul.cl li,.chk .t,.t{font-size:15px}
+  .task-month-head h2{font-size:29px}
+  .task-day-head,.task-day-head b{font-size:16px}
+  .task-day-head span{font-size:15px}
+  .task-row,.task-group .task-row{font-size:16px;padding:12px 3px;line-height:1.45}
+  .task-group-title h3{font-size:17px}
+  .task-check{width:24px;height:24px}
+  .hab .hn{font-size:14px;padding:5px 8px}
+  .hab .hb{width:20px;height:20px}
+}
+@media(max-width:390px){
+  h2{font-size:26px}
+  .big{font-size:29px}
+  .task-row,.task-group .task-row{font-size:15px}
+}
+
+
+/* Kanban tasks */
+.kanban-view{width:100%;max-width:none}
+.kanban-head{align-items:center;margin:8px 0 20px}
+.kanban-head h2{font-size:clamp(24px,2.4vw,32px);margin:0}
+.kanban-add-column{border:0;border-radius:12px;background:var(--ink);color:var(--on);padding:10px 15px;font-weight:600;white-space:nowrap}
+.kanban-grid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);grid-template-columns:none;gap:14px;align-items:start;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 2px 12px;scroll-snap-type:x proximity}
+.kanban-column{min-width:0;background:var(--card);border-radius:18px;padding:14px}
+.kanban-column-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.kanban-column-title{border:0;background:none;color:var(--ink);font-size:17px;font-weight:600;line-height:1.3;font-family:inherit;text-align:left;padding:2px 0;flex:1;min-width:0;cursor:pointer}
+.kanban-count{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.kanban-column-menu,.kanban-task-menu{border:0;background:none;color:var(--mut);font-size:21px;line-height:1;padding:2px 5px}
+.kanban-column-items{display:grid;gap:9px}
+.kanban-task{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:11px 12px;min-width:0}
+.kanban-task-main{display:flex;align-items:flex-start;gap:9px;min-width:0}
+.kanban-check,.kanban-sub-check{width:21px;height:21px;flex:none;border:1.6px solid var(--mut);border-radius:50%;background:transparent;color:var(--on);display:grid;place-items:center;padding:0;font-size:13px;font-weight:700;line-height:1}
+.kanban-check[aria-pressed=true],.kanban-sub-check[aria-pressed=true]{background:var(--olive);border-color:var(--olive)}
+.kanban-task-name,.kanban-sub-name{border:0;background:none;color:var(--ink);padding:0;text-align:left;min-width:0;flex:1;font-size:16px;font-weight:500;line-height:1.45;font-family:inherit;overflow-wrap:anywhere;cursor:pointer}
+.kanban-task.is-done .kanban-task-name,.kanban-subtask.is-done .kanban-sub-name{color:var(--mut);text-decoration:line-through}
+.kanban-sub-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:9px 0 0 30px;color:var(--mut);font-size:12px}
+.kanban-sub-add{border:0;background:none;color:var(--mut);font-size:12px;padding:2px 0}
+.kanban-subtasks{display:grid;gap:7px;margin:9px 0 0 30px;padding-top:8px;border-top:1px solid var(--line)}
+.kanban-subtask{display:flex;align-items:flex-start;gap:7px;min-width:0}
+.kanban-sub-check{width:17px;height:17px;font-size:11px}
+.kanban-sub-name{font-size:14px;line-height:1.35}
+.kanban-sub-del{border:0;background:none;color:var(--mut);font-size:16px;padding:0 2px}
+.kanban-add-task{display:flex;gap:8px;align-items:center;margin:0 0 16px;padding:10px;background:var(--card);border-radius:14px}
+.kanban-add-task input{flex:1;min-width:0;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:11px 12px;font-size:15px}
+.kanban-add-task select{max-width:230px;min-width:150px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:10px;font-size:14px}
+.kanban-add-task-btn{border:0;border-radius:10px;background:var(--ink);color:var(--on);padding:0 18px;height:42px;font-size:15px;font-weight:600;white-space:nowrap}
+.kanban-task{cursor:grab;touch-action:pan-y}
+.kanban-drag-handle{border:0;background:none;color:var(--mut);font-size:20px;line-height:1;padding:0 4px;cursor:grab;touch-action:none;flex:none}
+.kanban-task:active{cursor:grabbing}
+.kanban-task.is-dragging{opacity:.42;outline:2px dashed var(--red);outline-offset:2px}
+.kanban-column.is-drop-target{outline:2px dashed var(--red);outline-offset:3px;background:color-mix(in srgb,var(--card) 88%,var(--red) 12%)}
+.kanban-drag-hint{color:var(--mut);font-size:12px;margin:0 0 10px}
+@media(max-width:1050px){.kanban-grid{grid-auto-columns:minmax(260px, min(42vw, 340px))}}
+@media(max-width:600px){.kanban-head{margin:8px 0 14px}.kanban-head h2{font-size:25px}.kanban-add-column{padding:9px 11px;font-size:13px}.kanban-grid{grid-auto-columns:minmax(82vw,82vw);gap:12px}.kanban-column{padding:13px;border-radius:15px}.kanban-column-title{font-size:17px}.kanban-task-name{font-size:16px}.kanban-sub-name{font-size:14px}.kanban-add-task{flex-wrap:wrap}.kanban-add-task input{flex-basis:100%}.kanban-add-task select{flex:1;max-width:none;min-width:0}.kanban-add-task-btn{flex:none}.kanban-drag-hint{font-size:11px}}
+
+
+/* Единая типографическая система: эталон — «Сегодня» и «Состояние» */
+:root{
+  --type-page-title:clamp(27px,3.5vw,36px);
+  --type-section-title:17px;
+  --type-body:14px;
+  --type-body-mobile:15px;
+  --type-secondary:13px;
+}
+body{font-family:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+/* Заголовки страниц */
+h2,.task-month-head h2,.kanban-head h2{
+  font-family:inherit;
+  font-size:var(--type-page-title);
+  font-weight:700;
+  letter-spacing:-.035em;
+  line-height:1.08;
+}
+/* Заголовки карточек и блоков */
+.ch,.hab .ch,.chk .ch{font-family:inherit;font-size:var(--type-section-title);font-weight:700;line-height:1.3}
+.mt{font-family:inherit;font-size:var(--type-section-title);font-weight:700;line-height:1.3}
+.task-day-head,.task-day-head b{font-family:inherit;font-size:14px;font-weight:700;line-height:1.35}
+.task-group-title h3{font-family:inherit;font-size:16px;font-weight:700;line-height:1.35}
+.kanban-column-title{font-family:inherit;font-size:16px;font-weight:600;line-height:1.35}
+/* Основной текст — одинаковый масштаб во всех разделах */
+.task-row,.task-group .task-row{font-family:inherit;font-size:var(--type-body);font-weight:400;line-height:1.45}
+.kanban-task-name{font-family:inherit;font-size:15px;font-weight:400;line-height:1.45}
+.kanban-sub-name{font-family:inherit;font-size:13px;font-weight:400;line-height:1.4}
+.plan-table{font-family:inherit;font-size:14px}
+.plan-table input[type=text]{font-family:inherit;font-size:14px}
+.plan-period,.plan-foot{font-family:inherit;font-size:13px}
+.kanban-add-task input,.kanban-add-task select{font-family:inherit;font-size:14px}
+.kanban-count,.kanban-drag-hint,.kanban-sub-head,.kanban-sub-add{font-family:inherit;font-size:12px}
+/* Служебные подписи остаются визуально тише основного текста */
+.task-today,.task-nav,.task-del,.task-collapse{font-family:inherit}
+@media(max-width:760px){
+  h2,.task-month-head h2,.kanban-head h2{font-size:clamp(26px,5.5vw,31px)}
+  .task-day-head,.task-day-head b{font-size:15px}
+  .task-row,.task-group .task-row{font-size:var(--type-body-mobile);line-height:1.45}
+  .kanban-task-name{font-size:15px}
+  .kanban-sub-name{font-size:14px}
+  .task-group-title h3{font-size:16px}
+  .plan-table{font-size:14px}
+}
+@media(max-width:390px){
+  .task-row,.task-group .task-row{font-size:14px}
+  .kanban-task-name{font-size:14px}
+}
+
+
+/* Настройки доски задач — встроенные панели, без browser prompt */
+.kanban-inline-form,.kanban-column-add,.kanban-sub-form,.kanban-edit-row{display:flex;gap:7px;align-items:center;min-width:0}
+.kanban-inline-form{background:var(--card);border-radius:14px;padding:10px;margin:0 0 14px}
+.kanban-inline-form input,.kanban-column-add input,.kanban-sub-form input,.kanban-edit-row input,.kanban-subtask input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);padding:9px 10px;font:inherit;font-size:14px}
+.kanban-inline-primary,.kanban-column-add-btn,.kanban-sub-save,.kanban-sub-confirm{border:0;border-radius:9px;background:var(--ink);color:var(--on);padding:8px 11px;font:inherit;font-size:13px;font-weight:600;white-space:nowrap}
+.kanban-inline-cancel{border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--ink);padding:7px 10px;font:inherit;font-size:13px}
+.kanban-column-add{margin:0 0 12px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.kanban-column-add input{background:transparent;border:0;border-radius:0;border-bottom:1px solid var(--line);padding:8px 2px}
+.kanban-column-add-btn{width:32px;height:32px;padding:0;font-size:20px;line-height:1}
+.kanban-column-title{display:block;cursor:default}
+.kanban-column-title-input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:7px;font:inherit;font-size:16px}
+.kanban-settings{display:flex;flex-wrap:wrap;gap:7px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px;margin:0 0 10px}
+.kanban-settings-title{width:100%;font-size:12px;color:var(--mut);font-weight:600}
+.kanban-settings-action{border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:7px 9px;font:inherit;font-size:13px}
+.kanban-settings-action.danger,.danger{color:var(--red)}.danger-bg{background:var(--red);color:#fff}
+.kanban-confirm-text{width:100%;margin:0;color:var(--mut);font-size:12px}
+.kanban-sub-form{margin:8px 0 0 30px}
+.kanban-edit-row{flex:1;flex-wrap:wrap}
+@media(max-width:600px){.kanban-inline-form{flex-wrap:wrap}.kanban-inline-form input{flex-basis:100%}.kanban-column-add{margin-bottom:10px}.kanban-sub-form{margin-left:24px}.kanban-edit-row input{flex-basis:100%}}
+
+
+/* Общая система верстки: единые поля, поверхности, заголовки и элементы управления */
+:root{--ui-radius:20px;--ui-gap:14px;--ui-control-radius:11px}
+.wrap{width:min(100%,1360px);padding-left:clamp(12px,2vw,24px);padding-right:clamp(12px,2vw,24px)}
+#view{min-width:0;width:100%}
+#view>section.card,#view>.card{border-radius:var(--ui-radius)}
+#view h2{font-size:var(--type-page-title);line-height:1.12;margin:6px 0 14px}
+#view .ch,#view .task-group-title h3{font-size:var(--type-section-title);line-height:1.35}
+#view input:not([type=checkbox]):not([type=color]),#view select{font-family:inherit}
+#view button{font-family:inherit}
+#view .plan-table-wrap,#view .scroll{border-radius:12px}
+#view .kanban-column{scroll-snap-align:start;border:1px solid var(--line);border-radius:var(--ui-radius);padding:16px}
+#view .kanban-column-head{min-height:28px}
+#view .kanban-column-items{gap:10px}
+#view .kanban-task{border-radius:12px}
+#view .kanban-grid::-webkit-scrollbar{height:8px}
+#view .kanban-grid::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+@media(max-width:760px){.wrap{padding-top:12px;padding-bottom:30px}#view>section.card,#view>.card{border-radius:18px}#view .kanban-column{padding:14px}}
+
+
+/* Фокусировка */
+.focus-period-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:6px 0 18px}
+.focus-period-head h2{margin:0}
+.focus-period-nav{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:14px}
+.focus-today{border:0;border-radius:10px;background:var(--card);color:var(--ink);padding:7px 12px;font:inherit;font-size:13px}
+.focus-card{margin-bottom:12px;padding:18px 20px}
+.focus-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+.focus-card-head .ch{margin:0}
+.focus-period-label{font-size:13px;color:var(--mut);white-space:nowrap}
+.focus-check-list{display:grid;gap:2px;min-height:54px}
+.focus-check-row{display:flex;align-items:center;gap:11px;padding:9px 2px;border-bottom:1px solid var(--line)}
+.focus-check{appearance:none;width:21px;height:21px;flex:none;margin:0;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);display:grid;place-items:center;cursor:pointer}
+.focus-check:checked{background:var(--olive);border-color:var(--olive)}
+.focus-check:checked:after{content:'✓';color:var(--on);font-size:13px;font-weight:700}
+.focus-check-text{flex:1;min-width:0;font-size:15px;overflow-wrap:anywhere}
+.focus-check-row.is-done .focus-check-text{color:var(--mut);text-decoration:line-through}
+.focus-delete{border:0;background:transparent;color:var(--mut);font-size:19px;padding:2px 6px;opacity:.65}
+.focus-delete:hover{color:var(--red);opacity:1}
+.focus-empty{padding:12px 2px;color:var(--mut);font-size:14px}
+.focus-add{display:flex;gap:8px;margin-top:12px}
+.focus-add input{flex:1;min-width:0;border:0;border-radius:10px;background:var(--bg);color:var(--ink);padding:11px 13px;font:inherit;font-size:14px}
+.focus-add-btn{width:40px;height:40px;flex:none;border:0;border-radius:11px;background:var(--ink);color:var(--on);font-size:22px;line-height:1}
+.focus-check:focus-visible,.focus-add input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.focus-card-foot{display:flex;justify-content:space-between;gap:10px;margin-top:7px;color:var(--mut);font-size:12px}
+@media(max-width:760px){.focus-period-head{align-items:flex-start}.focus-period-nav{width:100%;justify-content:flex-start}.focus-card{padding:15px}.focus-card-head{align-items:flex-start;flex-direction:column;gap:3px}.focus-check-text{font-size:15px}.focus-add input{font-size:15px}}
+
+
+/* Вкладка «Сегодня»: чек-лист занимает левую половину, справа резервируем пустое пространство; привычки идут ниже на всю ширину */
+.today-check-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch;margin-bottom:12px}
+.today-check-col{min-width:0}
+.today-check-col>.card{height:100%;margin-bottom:0}
+.today-empty-col{min-height:180px}
+@media(max-width:760px){
+  .today-check-grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .today-empty-col{display:none}
+}
+
+
+/* Привычки фиксированы на текущем календарном месяце */
+.habit-month-label{font-weight:600;white-space:nowrap}
+.hab .dh{cursor:default}
+
+
+/* Гармоничная шапка трекера привычек */
+.hab .ch{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex-wrap:wrap;
+  gap:10px 18px;
+  margin-bottom:12px;
+  font-size:17px;
+  line-height:1.3;
+}
+.hab .ch > span:first-child{
+  flex:none;
+  color:var(--ink);
+  font-weight:700;
+}
+.hab .ch .habit-month-nav{
+  display:flex;
+  align-items:center;
+  gap:3px;
+  margin:0 0 0 auto;
+  padding:2px;
+  border-radius:12px;
+  background:var(--bg);
+}
+.hab .habit-month-label{
+  min-width:116px;
+  padding:0 5px;
+  text-align:center;
+  color:var(--ink);
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:-.01em;
+}
+.hab .ch .habit-month-arrow{
+  display:grid;
+  place-items:center;
+  width:29px;
+  height:29px;
+  padding:0;
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  color:var(--mut);
+  font-size:21px;
+  font-weight:400;
+  line-height:1;
+  transition:background .15s,color .15s;
+}
+.hab .ch .habit-month-arrow:hover{
+  background:var(--card);
+  color:var(--ink);
+}
+.hab .ch .habit-month-today{
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  color:var(--mut);
+  padding:6px 9px;
+  font-size:12px;
+  font-weight:500;
+  transition:background .15s,color .15s;
+}
+.hab .ch .habit-month-today:hover{
+  background:var(--card);
+  color:var(--ink);
+}
+.hab .ch .addh{
+  flex:none;
+  margin:0 0 0 2px;
+  padding:7px 12px;
+  border:0;
+  border-radius:10px;
+  background:var(--bg);
+  color:var(--ink);
+  font-size:12px;
+  font-weight:600;
+  line-height:1.2;
+  transition:background .15s;
+}
+.hab .ch .addh:hover{background:var(--line);outline:0}
+.hab .scroll{border-radius:12px}
+.hab table{border-spacing:0 2px}
+.hab .dh{padding-bottom:5px;color:var(--mut)}
+.hab .dh b{font-size:12px;font-weight:600;color:var(--ink)}
+.hab .dh.we,.hab .dh.we b{color:var(--red)}
+.hab .hb{
+  border:1.4px solid var(--line);
+  border-radius:6px;
+  background:transparent;
+  transition:background .15s,border-color .15s,transform .15s;
+}
+.hab .hb:hover:not(:disabled){border-color:var(--mut)}
+.hab .hb[aria-checked=true]{border-color:var(--olive);background:var(--olive)}
+.hab .sk,.hab .sk2,.hab .lab{background:var(--card)}
+.hab .hn{background:var(--bg);border:1px solid transparent;transition:border-color .15s}
+.hab .hn:focus{border-color:var(--line);outline:0}
+.hab .foot td{border-top:1px solid var(--line)}
+@media(max-width:760px){
+  .hab .ch{gap:9px 10px}
+  .hab .ch > span:first-child{width:100%}
+  .hab .ch .habit-month-nav{margin:0 auto 0 0}
+  .hab .ch .addh{margin:0 0 0 auto}
+}
+@media(max-width:390px){
+  .hab .ch{gap:8px}
+  .hab .habit-month-label{min-width:105px;font-size:13px}
+  .hab .ch .habit-month-today{padding:5px 7px}
+}
+
+
+/* фокусировка в стиле таблицы: бежевые шапки, оливковые чекбоксы */
+.fc{--fc-head:#DDD3BF;--fc-cell:#FBFAF3;--fc-line:#1B1B1B;--fc-edge:#E8E4D2;--fc-cb:#6B6A1F;--fc-pink:#E2C4BD;--fc-pink2:#D9A39E;--fc-brown:#8A735F;--fc-ink:#1B1B1B;--fc-mut:#8E897B;--fc-font:'Oswald','Arial Narrow',Impact,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fc{--fc-head:#3A352B;--fc-cell:#1D1C19;--fc-line:#6E6959;--fc-edge:#2E2C26;--fc-cb:#B8B64A;--fc-pink:#8A6962;--fc-pink2:#B98984;--fc-brown:#C2A98F;--fc-ink:#EFEBDD;--fc-mut:#9B9686}}
+:root[data-theme="dark"] .fc{--fc-head:#3A352B;--fc-cell:#1D1C19;--fc-line:#6E6959;--fc-edge:#2E2C26;--fc-cb:#B8B64A;--fc-pink:#8A6962;--fc-pink2:#B98984;--fc-brown:#C2A98F;--fc-ink:#EFEBDD;--fc-mut:#9B9686}
+.fc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.fc-head h2{margin:0}
+.fc-nav{display:flex;align-items:center;gap:8px}
+.fc-range{border:0;background:var(--card);color:var(--ink);border-radius:12px;padding:8px 16px;font:inherit;cursor:pointer}
+.fc-top{display:grid;grid-template-columns:minmax(280px,.95fr) 3fr;gap:16px;align-items:stretch}
+.fc-card{background:var(--fc-cell);border:1px solid var(--fc-edge);border-radius:18px;padding:14px 16px;color:var(--fc-ink);min-width:0}
+.fc-title{font-family:var(--fc-font);font-weight:600;font-size:22px;text-transform:uppercase;letter-spacing:.01em;margin:0 0 8px;text-align:center}
+.fc-chartcard .fc-title{text-align:left;color:var(--fc-mut);text-transform:none;font-weight:500}
+.fc-seg{display:flex;justify-content:center;gap:4px;margin-bottom:8px}
+.fc-seg button{border:1px solid var(--fc-line);background:none;color:var(--fc-ink);border-radius:8px;padding:2px 12px;font-size:12px}
+.fc-seg button[aria-pressed=true]{background:var(--fc-head)}
+.fc-sub{margin-top:8px;font-size:12px;color:var(--fc-mut);text-align:center}
+.fc-tbl{width:100%;border-collapse:collapse;border:1px solid var(--fc-line);table-layout:fixed;background:var(--fc-cell)}
+.fc-tbl th{background:var(--fc-head);color:var(--fc-ink);font-family:var(--fc-font);font-weight:500;text-transform:uppercase;font-size:15px;padding:5px 4px;border-bottom:1px solid var(--fc-line)}
+.fc-tbl td{border-bottom:1px solid var(--fc-line);height:32px;padding:0;color:var(--fc-ink)}
+.fc-tbl td.fcc{width:34px;text-align:center;border-right:1px solid var(--fc-line)}
+.fc-cb{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:0;border:2px solid var(--fc-cb);border-radius:4px;background:none;cursor:pointer;vertical-align:middle;position:relative}
+.fc-cb:checked{background:var(--fc-cb)}
+.fc-cb:checked::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:var(--fc-cell);font-size:13px;line-height:1}
+.fc-cb:disabled{opacity:.5;cursor:default}
+.fc-in{display:block;width:100%;height:31px;border:0;background:transparent;color:var(--fc-ink);font:inherit;font-size:14px;padding:0 8px;min-width:0}
+.fc-in::placeholder{font-style:italic;color:var(--fc-mut)}
+.fc-tbl tr.done .fc-in{text-decoration:line-through;color:var(--fc-mut)}
+.fc-tbl tr.ft td{background:var(--fc-head);font-family:var(--fc-font);font-size:14px;height:30px}
+.fc-tbl td.num{text-align:center;border-right:1px solid var(--fc-line)}
+.fl{display:flex;align-items:center;gap:8px;padding:0 6px}
+.fbar{flex:1;height:14px;min-width:0}.fbar i{display:block;height:100%}
+.fc-ok i{background:var(--fc-cb)}.fc-rest i{background:var(--fc-pink2)}
+.fc-scroll{overflow-x:auto;margin-top:16px;padding-bottom:6px}
+.fc-donuts,.fc-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;min-width:1150px}
+.fc-donuts{margin-bottom:10px}
+.fc-dn{text-align:center;color:var(--ink);font-size:14px;font-family:var(--fc-font)}
+.fc-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--fc-pink);margin-right:6px;vertical-align:-1px}
+.fc-ring{position:relative;width:min(100%,180px);margin:8px auto 0}
+.fc-ring svg{display:block;width:100%;height:auto}
+.fc-ring .c{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;font-weight:500;color:var(--ink)}
+.fc-dn-bg{stroke:var(--fc-pink)}.fc-dn-bg.empty{stroke:var(--line)}.fc-dn-done{stroke:var(--fc-cb)}
+.fc-today th{background:var(--fc-pink)}
+.fc-legend{display:flex;justify-content:center;gap:20px;font-size:13px;margin:2px 0 6px}
+.fc-lsq{color:var(--fc-pink)}.fc-lst{color:var(--fc-brown)}
+.fc-chart svg{width:100%;height:auto;display:block}
+.fc-gl{stroke:var(--fc-edge);stroke-width:1}
+.fc-ax{fill:var(--fc-ink);font-size:13px;font-family:var(--fc-font)}.fc-xl{font-size:12px}
+.fc-area{fill:var(--fc-pink);opacity:.2}
+.fc-set{fill:none;stroke:var(--fc-pink);stroke-width:2.5}.fc-done{fill:none;stroke:var(--fc-brown);stroke-width:2.5}
+.fc-sq{fill:var(--fc-pink)}.fc-star{fill:var(--fc-brown);font-size:16px}
+@media (max-width:900px){.fc-top{grid-template-columns:1fr}}
+
+/* ===== auto-compact ===== */
+.wrap{padding:14px 16px 37px}
+.tabs{border-radius:12px}
+.tab{padding:8px 12px;border-radius:12px}
+.card{border-radius:14px;padding:16px}
+.hero{gap:16px;padding:20px}
+.pill{font-size:12.5px}
+.big{font-size:24px}
+.focus{font-size:13.5px}
+.focus input{font-size:14px}
+.ring b{font-size:23px}
+.mini{font-size:13px}
+.weekbar{font-size:13px}
+.d{border-radius:12px}
+.ch{font-size:15px}
+.sub{font-size:12.5px}
+.x{font-size:15px}
+.go{padding:0 11px}
+.empty{font-size:13px}
+h2{font-size:24px}
+.cell{min-height:51px}
+.tile b{font-size:28px}
+.tile span{font-size:12.5px}
+.sum{font-size:24px}
+@media (max-width:760px){.ring b{font-size:18px}
+.cell{min-height:40px}}
+table{font-size:12.5px}
+.dh b{font-size:12.5px}
+.wk{border-radius:12px;padding:11px}
+.wk b{font-size:23px}
+.hab{padding:11px 12px}
+.hab .ch{font-size:14px}
+.hab .ch span:last-child{font-size:12.5px}
+.hero{padding:12px 16px;gap:11px}
+.big{font-size:24px}
+.hero .ring b{font-size:17px}
+.themebtn{border-radius:12px;padding:8px 11px}
+.chk{padding:11px 12px}
+.chk .ch{font-size:14px}
+.chk .ch span:last-child{font-size:12.5px}
+@media (max-width:560px){.themebtn{font-size:12.5px}}
+.chk{padding:11px 12px}
+.chk .x{font-size:13.5px}
+.chk .go{font-size:13.5px}
+.hab td .x{font-size:13.5px}
+.mood-grid .card{padding:11px}
+.gear{font-size:12.5px}
+.addb{padding:6px 11px}
+.er input[type=text]{font-size:12.5px}
+.pop{font-size:12.5px}
+.rst{font-size:12.5px}
+.ps{font-size:12.5px}
+.ps.plus{font-size:13.5px}
+.ps.rm{font-size:13px}
+.pen{font-size:13px}
+.hexrow input{font-size:12.5px}
+.prow input[type=text]{font-size:12.5px}
+.authscreen{padding:16px}
+.authcard{border-radius:14px;padding:20px}
+.authcard h1{font-size:21px}
+.authcard p{font-size:13px}
+.authcard label{font-size:12.5px}
+.authactions button{padding:10px 11px}
+.authmsg{font-size:12.5px}
+@media (max-width: 760px){.wrap{padding:12px 12px 25px}
+.tab{font-size:12.5px}
+.card{border-radius:12px;padding:12px}
+.hero{padding:13px}
+.big{font-size:24px}
+.hero .ring b{font-size:16.5px}
+.weekbar{font-size:12.5px}
+.f .go{min-height:32px}
+.cell{min-height:43px;font-size:12.5px}
+ul.cl li{font-size:13px}
+.chk .t{font-size:13px}
+.authscreen{padding:11px}
+.authcard{padding:16px;border-radius:12px}}
+@media (max-width: 390px){.card{border-radius:12px}
+.hero{padding:11px}
+.hero .ring b{font-size:15px}}
+@media (max-width: 760px){nav > .themebtn{font-size:17.5px}}
+@media (max-width: 390px){.big{font-size:24px}}
+.plan-period{font-size:13px}
+.plan-table{font-size:12.5px}
+.plan-check:checked:after{font-size:12.5px}
+.plan-add{font-size:12.5px}
+.plan-remove{font-size:15px}
+@media(max-width:560px){.plan-period{font-size:12.5px}}
+.task-month-head{gap:11px}
+.task-month-head h2{font-size:24px}
+.task-today{border-radius:12px}
+.task-days{gap:12px}
+.task-day{min-height:288px}
+.task-day-head{font-size:13px}
+.task-day-head b{font-size:13px}
+.task-empty{min-height:120px}
+.task-row{font-size:12.5px}
+.task-check{font-size:12.5px}
+.task-del{font-size:14.5px}
+.task-add input{font-size:13px}
+.task-add-btn{font-size:15px}
+.task-groups{gap:19px}
+.task-group-title h3{font-size:13.5px}
+.task-collapse{font-size:16px}
+.task-group .task-row{font-size:12.5px}
+@media(max-width:760px){.task-month-head h2{font-size:22px}
+.task-days{gap:16px}
+.task-day{padding:0 2px 12px}
+.task-day-head{font-size:14.5px}
+.task-day-head b{font-size:14.5px}
+.task-day-head span{font-size:14px}
+.task-empty{min-height:34px}
+.task-row{font-size:13.5px}
+.task-check{font-size:13px}
+.task-add input{font-size:13px}
+.task-groups{gap:19px}
+.task-group-title h3{font-size:14.5px}
+.task-group .task-row{font-size:13.5px}}
+h2{font-size:24px}
+.big{font-size:24px}
+.card{font-size:13.5px}
+.ch{font-size:14.5px}
+.sub,.empty{font-size:13px}
+ul li{font-size:13px}
+.t{font-size:13px}
+.add input,.f input,.f select{font-size:13px}
+.task-month-head h2{font-size:24px}
+.task-day-head,.task-day-head b{font-size:13.5px}
+.task-row,.task-group .task-row{font-size:13.5px}
+.task-add input{font-size:13px}
+.task-group-title h3{font-size:14px}
+.hab table{font-size:12.5px}
+.hab .hn{font-size:12.5px}
+.crow{font-size:12.5px}
+@media(max-width:760px){h2{font-size:21.5px}
+.big{font-size:23px}
+.ch,.chk .ch,.hab .ch{font-size:14.5px}
+ul.cl li,.chk .t,.t{font-size:13.5px}
+.task-month-head h2{font-size:20.5px}
+.task-day-head,.task-day-head b{font-size:14px}
+.task-day-head span{font-size:13.5px}
+.task-row,.task-group .task-row{font-size:14px}
+.task-group-title h3{font-size:14.5px}
+.hab .hn{font-size:13px}}
+@media(max-width:390px){h2{font-size:19px}
+.big{font-size:20.5px}
+.task-row,.task-group .task-row{font-size:13.5px}}
+.kanban-head h2{font-size:22px}
+.kanban-add-column{padding:10px 12px}
+.kanban-grid{gap:11px}
+.kanban-column{border-radius:12px;padding:11px}
+.kanban-column-title{font-size:14.5px}
+.kanban-count{font-size:12.5px}
+.kanban-column-menu,.kanban-task-menu{font-size:16.5px}
+.kanban-check,.kanban-sub-check{font-size:12.5px}
+.kanban-task-name,.kanban-sub-name{font-size:14px}
+.kanban-sub-name{font-size:13px}
+.kanban-sub-del{font-size:14px}
+.kanban-add-task input{font-size:13.5px}
+.kanban-add-task select{font-size:13px}
+.kanban-add-task-btn{padding:0 14px;font-size:13.5px}
+.kanban-drag-handle{font-size:16px}
+@media(max-width:600px){.kanban-head h2{font-size:18.5px}
+.kanban-add-column{font-size:12.5px}
+.kanban-column-title{font-size:14.5px}
+.kanban-task-name{font-size:14px}
+.kanban-sub-name{font-size:13px}}
+.task-day-head,.task-day-head b{font-size:13px}
+.task-group-title h3{font-size:14px}
+.kanban-column-title{font-size:14px}
+.kanban-task-name{font-size:13.5px}
+.kanban-sub-name{font-size:12.5px}
+.plan-table{font-size:13px}
+.plan-table input[type=text]{font-size:13px}
+.plan-period,.plan-foot{font-size:12.5px}
+.kanban-add-task input,.kanban-add-task select{font-size:13px}
+@media(max-width:760px){h2,.task-month-head h2,.kanban-head h2{font-size:21.5px}
+.task-day-head,.task-day-head b{font-size:13.5px}
+.kanban-task-name{font-size:13.5px}
+.kanban-sub-name{font-size:13px}
+.task-group-title h3{font-size:14px}
+.plan-table{font-size:13px}}
+@media(max-width:390px){.task-row,.task-group .task-row{font-size:13px}
+.kanban-task-name{font-size:13px}}
+.kanban-inline-form input,.kanban-column-add input,.kanban-sub-form input,.kanban-edit-row input,.kanban-subtask input{font-size:13px}
+.kanban-inline-primary,.kanban-column-add-btn,.kanban-sub-save,.kanban-sub-confirm{font-size:12.5px}
+.kanban-inline-cancel{font-size:12.5px}
+.kanban-column-add-btn{font-size:16px}
+.kanban-column-title-input{font-size:14px}
+.kanban-settings-action{font-size:12.5px}
+#view .kanban-column{padding:12px}
+@media(max-width:760px){#view>section.card,#view>.card{border-radius:12px}
+#view .kanban-column{padding:11px}}
+.focus-period-head{gap:11px}
+.focus-period-nav{font-size:13px}
+.focus-today{font-size:12.5px}
+.focus-card{padding:14px 16px}
+.focus-period-label{font-size:12.5px}
+.focus-check-list{min-height:43px}
+.focus-check:checked:after{font-size:12.5px}
+.focus-check-text{font-size:13.5px}
+.focus-delete{font-size:15.5px}
+.focus-empty{font-size:13px}
+.focus-add input{font-size:13px}
+.focus-add-btn{font-size:17px}
+@media(max-width:760px){.focus-card{padding:12px}
+.focus-check-text{font-size:13.5px}
+.focus-add input{font-size:13.5px}}
+.today-check-grid{gap:12px}
+.today-empty-col{min-height:144px}
+.hab .ch{gap:10px 14px;font-size:14.5px}
+.hab .habit-month-label{font-size:13px}
+.hab .ch .habit-month-arrow{font-size:16.5px}
+@media(max-width:390px){.hab .habit-month-label{font-size:12.5px}}
+.fc-range{padding:8px 12px}
+.fc-top{gap:12px}
+.fc-card{border-radius:12px;padding:11px 12px}
+.fc-title{font-size:17px}
+.fc-tbl th{font-size:13.5px}
+.fc-cb:checked::after{font-size:12.5px}
+.fc-in{font-size:13px}
+.fc-tbl tr.ft td{font-size:13px}
+.fc-dn{font-size:13px}
+.fc-ring .c{font-size:16px}
+.fc-legend{gap:16px;font-size:12.5px}
+.fc-ax{font-size:12.5px}
+.fc-star{font-size:14px}
+
+/* ===== primary = blue ===== */
+.pill,
+.d[aria-pressed=true],
+.go,
+.bars i.on,
+.addb,
+.authactions button,
+.plan-add,
+.kanban-add-column,
+.kanban-add-task-btn,
+.kanban-inline-primary,
+.kanban-column-add-btn,
+.kanban-sub-save,
+.kanban-sub-confirm,
+.focus-add-btn{background:var(--blue);color:#fff}
+/* ===== Apple style ===== */
+:root{--type-body:13px;--type-body-mobile:13px;--type-secondary:12px;--type-section-title:14px;--type-page-title:22px}
+
+:root{--bg:#F5F5F7;--card:#FFFFFF;--ink:#1D1D1F;--mut:#86868B;--line:#E5E5EA;--red:#FF3B30;--olive:#34C759;--green:#34C759;--blue:#007AFF;--on:#FFFFFF;--fill:rgba(118,118,128,.12);--seg:#FFFFFF;--shadow:0 0 0 .5px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--card:#1C1C1E;--ink:#F5F5F7;--mut:#98989D;--line:#38383A;--red:#FF453A;--olive:#30D158;--green:#30D158;--blue:#0A84FF;--on:#000000;--fill:rgba(118,118,128,.24);--seg:#636366;--shadow:0 0 0 .5px rgba(255,255,255,.08)}}
+:root[data-theme="dark"]{--bg:#000000;--card:#1C1C1E;--ink:#F5F5F7;--mut:#98989D;--line:#38383A;--red:#FF453A;--olive:#30D158;--green:#30D158;--blue:#0A84FF;--on:#000000;--fill:rgba(118,118,128,.24);--seg:#636366;--shadow:0 0 0 .5px rgba(255,255,255,.08)}
+body{font:13px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.003em}
+button,input,select,textarea{font-family:inherit}
+:focus-visible{outline:2px solid color-mix(in srgb,var(--blue) 65%,transparent);outline-offset:1px}
+.wrap{max-width:1280px;padding:0 18px 40px}
+nav{position:sticky;top:0;z-index:20;padding:10px 0;margin-bottom:10px;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+.tabs{background:var(--fill);border-radius:9px;padding:2px;gap:0}
+.tab{padding:5px 13px;border-radius:7px;font-size:12.5px;font-weight:500;color:var(--ink)}
+.tab[aria-current=page]{background:var(--seg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.04)}
+.themebtn{background:var(--fill);border-radius:8px;padding:5px 11px;font-size:12px;font-weight:500;color:var(--ink)}
+.card{border-radius:14px;box-shadow:var(--shadow);border:0}
+h2{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:2px 0 10px}
+.big{font-size:26px;font-weight:700;letter-spacing:-.025em;margin:6px 0}
+.pill,.chip,.chip2{font-weight:500}
+.arr{width:26px;height:26px;background:var(--fill);color:var(--ink);font-size:14px}
+.bar{height:4px;border-radius:2px;background:var(--fill)}
+.bar i{background:var(--blue)}.bar i.full{background:var(--green)}
+.ring circle:nth-child(2){stroke:var(--blue)}
+.cb[aria-checked=true]{background:var(--blue);border-color:var(--blue)}
+.hb[aria-checked=true]{background:var(--green);border-color:var(--green)}
+input[type=text],input[type=date],input[type=time],input[type=number],input[type=email],input[type=password],select{border-radius:8px}
+/* фокусировка */
+.fc,:root[data-theme="dark"] .fc,:root:not([data-theme="light"]) .fc{--fc-head:var(--fill);--fc-cell:var(--card);--fc-line:var(--line);--fc-edge:var(--line);--fc-cb:var(--blue);--fc-pink:color-mix(in srgb,var(--mut) 45%,transparent);--fc-pink2:color-mix(in srgb,var(--mut) 45%,transparent);--fc-brown:var(--green);--fc-ink:var(--ink);--fc-mut:var(--mut);--fc-font:inherit}
+.fc-top{grid-template-columns:minmax(230px,.75fr) 3fr;gap:12px}
+.fc-card{border:0;border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.fc-title{font-family:inherit;font-size:14px;font-weight:600;text-transform:none;text-align:left;letter-spacing:-.01em;margin:0 0 8px}
+.fc-chartcard .fc-title{color:var(--ink);font-weight:600}
+.fc-seg{justify-content:flex-start;gap:0;background:var(--fill);border-radius:7px;padding:2px;width:max-content;margin-bottom:8px}
+.fc-seg button{border:0;background:none;border-radius:5px;padding:2px 11px;font-size:11.5px;color:var(--ink)}
+.fc-seg button[aria-pressed=true]{background:var(--seg);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.fc-sub{text-align:left;font-size:11px;margin-top:6px}
+.fc-tbl{border:0;border-collapse:separate;border-spacing:0;background:transparent}
+.fc-tbl th{background:transparent;font-family:inherit;text-transform:none;font-size:12px;font-weight:600;text-align:left;padding:2px 4px 6px;color:var(--mut);border-bottom:.5px solid var(--line)}
+.fc-today th{background:transparent;color:var(--blue)}
+.fc-tbl td{height:26px;border-bottom:.5px solid var(--line)}
+.fc-tbl td.fcc{width:26px;border-right:0}
+.fc-cb{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--mut)}
+.fc-cb:checked{background:var(--blue);border-color:var(--blue)}
+.fc-cb:checked::after{color:#fff;font-size:10px}
+.fc-in{height:25px;font-size:12.5px;padding:0 4px}
+.fc-in::placeholder{font-style:normal}
+.fc-tbl tr.ft td{background:transparent;font-family:inherit;font-size:11px;height:22px;color:var(--mut);border-bottom:0}
+.fc-tbl tr.ft:first-of-type td{border-top:.5px solid var(--line)}
+.fc-tbl td.num{border-right:0;text-align:center;font-variant-numeric:tabular-nums}
+.fl{gap:6px;padding:0 2px}
+.fbar{height:4px;border-radius:2px;background:var(--fill)}.fbar i{border-radius:2px}
+.fc-ok i{background:var(--green)}.fc-rest i{background:var(--blue)}
+.fc-scroll{margin-top:12px}
+.fc-donuts,.fc-days{min-width:960px;gap:10px}
+.fc-dn{font-family:inherit;font-size:11px;color:var(--mut)}
+.fc-dot{width:7px;height:7px;margin-right:5px;vertical-align:1px}
+.fc-ring{width:min(100%,92px);margin-top:6px}
+.fc-ring .c{font-size:13px;font-weight:600}
+.fc-dn-bg{stroke:var(--fc-pink)}.fc-dn-bg.empty{stroke:var(--fill)}.fc-dn-done{stroke:var(--green)}
+.fc-ax{font-family:inherit;font-size:11px;fill:var(--mut)}.fc-xl{font-size:10px}
+.fc-gl{stroke:var(--line);stroke-width:.5}
+.fc-set,.fc-done{stroke-width:2}.fc-area{opacity:.12}
+.fc-star{font-size:12px}
+.fc-legend{font-size:11px;color:var(--mut)}
+.fc-range{background:var(--fill);border-radius:8px;padding:5px 12px;font-size:12px}
+
+.fc-days .fc-tbl{background:var(--card);border-radius:12px;box-shadow:var(--shadow);padding:8px 8px 4px}
+.fc-days .fc-tbl th{padding:0 2px 6px}
+.fc-days .fc-in{font-size:12px}
+.fc-tbl td.fcc{width:24px}
+.fc-in::placeholder{font-size:11.5px}
 </style>
 </head>
 <body>
@@ -386,7 +1134,7 @@ ul.cl li{padding:2px 0;gap:8px;font-size:12px;border-bottom:0}
   </section>
 </div>
 <div class="wrap" id="plannerwrap" style="display:none">
-  <nav><button class="logo" id="logo" type="button" aria-label="Изменить логотип" title="Изменить логотип">◉</button><div class="tabs" id="tabs" role="navigation"></div><button class="themebtn" id="theme" type="button"></button></nav>
+  <nav><div class="tabs" id="tabs" role="navigation"></div><button class="themebtn" id="theme" type="button"></button></nav>
   <div id="view"></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -397,9 +1145,9 @@ var DS=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
 var MG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 var MN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 var CATS=[];
-var TABS=[['today','Сегодня'],['calendar','Календарь'],['mood','Состояние'],['money','Деньги'],['stats','Итоги']];
-var KEY='life-planner-v1',DH=['Чтение','Зарядка/разминка/Осанка','30 минут на разбор контента','Привычка 4'].map(function(n,i){return{id:'h'+i,name:n}}),S={tasks:{},focus:{},money:[],habits:DH.slice(),hlog:{},daily:[],dchk:{},mood:{rating:{},health:{},anx:{}},mdefs:defMood(),palettes:defPal(),palActive:'std',custom:[]};
-try{var r=localStorage.getItem(KEY);if(r){var p=JSON.parse(r);if(p)S={tasks:p.tasks||{},focus:p.focus||{},money:p.money||[],habits:migH(p),hlog:migL(p),mood:migM(p),mdefs:p.mdefs||defMood(),palettes:p.palettes||defPal(),palActive:p.palActive||'std',custom:p.custom||[],daily:p.daily||[],dchk:p.dchk||{}}}}catch(e){}
+var TABS=[['today','Сегодня'],['focus','Фокусировка'],['tasks','Задачи'],['plans','Планы'],['mood','Состояние'],['stats','Итоги']];
+var KEY='life-planner-v1',DH=['Чтение','Зарядка/разминка/Осанка','30 минут на разбор контента','Привычка 4'].map(function(n,i){return{id:'h'+i,name:n}}),S={tasks:{},focus:{},money:[],habits:DH.slice(),habitsByMonth:{},hlog:{},daily:[],dchk:{},mood:{rating:{},health:{},anx:{}},mdefs:defMood(),palettes:defPal(),palActive:'std',custom:[],plans:{weekly:[],monthly:[]},taskBoard:{days:{},someday:[],media:[],finishing:[]}};
+try{var r=localStorage.getItem(KEY);if(r){var p=JSON.parse(r);if(p)S={tasks:p.tasks||{},focus:p.focus||{},money:p.money||[],habits:migH(p),habitsByMonth:p.habitsByMonth||{},hlog:migL(p),mood:migM(p),mdefs:p.mdefs||defMood(),palettes:p.palettes||defPal(),palActive:p.palActive||'std',custom:p.custom||[],daily:p.daily||[],dchk:p.dchk||{},plans:p.plans||{weekly:[],monthly:[]},taskBoard:p.taskBoard||{days:{},someday:[],media:[],finishing:[]}}}}catch(e){}
 function oldH(p){return p.habits&&p.habits.length&&typeof p.habits[0]==='string'}
 function migH(p){if(!p.habits)return DH.slice();if(oldH(p)){var o=[];p.habits.forEach(function(n,i){if(n.trim())o.push({id:'h'+i,name:n})});return o}return p.habits}
 function migL(p){var l=p.hlog||{};if(!oldH(p))return l;var r={};for(var k in l)r[k]=l[k].map(function(i){return 'h'+i});return r}
@@ -428,7 +1176,7 @@ function addD(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
 function uid(){return Date.now()+''+Math.floor(Math.random()*1e4)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function btn(c,x,f,l){var b=el('button',c,x);b.type='button';if(l)b.setAttribute('aria-label',l);b.addEventListener('click',f);return b}
-var sel=new Date(),tab='today',view=document.getElementById('view');
+var sel=new Date(),habitSel=new Date(new Date().getFullYear(),new Date().getMonth(),1),tab='today',view=document.getElementById('view');
 var T=function(k){return S.tasks[k]||[]};
 function st(l){var d=0;l.forEach(function(t){if(t.done)d++});return{t:l.length,d:d,p:l.length?Math.round(d/l.length*100):0}}
 function money(n){return n.toLocaleString('ru-RU')+' ₽'}
@@ -439,9 +1187,20 @@ function setTab(t){tab=t;try{location.hash=t}catch(e){}render()}
 function addTask(k,cat,text,time){text=text.trim();if(!text)return false;(S.tasks[k]=S.tasks[k]||[]).push({id:uid(),text:text,time:time||'',cat:cat,done:false});save();render();return true}
 
 
-function hname(id){var r='';S.habits.forEach(function(h){if(h.id===id)r=h.name});return r}
-function hgoals(){var g=[];S.habits.forEach(function(h){if(h.name.trim())g.push(h.id)});return g}
-function hday(k){var g=hgoals(),a=S.hlog[k]||[],d=0;g.forEach(function(i){if(a.indexOf(i)>-1)d++});return{t:g.length,d:d,p:g.length?Math.round(d/g.length*100):0}}
+function monthKey(y,mo){return y+'-'+pad(mo+1)}
+function habitsFor(y,mo){
+  S.habitsByMonth=S.habitsByMonth||{};
+  var key=monthKey(y,mo);
+  if(!Array.isArray(S.habitsByMonth[key])){
+    // Каждый новый месяц начинается с пустого списка привычек.
+    S.habitsByMonth[key]=[];
+    save();
+  }
+  return S.habitsByMonth[key];
+}
+function hname(id,y,mo){var hs=habitsFor(y===undefined?sel.getFullYear():y,mo===undefined?sel.getMonth():mo),r='';hs.forEach(function(h){if(h.id===id)r=h.name});return r}
+function hgoals(y,mo){var hs=habitsFor(y===undefined?sel.getFullYear():y,mo===undefined?sel.getMonth():mo),g=[];hs.forEach(function(h){if(h.name&&h.name.trim())g.push(h.id)});return g}
+function hday(k){var parts=k.split('-'),g=hgoals(+parts[0],(+parts[1])-1),a=S.hlog[k]||[],d=0;g.forEach(function(i){if(a.indexOf(i)>-1)d++});return{t:g.length,d:d,p:g.length?Math.round(d/g.length*100):0}}
 function cday(k){var a=S.dchk[k]||[],d=0,t=S.daily.length;S.daily.forEach(function(x){if(a.indexOf(x.id)>-1)d++});return{t:t,d:d,p:t?Math.round(d/t*100):0}}
 function dayStat(k){var h=hday(k),c=cday(k);return{t:h.t+c.t,d:h.d+c.d}}
 function vCheck(k){
@@ -465,9 +1224,6 @@ function vToday(){
   var h=el('section','card hero'),a=el('div');
   a.appendChild(el('span','pill',sel.getDate()+' '+MG[sel.getMonth()]));
   a.appendChild(el('div','big',DN[(sel.getDay()+6)%7]));
-  var fo=el('label','focus');fo.appendChild(document.createTextNode('Фокус дня'));
-  var fi=document.createElement('input');fi.type='text';fi.maxLength=80;fi.placeholder='Что главное сегодня?';fi.value=S.focus[k]||'';
-  fi.addEventListener('change',function(){S.focus[k]=fi.value;save()});fo.appendChild(fi);a.appendChild(fo);
   var rg=ring(all.p),c=el('div','c');c.innerHTML='<b>'+all.p+'<small>%</small></b><small>'+all.d+' из '+all.t+'</small>';rg.appendChild(c);
   var m=el('div','mini');[['Привычки',hd],['Чек-лист',ts]].forEach(function(x){var s=x[1],r=el('div','row');r.appendChild(el('span','',x[0]));r.appendChild(el('span','',s.d+'/'+s.t));r.appendChild(bar(s.p));m.appendChild(r)});
   h.appendChild(a);h.appendChild(rg);h.appendChild(m);f.appendChild(h);
@@ -480,7 +1236,11 @@ function vToday(){
   for(var i=0;i<7;i++)(function(d){var kk=iso(d),s=dayStat(kk),b=btn('d'+(kk===iso(new Date())?' today':''),'',function(){sel=d;render()});
     b.setAttribute('aria-pressed',kk===k);b.appendChild(el('span','',DS[i]));b.appendChild(el('span','n'+(s.t&&s.d===s.t?' all':s.d?' part':''),d.getDate()));sp.appendChild(b)})(addD(wk,i));
   f.appendChild(sp);
-  f.appendChild(vCheck(k));var hb=vHabits(sel.getFullYear(),sel.getMonth());hb.style.marginBottom='12px';f.appendChild(hb);
+  var todayGrid=el('div','today-check-grid');
+  var checkCol=el('div','today-check-col');checkCol.appendChild(vCheck(k));
+  var emptyCol=el('div','today-empty-col');emptyCol.setAttribute('aria-hidden','true');
+  todayGrid.appendChild(checkCol);todayGrid.appendChild(emptyCol);f.appendChild(todayGrid);
+  var hb=vHabits(habitSel.getFullYear(),habitSel.getMonth());hb.style.marginBottom='12px';f.appendChild(hb);
   return f}
 
 function vCal(){
@@ -497,18 +1257,24 @@ function vCal(){
 
 function keep(fn){var sc=document.querySelector('.scroll'),l=sc?sc.scrollLeft:0,y=window.scrollY;fn();var s2=document.querySelector('.scroll');if(s2)s2.scrollLeft=l;window.scrollTo(0,y)}
 function vHabits(y,mo){
-  var H=S.habits,n=new Date(y,mo+1,0).getDate(),pre=y+'-'+pad(mo+1)+'-',goals=hgoals(),cur=sel.getDate();
+  var H=habitsFor(y,mo),n=new Date(y,mo+1,0).getDate(),pre=y+'-'+pad(mo+1)+'-',goals=hgoals(y,mo),now=new Date(),cur=(now.getFullYear()===y&&now.getMonth()===mo)?now.getDate():0;
   function on(id,d){return (S.hlog[pre+pad(d)]||[]).indexOf(id)>-1}
   function cnt(id){var c=0;for(var d=1;d<=n;d++)if(on(id,d))c++;return c}
   function toggle(id,d){var k=pre+pad(d),a=S.hlog[k]||[],x=a.indexOf(id);x>-1?a.splice(x,1):a.push(id);S.hlog[k]=a;save();keep(render)}
   function cl(d){return d===cur?' cur':''}
   var c=el('section','card hab'),ch=el('div','ch');ch.appendChild(el('span','','Привычки'));
+  var monthNav=el('div','habit-month-nav');
+  monthNav.appendChild(btn('habit-month-arrow','‹',function(){habitSel=new Date(y,mo-1,1);render()},'Предыдущий месяц'));
+  monthNav.appendChild(el('span','habit-month-label',MN[mo]+' '+y));
+  monthNav.appendChild(btn('habit-month-arrow','›',function(){habitSel=new Date(y,mo+1,1);render()},'Следующий месяц'));
+  monthNav.appendChild(btn('habit-month-today','Сегодня',function(){var z=new Date();habitSel=new Date(z.getFullYear(),z.getMonth(),1);render()}));
+  ch.appendChild(monthNav);
   ch.appendChild(btn('addh','+ Привычка',function(){H.push({id:uid(),name:''});save();keep(render);var a=document.querySelectorAll('.hn'),l=a[a.length-1];if(l)l.focus()}));
-  ch.appendChild(el('span','',MN[mo]+' '+y));c.appendChild(ch);
+  c.appendChild(ch);
   var sc=el('div','scroll'),tb=el('table'),hr=el('tr');
   hr.appendChild(el('th','sk',''));hr.appendChild(el('th','sk2 lab',''));
   for(var d=1;d<=n;d++)(function(d){var wd=(new Date(y,mo,d).getDay()+6)%7,th=el('th','dh'+(wd>4?' we':'')+cl(d),DS[wd]),b=el('b','',d);
-    th.appendChild(b);th.title='Выбрать '+d+' число';th.addEventListener('click',function(){sel=new Date(y,mo,d);keep(render)});hr.appendChild(th)})(d);
+    th.appendChild(b);th.title=d+' '+MG[mo];hr.appendChild(th)})(d);
   hr.appendChild(el('th','dh th-st','Сделал'));hr.appendChild(el('th','dh th-st','%'));hr.appendChild(el('th','th-x',''));tb.appendChild(hr);
   H.forEach(function(h,i){
     var tr=el('tr'),has=!!h.name.trim();
@@ -530,7 +1296,7 @@ function vHabits(y,mo){
     r1.appendChild(el('span','chip',(w+1)+' нед: '+(g2?Math.round(d2/g2*100):0)+'%'))}
   c.appendChild(r1);
   var r2=el('div','crow');r2.appendChild(el('span','','Топ'));
-  goals.map(function(id){return{id:id,k:cnt(id)}}).sort(function(a,b){return b.k-a.k}).slice(0,4).forEach(function(r){r2.appendChild(el('span','chip',hname(r.id)+' '+Math.round(r.k/n*100)+'%'))});
+  goals.map(function(id){return{id:id,k:cnt(id)}}).sort(function(a,b){return b.k-a.k}).slice(0,4).forEach(function(r){r2.appendChild(el('span','chip',hname(r.id,y,mo)+' '+Math.round(r.k/n*100)+'%'))});
   if(!goals.length)r2.appendChild(el('span','chip','добавьте привычку кнопкой выше'));
   c.appendChild(r2);return c}
 
@@ -675,6 +1441,189 @@ function vMoney(){
     li.appendChild(btn('x','×',function(){S.money=S.money.filter(function(z){return z.id!==x.id});save();render()},'Удалить'));ul.appendChild(li)});
   c.appendChild(ul);f.appendChild(c);return f}
 
+
+var fcMode='weekly',fcFocus=null;
+function fcChart(tot,dn){
+  var W=900,H=300,L=40,R=16,T=14,B=34,mx=Math.max.apply(null,tot.concat([4])),step=mx<=6?1:Math.ceil(mx/6),top=Math.ceil(mx/step)*step,base=H-B,g='',pts=[],pd=[],i,v;
+  function X(i){return L+(W-L-R)*i/6}
+  function Y(v){return T+(H-T-B)*(1-v/top)}
+  for(v=0;v<=top;v+=step)g+='<line class="fc-gl" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'"/><text class="fc-ax" x="'+(L-8)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end">'+v+'</text>';
+  for(i=0;i<7;i++){pts.push(X(i).toFixed(1)+','+Y(tot[i]).toFixed(1));pd.push(X(i).toFixed(1)+','+Y(dn[i]).toFixed(1));
+    g+='<text class="fc-ax fc-xl" x="'+X(i).toFixed(1)+'" y="'+(H-10)+'" text-anchor="'+(i===0?'start':i===6?'end':'middle')+'">'+DN[i].toUpperCase()+'</text>'}
+  g+='<polygon class="fc-area" points="'+L+','+base+' '+pts.join(' ')+' '+(W-R)+','+base+'"/><polyline class="fc-set" points="'+pts.join(' ')+'"/><polyline class="fc-done" points="'+pd.join(' ')+'"/>';
+  for(i=0;i<7;i++)g+='<rect class="fc-sq" x="'+(X(i)-4).toFixed(1)+'" y="'+(Y(tot[i])-4).toFixed(1)+'" width="8" height="8"/><text class="fc-star" x="'+X(i).toFixed(1)+'" y="'+(Y(dn[i])+5).toFixed(1)+'" text-anchor="middle">★</text>';
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Поставлено и выполнено по дням недели">'+g+'</svg>'}
+function fcDonut(t,d){
+  var C=2*Math.PI*37.5;
+  return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" class="fc-dn-bg'+(t?'':' empty')+'"/>'+
+    (t&&d?'<circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" class="fc-dn-done" stroke-dasharray="'+(C*d/t).toFixed(2)+' '+C.toFixed(2)+'" transform="rotate(-90 50 50)"/>':'')+'</svg>'}
+function vFocus(){
+  S.focus=S.focus||{};['daily','weekly','monthly'].forEach(function(k){S.focus[k]=S.focus[k]||{}});
+  var f=el('div','fc'),wk=mon(sel),we=addD(wk,6),td=iso(new Date()),mKey=monthKey(sel.getFullYear(),sel.getMonth());
+  function list(kind,key){var m=S.focus[kind],a=m[key];if(a===undefined)return[];
+    if(!Array.isArray(a)){a=String(a||'').split(/\n+/).map(function(t){return t.trim()}).filter(Boolean).map(function(t){return{id:uid(),text:t,done:false}});m[key]=a}return a}
+  function rows(kind,key,arr,ph,n){
+    var tb=document.createElement('tbody'),N=Math.max(n,arr.length+(arr.length>=n?1:0)),ins=[];
+    for(var i=0;i<N;i++)(function(i){
+      var it=arr[i],tr=el('tr',it&&it.done?'done':''),c1=el('td','fcc'),c2=el('td','tx'),cb=document.createElement('input'),ip=document.createElement('input');
+      cb.type='checkbox';cb.className='fc-cb';cb.checked=!!(it&&it.done);cb.disabled=!it;cb.setAttribute('aria-label',it?'Выполнено: '+it.text:'Пустая строка');
+      cb.addEventListener('change',function(){it.done=cb.checked;save();keep(render)});
+      ip.type='text';ip.className='fc-in';ip.maxLength=160;ip.value=it?it.text:'';ip.placeholder=(i===0&&!arr.length)?ph:'';
+      ip.setAttribute('data-fc',kind+'|'+key+'|'+i);ip.setAttribute('aria-label','Задача '+(i+1));
+      ip.addEventListener('focus',function(){if(i>arr.length&&ins[arr.length])ins[arr.length].focus()});
+      ip.addEventListener('change',function(){var v=ip.value.trim();
+        if(it){if(v)it.text=v;else arr.splice(arr.indexOf(it),1)}
+        else if(v){arr.push({id:uid(),text:v,done:false});fcFocus=kind+'|'+key+'|'+arr.length}
+        S.focus[kind][key]=arr;save();keep(render)});
+      ins.push(ip);c1.appendChild(cb);c2.appendChild(ip);tr.appendChild(c1);tr.appendChild(c2);tb.appendChild(tr)})(i);
+    return tb}
+  function foot(tb,t,d){[['Выполнено',d,'fc-ok'],['Осталось',t-d,'fc-rest']].forEach(function(x){
+    var tr=el('tr','ft'),b=el('td','lbl'),w=el('div','fl'),bar=el('span','fbar '+x[2]),fill=el('i');
+    fill.style.width=(t?Math.round(x[1]/t*100):0)+'%';bar.appendChild(fill);w.appendChild(el('span','',x[0]));w.appendChild(bar);b.appendChild(w);
+    tr.appendChild(el('td','num',x[1]));tr.appendChild(b);tb.appendChild(tr)})}
+  function sh(d){return d.getDate()+' '+MG[d.getMonth()].slice(0,3)}
+  var hd=el('div','fc-head'),nv=el('div','fc-nav');
+  hd.appendChild(el('h2','','Фокусировка'));
+  nv.appendChild(btn('arr','‹',function(){sel=addD(sel,-7);render()},'Предыдущая неделя'));
+  nv.appendChild(btn('fc-range',sh(wk)+' – '+sh(we)+' '+we.getFullYear(),function(){sel=new Date();render()},'Перейти к текущей неделе'));
+  nv.appendChild(btn('arr','›',function(){sel=addD(sel,7);render()},'Следующая неделя'));
+  hd.appendChild(nv);f.appendChild(hd);
+
+  var tot=[],dn=[],dl=[];
+  for(var i=0;i<7;i++){var d=addD(wk,i),a=list('daily',iso(d));dl.push({d:d,a:a});tot.push(a.length);dn.push(a.filter(function(x){return x.done}).length)}
+
+  var top=el('div','fc-top'),lc=el('section','fc-card'),rc=el('section','fc-card fc-chartcard');
+  var wKind=fcMode,wKey=fcMode==='weekly'?iso(wk):mKey,wArr=list(wKind,wKey);
+  lc.appendChild(el('h3','fc-title','Фокусировка на '+(fcMode==='weekly'?'неделю':'месяц')));
+  var sg=el('div','fc-seg');[['weekly','Неделя'],['monthly','Месяц']].forEach(function(m){var b=btn('',m[1],function(){fcMode=m[0];render()});b.setAttribute('aria-pressed',fcMode===m[0]);sg.appendChild(b)});
+  lc.appendChild(sg);
+  var lt=el('table','fc-tbl');lt.appendChild(rows(wKind,wKey,wArr,'',10));lc.appendChild(lt);
+  var wd=wArr.filter(function(x){return x.done}).length;lc.appendChild(el('div','fc-sub',wArr.length?'Выполнено '+wd+' из '+wArr.length:'Впишите главные цели в первую строку'));
+  rc.appendChild(el('h3','fc-title','Поставлено и Выполнено'));
+  var lg=el('div','fc-legend');lg.innerHTML='<span><b class="fc-lsq">■</b> Поставлено</span><span><b class="fc-lst">★</b> Выполнено</span>';rc.appendChild(lg);
+  var ch=el('div','fc-chart');ch.innerHTML=fcChart(tot,dn);rc.appendChild(ch);
+  top.appendChild(lc);top.appendChild(rc);f.appendChild(top);
+
+  var sc=el('div','fc-scroll'),dg=el('div','fc-donuts'),dy=el('div','fc-days');
+  dl.forEach(function(x,i){
+    var t=tot[i],d=dn[i],dd=el('div','fc-dn'),ring=el('div','fc-ring');
+    dd.appendChild(el('div','fc-dl','')).innerHTML='<i class="fc-dot"></i>Осталось '+(t-d);
+    ring.innerHTML=fcDonut(t,d)+'<div class="c">'+(t?d+'/'+t:'–')+'</div>';dd.appendChild(ring);dg.appendChild(dd);
+    var tb=el('table','fc-tbl'+(iso(x.d)===td?' fc-today':'')),th=el('thead'),tr=el('tr'),h=el('th',null,DN[i]);h.colSpan=2;tr.appendChild(h);th.appendChild(tr);var cg=el('colgroup'),k1=el('col');k1.style.width='24px';cg.appendChild(k1);cg.appendChild(el('col'));tb.appendChild(cg);tb.appendChild(th);
+    var body=rows('daily',iso(x.d),x.a,'Задача на день',10);foot(body,t,d);tb.appendChild(body);dy.appendChild(tb)});
+  sc.appendChild(dg);sc.appendChild(dy);f.appendChild(sc);
+  if(fcFocus){var tg=fcFocus;fcFocus=null;setTimeout(function(){var n=f.querySelector('[data-fc="'+tg+'"]');if(n)n.focus()},0)}
+  return f}
+
+
+var planYear=sel.getFullYear(),planMonth=sel.getMonth();
+function vPlans(){
+  var f=el('div'),p=S.plans=S.plans||{weekly:[],monthly:[]};p.weekly=p.weekly||[];p.monthly=p.monthly||[];
+  if(planYear===null||planYear===undefined)planYear=sel.getFullYear();
+  f.appendChild(el('h2','','Планы'));
+  var intro=el('div','sub','Планируй важное на недели и месяцы. Отметки сохраняются отдельно для каждого периода.');f.appendChild(intro);
+  function periodNav(title,prev,next){var h=el('div','plan-head'),left=el('div','plan-period');left.appendChild(btn('arr','‹',prev,'Предыдущий период'));left.appendChild(el('b','',title));left.appendChild(btn('arr','›',next,'Следующий период'));h.appendChild(left);return h}
+  function buildBlock(kind,title,labels,keyFor){
+    var rows=p[kind],card=el('section','card stack');card.className='card';
+    var head=el('div','plan-head');head.appendChild(el('div','ch',title));
+    head.appendChild(btn('plan-add','+ Добавить пункт',function(){if(rows.length>=10){alert('Можно добавить не более 10 пунктов.');return}rows.push({id:uid(),text:'',checks:{}});save();render();var inputs=document.querySelectorAll('.plan-table input[type=text]');if(inputs.length)inputs[inputs.length-1].focus()}));card.appendChild(head);
+    var wrap=el('div','plan-table-wrap'),tb=el('table','plan-table'),tr=el('tr');
+    tr.appendChild(el('th','','Что запланировано'));
+    labels.forEach(function(label){tr.appendChild(el('th','',label))});tr.appendChild(el('th','',''));
+    var thead=el('thead');thead.appendChild(tr);tb.appendChild(thead);
+    var body=el('tbody'),done=0,total=0;
+    if(!rows.length){var empty=el('tr');var td=el('td','empty','Пока нет пунктов. Добавь первый план.');td.colSpan=labels.length+2;empty.appendChild(td);body.appendChild(empty)}
+    rows.forEach(function(row){row.checks=row.checks||{};var r=el('tr'),name=el('td'),input=document.createElement('input');input.type='text';input.maxLength=100;input.placeholder='Например, прогулка или важное дело';input.value=row.text||'';input.setAttribute('aria-label','Название плана');input.addEventListener('change',function(){row.text=input.value.trim();save()});input.addEventListener('keydown',function(e){if(e.key==='Enter')input.blur()});name.appendChild(input);r.appendChild(name);
+      labels.forEach(function(label,i){var cell=el('td'),key=keyFor(i),check=document.createElement('input');check.type='checkbox';check.className='plan-check';check.checked=!!row.checks[key];check.setAttribute('aria-label',(row.text||'План')+', '+label);if(check.checked)done++;total++;check.addEventListener('change',function(){row.checks[key]=check.checked;save();render()});cell.appendChild(check);r.appendChild(cell)});
+      var del=el('td');del.appendChild(btn('plan-remove','×',function(){if(!confirm('Удалить этот пункт плана?'))return;p[kind]=rows.filter(function(x){return x!==row});save();render()},'Удалить пункт'));r.appendChild(del);body.appendChild(r)});
+    tb.appendChild(body);wrap.appendChild(tb);card.appendChild(wrap);
+    var foot=el('div','plan-foot');var pct=total?Math.round(done/total*100):0;foot.appendChild(el('span','',done+' из '+total+' отметок'));foot.appendChild(el('span','chip',pct+'% выполнено'));foot.appendChild(bar(pct));card.appendChild(foot);return card;
+  }
+  var weeksStart=mon(new Date(planYear,planMonth,1)),last=new Date(planYear,planMonth+1,0),weekCount=Math.ceil((Math.ceil((last.getDate()+((new Date(planYear,planMonth,1).getDay()+6)%7))/7)));
+  // Календарные недели месяца, включая неполные первую и последнюю.
+  weekCount=Math.ceil((((new Date(planYear,planMonth,1).getDay()+6)%7)+last.getDate())/7);
+  var weeklyLabels=[],weeklyKeys=[];for(var wi=0;wi<weekCount;wi++){weeklyLabels.push('Неделя '+(wi+1));weeklyKeys.push(planYear+'-'+pad(planMonth+1)+'-W'+(wi+1))}
+  var weeklyNav=periodNav(MN[planMonth]+' '+planYear,function(){planMonth--;if(planMonth<0){planMonth=11;planYear--}render()},function(){planMonth++;if(planMonth>11){planMonth=0;planYear++}render()});
+  f.appendChild(weeklyNav);f.appendChild(buildBlock('weekly','Еженедельные планы',weeklyLabels,function(i){return weeklyKeys[i]}));
+  var monthlyLabels=MN.slice(),monthlyNav=periodNav('Год '+planYear,function(){planYear--;render()},function(){planYear++;render()});
+  f.appendChild(monthlyNav);f.appendChild(buildBlock('monthly','Ежемесячные планы',monthlyLabels,function(i){return planYear+'-'+pad(i+1)}));
+  return f;
+}
+
+function vTasks(){
+  var board=S.taskBoard=S.taskBoard||{days:{},someday:[],media:[],finishing:[]};
+  if(!Array.isArray(board.columns)||!board.columns.length){
+    board.columns=[
+      {id:uid(),title:'Мои задачи',items:[{id:uid(),text:'Порядок в медиа',done:false,subtasks:[]},{id:uid(),text:'Разобрать фото в Самсунг',done:false,subtasks:[]}]},
+      {id:uid(),title:'Создание контента',items:[{id:uid(),text:'Скопировать стиль в Snapseed',done:false,subtasks:[{id:uid(),text:'Найти подходящий референс',done:false},{id:uid(),text:'Сохранить настройки',done:false}]},{id:uid(),text:'Пост про цветокоррекцию по сериалам',done:false,subtasks:[]}]},
+      {id:uid(),title:'Работа Телеконтакт',items:[{id:uid(),text:'Созвон с МРЛ',done:false,subtasks:[]},{id:uid(),text:'Как откликнуться на вакансию',done:false,subtasks:[]}]},
+      {id:uid(),title:'Фотограф',items:[{id:uid(),text:'Собрать мудборд для Лены и Евы',done:false,subtasks:[]}]}
+    ];save();
+  }
+  board.columns.forEach(function(c){c.items=Array.isArray(c.items)?c.items:[];});
+  var f=el('div','task-view kanban-view');
+  var head=el('div','task-month-head kanban-head');head.appendChild(el('h2','','Задачи'));
+  var addColToggle=btn('kanban-add-column','+ Добавить колонку',function(){board.showAddColumn=!board.showAddColumn;render()});
+  head.appendChild(addColToggle);f.appendChild(head);
+  if(board.showAddColumn){
+    var cf=el('form','kanban-inline-form'),ci=document.createElement('input'),cs=el('button','kanban-inline-primary','Создать колонку');
+    ci.type='text';ci.placeholder='Название новой колонки';ci.maxLength=50;cs.type='submit';cf.appendChild(ci);cf.appendChild(cs);
+    cf.addEventListener('submit',function(e){e.preventDefault();var v=ci.value.trim();if(!v)return;board.columns.push({id:uid(),title:v,items:[]});board.showAddColumn=false;save();render()});f.appendChild(cf);
+  }
+  f.appendChild(el('p','kanban-drag-hint','Перетаскивайте задачи между колонками. Настройки доступны прямо в каждом блоке.'));
+  var grid=el('div','kanban-grid'),draggedItem=null,draggedFrom=null;
+  function moveTaskTo(item,from,to){if(!item||!from||!to||from===to)return;from.items=from.items.filter(function(x){return x!==item});to.items.push(item);save();render()}
+  function inlineInput(value,placeholder,max){var i=document.createElement('input');i.type='text';i.value=value||'';i.placeholder=placeholder;i.maxLength=max||180;return i}
+  function taskCard(col,item){
+    item.subtasks=Array.isArray(item.subtasks)?item.subtasks:[];
+    var card=el('article','kanban-task'+(item.done?' is-done':''));card.draggable=true;card.setAttribute('aria-label','Перетащить задачу: '+item.text);
+    card.addEventListener('dragstart',function(e){if(e.target&&e.target.closest&&e.target.closest('input,button,form')){e.preventDefault();return}draggedItem=item;draggedFrom=col;card.classList.add('is-dragging');if(e.dataTransfer){e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(item.id))}});
+    card.addEventListener('dragend',function(){card.classList.remove('is-dragging');draggedItem=null;draggedFrom=null;document.querySelectorAll('.kanban-column.is-drop-target').forEach(function(x){x.classList.remove('is-drop-target')})});
+    var top=el('div','kanban-task-main');
+    var check=btn('kanban-check',item.done?'✓':'',function(){item.done=!item.done;save();render()},item.done?'Снять выполнение':'Выполнить задачу');check.setAttribute('aria-pressed',String(!!item.done));top.appendChild(check);
+    if(item.editing){
+      var editInput=inlineInput(item.text,'Текст задачи',180),saveBtn=btn('kanban-inline-primary','Сохранить',function(){var v=editInput.value.trim();if(v){item.text=v;item.editing=false;save();render()}}),cancel=btn('kanban-inline-cancel','Отмена',function(){item.editing=false;render()});
+      var editWrap=el('div','kanban-edit-row');editWrap.appendChild(editInput);editWrap.appendChild(saveBtn);editWrap.appendChild(cancel);top.appendChild(editWrap);
+    }else{
+      var name=el('button','kanban-task-name',item.text);name.type='button';name.addEventListener('click',function(){item.editing=true;render()});top.appendChild(name);
+    }
+    var dragHandle=btn('kanban-drag-handle','⠿',function(){},'Перетащить задачу');
+    dragHandle.addEventListener('pointerdown',function(e){if(e.pointerType!=='touch'&&e.pointerType!=='pen')return;e.preventDefault();var startX=e.clientX,startY=e.clientY,moved=false;draggedItem=item;draggedFrom=col;card.classList.add('is-dragging');
+      function onMove(ev){if(!draggedItem)return;if(Math.abs(ev.clientX-startX)+Math.abs(ev.clientY-startY)>5)moved=true;var target=document.elementFromPoint(ev.clientX,ev.clientY),column=target&&target.closest?target.closest('.kanban-column'):null;document.querySelectorAll('.kanban-column.is-drop-target').forEach(function(x){x.classList.toggle('is-drop-target',x===column)});}
+      function onUp(ev){document.removeEventListener('pointermove',onMove);document.removeEventListener('pointerup',onUp);document.removeEventListener('pointercancel',onUp);card.classList.remove('is-dragging');document.querySelectorAll('.kanban-column.is-drop-target').forEach(function(x){x.classList.remove('is-drop-target')});if(moved){var target=document.elementFromPoint(ev.clientX,ev.clientY),column=target&&target.closest?target.closest('.kanban-column'):null,to=null;board.columns.forEach(function(c){if(column&&column.dataset.columnId===String(c.id))to=c});if(to)moveTaskTo(item,col,to)}draggedItem=null;draggedFrom=null;}
+      document.addEventListener('pointermove',onMove);document.addEventListener('pointerup',onUp);document.addEventListener('pointercancel',onUp);
+    });top.appendChild(dragHandle);
+    top.appendChild(btn('kanban-task-menu','⋯',function(){item.showSettings=!item.showSettings;render()},'Настройки задачи'));card.appendChild(top);
+    if(item.showSettings){var settings=el('div','kanban-settings');settings.appendChild(el('div','kanban-settings-title','Настройки задачи'));
+      settings.appendChild(btn('kanban-settings-action','Изменить название',function(){item.editing=true;item.showSettings=false;render()}));
+      settings.appendChild(btn('kanban-settings-action danger','Удалить задачу',function(){item.confirmDelete=true;render()}));
+      if(item.confirmDelete){settings.appendChild(el('p','kanban-confirm-text','Удалить эту задачу и её подзадачи?'));settings.appendChild(btn('kanban-inline-primary danger-bg','Да, удалить',function(){col.items=col.items.filter(function(x){return x!==item});save();render()}));settings.appendChild(btn('kanban-inline-cancel','Отмена',function(){item.confirmDelete=false;render()}))}
+      card.appendChild(settings);
+    }
+    var subHead=el('div','kanban-sub-head');subHead.appendChild(el('span','',item.subtasks.length?item.subtasks.filter(function(x){return x.done}).length+' из '+item.subtasks.length+' подзадач':''));
+    subHead.appendChild(btn('kanban-sub-add','+ Подзадача',function(){item.showAddSub=!item.showAddSub;render()},'Добавить подзадачу'));card.appendChild(subHead);
+    if(item.showAddSub){var sf=el('form','kanban-sub-form'),si=inlineInput('','Название подзадачи',140),sb=el('button','kanban-inline-primary','Добавить');sb.type='submit';sf.appendChild(si);sf.appendChild(sb);sf.addEventListener('submit',function(e){e.preventDefault();var v=si.value.trim();if(!v)return;item.subtasks.push({id:uid(),text:v,done:false});item.showAddSub=false;save();render()});card.appendChild(sf)}
+    if(item.subtasks.length){var subs=el('div','kanban-subtasks');item.subtasks.forEach(function(sub){var sr=el('div','kanban-subtask'+(sub.done?' is-done':'')),sb=btn('kanban-sub-check',sub.done?'✓':'',function(){sub.done=!sub.done;save();render()},'Отметить подзадачу');sb.setAttribute('aria-pressed',String(!!sub.done));sr.appendChild(sb);
+      if(sub.editing){var si=inlineInput(sub.text,'Название подзадачи',140);sr.appendChild(si);sr.appendChild(btn('kanban-sub-save','✓',function(){var v=si.value.trim();if(v){sub.text=v;sub.editing=false;save();render()}}))}
+      else{var st=el('button','kanban-sub-name',sub.text);st.type='button';st.addEventListener('click',function(){sub.editing=true;render()});sr.appendChild(st)}
+      sr.appendChild(btn('kanban-sub-del','×',function(){sub.showDelete=!sub.showDelete;render()},'Удалить подзадачу'));if(sub.showDelete)sr.appendChild(btn('kanban-sub-confirm','Удалить',function(){item.subtasks=item.subtasks.filter(function(x){return x!==sub});save();render()}));subs.appendChild(sr)});card.appendChild(subs)}
+    return card;
+  }
+  board.columns.forEach(function(col){
+    var section=el('section','kanban-column'),bar=el('div','kanban-column-head');section.dataset.columnId=String(col.id);
+    section.addEventListener('dragover',function(e){if(!draggedItem)return;e.preventDefault();if(e.dataTransfer)e.dataTransfer.dropEffect='move';section.classList.add('is-drop-target')});
+    section.addEventListener('dragleave',function(e){if(!section.contains(e.relatedTarget))section.classList.remove('is-drop-target')});
+    section.addEventListener('drop',function(e){if(!draggedItem)return;e.preventDefault();section.classList.remove('is-drop-target');moveTaskTo(draggedItem,draggedFrom,col);draggedItem=null;draggedFrom=null});
+    if(col.editing){var titleInput=inlineInput(col.title,'Название колонки',50);titleInput.className='kanban-column-title-input';bar.appendChild(titleInput);bar.appendChild(btn('kanban-inline-primary','✓',function(){var v=titleInput.value.trim();if(v){col.title=v;col.editing=false;save();render()}}));bar.appendChild(btn('kanban-inline-cancel','×',function(){col.editing=false;render()}))}
+    else{bar.appendChild(el('div','kanban-column-title',col.title));bar.appendChild(el('span','kanban-count',String(col.items.length)));bar.appendChild(btn('kanban-column-menu','⋯',function(){col.showSettings=!col.showSettings;render()},'Настройки колонки'))}
+    section.appendChild(bar);
+    if(col.showSettings){var cs=el('div','kanban-settings');cs.appendChild(el('div','kanban-settings-title','Настройки колонки'));cs.appendChild(btn('kanban-settings-action','Переименовать',function(){col.editing=true;col.showSettings=false;render()}));cs.appendChild(btn('kanban-settings-action danger','Удалить колонку',function(){col.confirmDelete=true;render()}));if(col.confirmDelete){cs.appendChild(el('p','kanban-confirm-text','Удалить колонку вместе со всеми задачами?'));cs.appendChild(btn('kanban-inline-primary danger-bg','Да, удалить',function(){board.columns=board.columns.filter(function(x){return x!==col});save();render()}));cs.appendChild(btn('kanban-inline-cancel','Отмена',function(){col.confirmDelete=false;render()}))}section.appendChild(cs)}
+    var addForm=el('form','kanban-column-add'),addInput=inlineInput('','Добавить задачу…',180),addBtn=el('button','kanban-column-add-btn','+');addBtn.type='submit';addBtn.setAttribute('aria-label','Добавить задачу');addForm.appendChild(addInput);addForm.appendChild(addBtn);addForm.addEventListener('submit',function(e){e.preventDefault();var v=addInput.value.trim();if(!v)return;col.items.push({id:uid(),text:v,done:false,subtasks:[]});save();render()});section.appendChild(addForm);
+    var list=el('div','kanban-column-items');col.items.forEach(function(item){list.appendChild(taskCard(col,item))});section.appendChild(list);grid.appendChild(section);
+  });
+  f.appendChild(grid);return f;
+}
+
 function vStats(){
   var f=el('div'),wk=mon(sel),days=[],tot=0,dn=0,best=-1,bi=0;
   for(var i=0;i<7;i++){var s=dayStat(iso(addD(wk,i)));days.push(s);tot+=s.t;dn+=s.d;if(s.d>best){best=s.d;bi=i}}
@@ -688,16 +1637,17 @@ function vStats(){
   days.forEach(function(s,i){var c=el('div'),b=el('i',i===bi&&best>0?'top':s.d?'on':'');b.style.height=Math.max(4,s.d/mx*130)+'px';c.appendChild(el('span','',s.d));c.appendChild(b);c.appendChild(el('span','',DS[i]));bs.appendChild(c)});
   c1.appendChild(bs);two.appendChild(c1);
   var c2=el('section','card');c2.appendChild(el('div','ch','По привычкам'));
-  hgoals().forEach(function(i){var d=0;for(var j=0;j<7;j++)if((S.hlog[iso(addD(wk,j))]||[]).indexOf(i)>-1)d++;
+  hgoals(sel.getFullYear(),sel.getMonth()).forEach(function(i){var d=0;for(var j=0;j<7;j++)if((S.hlog[iso(addD(wk,j))]||[]).indexOf(i)>-1)d++;
     var r=el('div','mini'),w=el('div','row');w.appendChild(el('span','',hname(i)));w.appendChild(el('span','',d+'/7'));w.appendChild(bar(Math.round(d/7*100)));r.appendChild(w);r.style.marginBottom='14px';c2.appendChild(r)});
-  if(!hgoals().length)c2.appendChild(el('div','empty','Впишите привычки на вкладке «Сегодня»'));
+  if(!hgoals(sel.getFullYear(),sel.getMonth()).length)c2.appendChild(el('div','empty','Впишите привычки на вкладке «Сегодня»'));
   two.appendChild(c2);f.appendChild(two);return f}
 
 function render(){closePop();
+  if(['today','focus','tasks','plans','mood','stats'].indexOf(tab)<0)tab='today';
   var tb=document.getElementById('tabs');tb.textContent='';themeLabel();
   TABS.forEach(function(t){var b=btn('tab',t[1],function(){setTab(t[0])});if(t[0]===tab)b.setAttribute('aria-current','page');tb.appendChild(b)});
-  view.textContent='';view.appendChild({today:vToday,calendar:vCal,mood:vMood,money:vMoney,stats:vStats}[tab]())}
-function fromHash(){var h=(location.hash||'').slice(1);if(/^(today|calendar|mood|money|stats)$/.test(h))tab=h}
+  view.textContent='';view.appendChild({today:vToday,focus:vFocus,tasks:vTasks,plans:vPlans,mood:vMood,stats:vStats}[tab]())}
+function fromHash(){var h=(location.hash||'').slice(1);if(/^(today|focus|tasks|plans|mood|stats)$/.test(h))tab=h;else if(h==='calendar'||h==='money')tab='today'}
 window.addEventListener('hashchange',function(){fromHash();render()});
 var TK='life-planner-theme',root=document.documentElement;
 try{var tv=localStorage.getItem(TK);if(tv==='light'||tv==='dark')root.setAttribute('data-theme',tv)}catch(e){}
@@ -705,8 +1655,6 @@ function curTheme(){var t=root.getAttribute('data-theme');if(t)return t;return(w
 function themeLabel(){var b=document.getElementById('theme'),dark=curTheme()==='dark',mobile=window.matchMedia&&window.matchMedia('(max-width: 760px)').matches;b.textContent=mobile?(dark?'☀':'☾'):(dark?'☀ Светлая тема':'☾ Тёмная тема');b.title=dark?'Светлая тема':'Тёмная тема';b.setAttribute('aria-label',b.title)}
 document.getElementById('theme').addEventListener('click',function(){var t=curTheme()==='dark'?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem(TK,t)}catch(e){}themeLabel()});
 window.addEventListener('resize',themeLabel);
-var LOGO_KEY='life-planner-logo';var logoButton=document.getElementById('logo');try{logoButton.textContent=localStorage.getItem(LOGO_KEY)||'◉'}catch(e){logoButton.textContent='◉'}
-logoButton.addEventListener('click',function(){var value=window.prompt('Введите любой символ или эмодзи для логотипа:',logoButton.textContent);if(value===null)return;value=value.trim();if(!value)return;value=Array.from(value).slice(0,4).join('');logoButton.textContent=value;try{localStorage.setItem(LOGO_KEY,value)}catch(e){}});
 fromHash();
 
 // Облачная авторизация и синхронизация
@@ -716,7 +1664,7 @@ var authScreen=document.getElementById('authscreen'),plannerWrap=document.getEle
 function authMessage(msg,isError){authMsg.textContent=msg;authMsg.className='authmsg'+(isError?' err':'')}
 function normalizeState(p){
   p=p||{};
-  return {tasks:p.tasks||{},focus:p.focus||{},money:p.money||[],habits:migH(p),hlog:migL(p),mood:migM(p),mdefs:p.mdefs||defMood(),palettes:p.palettes||defPal(),palActive:p.palActive||'std',custom:p.custom||[],daily:p.daily||[],dchk:p.dchk||{}};
+  return {tasks:p.tasks||{},focus:p.focus||{},money:p.money||[],habits:migH(p),habitsByMonth:p.habitsByMonth||{},hlog:migL(p),mood:migM(p),mdefs:p.mdefs||defMood(),palettes:p.palettes||defPal(),palActive:p.palActive||'std',custom:p.custom||[],daily:p.daily||[],dchk:p.dchk||{},plans:p.plans||{weekly:[],monthly:[]},taskBoard:p.taskBoard||{days:{},someday:[],media:[],finishing:[]}};
 }
 function setAppVisible(on){authScreen.style.display=on?'none':'grid';plannerWrap.style.display=on?'block':'none'}
 function addAccountBar(){
