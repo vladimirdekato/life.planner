@@ -602,22 +602,11 @@ h2,.task-month-head h2,.kanban-head h2{
 .focus-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
 .focus-card-head .ch{margin:0}
 .focus-period-label{font-size:13px;color:var(--mut);white-space:nowrap}
-.focus-check-list{display:grid;gap:2px;min-height:54px}
-.focus-check-row{display:flex;align-items:center;gap:11px;padding:9px 2px;border-bottom:1px solid var(--line)}
-.focus-check{appearance:none;width:21px;height:21px;flex:none;margin:0;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);display:grid;place-items:center;cursor:pointer}
-.focus-check:checked{background:var(--olive);border-color:var(--olive)}
-.focus-check:checked:after{content:'✓';color:var(--on);font-size:13px;font-weight:700}
-.focus-check-text{flex:1;min-width:0;font-size:15px;overflow-wrap:anywhere}
-.focus-check-row.is-done .focus-check-text{color:var(--mut);text-decoration:line-through}
-.focus-delete{border:0;background:transparent;color:var(--mut);font-size:19px;padding:2px 6px;opacity:.65}
-.focus-delete:hover{color:var(--red);opacity:1}
-.focus-empty{padding:12px 2px;color:var(--mut);font-size:14px}
-.focus-add{display:flex;gap:8px;margin-top:12px}
-.focus-add input{flex:1;min-width:0;border:0;border-radius:10px;background:var(--bg);color:var(--ink);padding:11px 13px;font:inherit;font-size:14px}
-.focus-add-btn{width:40px;height:40px;flex:none;border:0;border-radius:11px;background:var(--ink);color:var(--on);font-size:22px;line-height:1}
-.focus-check:focus-visible,.focus-add input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.focus-input{display:block;width:100%;min-height:112px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:12px 14px;font:inherit;font-size:15px;line-height:1.5;outline:none}
+.focus-input:focus{border-color:var(--olive);box-shadow:0 0 0 2px color-mix(in srgb,var(--olive) 18%,transparent)}
+.focus-input::placeholder{color:var(--mut);opacity:.85}
 .focus-card-foot{display:flex;justify-content:space-between;gap:10px;margin-top:7px;color:var(--mut);font-size:12px}
-@media(max-width:760px){.focus-period-head{align-items:flex-start}.focus-period-nav{width:100%;justify-content:flex-start}.focus-card{padding:15px}.focus-card-head{align-items:flex-start;flex-direction:column;gap:3px}.focus-check-text{font-size:15px}.focus-add input{font-size:15px}}
+@media(max-width:760px){.focus-period-head{align-items:flex-start}.focus-period-nav{width:100%;justify-content:flex-start}.focus-card{padding:15px}.focus-card-head{align-items:flex-start;flex-direction:column;gap:3px}.focus-input{font-size:15px;min-height:104px}}
 
 
 /* Вкладка «Сегодня»: чек-лист занимает левую половину, справа резервируем пустое пространство; привычки идут ниже на всю ширину */
@@ -747,57 +736,668 @@ h2,.task-month-head h2,.kanban-head h2{
 }
 
 
-/* фокусировка в стиле таблицы: бежевые шапки, оливковые чекбоксы */
-.fc{--fc-head:#DDD3BF;--fc-cell:#FBFAF3;--fc-line:#1B1B1B;--fc-edge:#E8E4D2;--fc-cb:#6B6A1F;--fc-pink:#E2C4BD;--fc-pink2:#D9A39E;--fc-brown:#8A735F;--fc-ink:#1B1B1B;--fc-mut:#8E897B;--fc-font:'Oswald','Arial Narrow',Impact,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fc{--fc-head:#3A352B;--fc-cell:#1D1C19;--fc-line:#6E6959;--fc-edge:#2E2C26;--fc-cb:#B8B64A;--fc-pink:#8A6962;--fc-pink2:#B98984;--fc-brown:#C2A98F;--fc-ink:#EFEBDD;--fc-mut:#9B9686}}
-:root[data-theme="dark"] .fc{--fc-head:#3A352B;--fc-cell:#1D1C19;--fc-line:#6E6959;--fc-edge:#2E2C26;--fc-cb:#B8B64A;--fc-pink:#8A6962;--fc-pink2:#B98984;--fc-brown:#C2A98F;--fc-ink:#EFEBDD;--fc-mut:#9B9686}
-.fc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.fc-head h2{margin:0}
-.fc-nav{display:flex;align-items:center;gap:8px}
-.fc-range{border:0;background:var(--card);color:var(--ink);border-radius:12px;padding:8px 16px;font:inherit;cursor:pointer}
-.fc-top{display:grid;grid-template-columns:minmax(280px,.95fr) 3fr;gap:16px;align-items:stretch}
-.fc-card{background:var(--fc-cell);border:1px solid var(--fc-edge);border-radius:18px;padding:14px 16px;color:var(--fc-ink);min-width:0}
-.fc-title{font-family:var(--fc-font);font-weight:600;font-size:22px;text-transform:uppercase;letter-spacing:.01em;margin:0 0 8px;text-align:center}
-.fc-chartcard .fc-title{text-align:left;color:var(--fc-mut);text-transform:none;font-weight:500}
-.fc-seg{display:flex;justify-content:center;gap:4px;margin-bottom:8px}
-.fc-seg button{border:1px solid var(--fc-line);background:none;color:var(--fc-ink);border-radius:8px;padding:2px 12px;font-size:12px}
-.fc-seg button[aria-pressed=true]{background:var(--fc-head)}
-.fc-sub{margin-top:8px;font-size:12px;color:var(--fc-mut);text-align:center}
-.fc-tbl{width:100%;border-collapse:collapse;border:1px solid var(--fc-line);table-layout:fixed;background:var(--fc-cell)}
-.fc-tbl th{background:var(--fc-head);color:var(--fc-ink);font-family:var(--fc-font);font-weight:500;text-transform:uppercase;font-size:15px;padding:5px 4px;border-bottom:1px solid var(--fc-line)}
-.fc-tbl td{border-bottom:1px solid var(--fc-line);height:32px;padding:0;color:var(--fc-ink)}
-.fc-tbl td.fcc{width:34px;text-align:center;border-right:1px solid var(--fc-line)}
-.fc-cb{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:0;border:2px solid var(--fc-cb);border-radius:4px;background:none;cursor:pointer;vertical-align:middle;position:relative}
-.fc-cb:checked{background:var(--fc-cb)}
-.fc-cb:checked::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:var(--fc-cell);font-size:13px;line-height:1}
-.fc-cb:disabled{opacity:.5;cursor:default}
-.fc-in{display:block;width:100%;height:31px;border:0;background:transparent;color:var(--fc-ink);font:inherit;font-size:14px;padding:0 8px;min-width:0}
-.fc-in::placeholder{font-style:italic;color:var(--fc-mut)}
-.fc-tbl tr.done .fc-in{text-decoration:line-through;color:var(--fc-mut)}
-.fc-tbl tr.ft td{background:var(--fc-head);font-family:var(--fc-font);font-size:14px;height:30px}
-.fc-tbl td.num{text-align:center;border-right:1px solid var(--fc-line)}
-.fl{display:flex;align-items:center;gap:8px;padding:0 6px}
-.fbar{flex:1;height:14px;min-width:0}.fbar i{display:block;height:100%}
-.fc-ok i{background:var(--fc-cb)}.fc-rest i{background:var(--fc-pink2)}
-.fc-scroll{overflow-x:auto;margin-top:16px;padding-bottom:6px}
-.fc-donuts,.fc-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;min-width:1150px}
-.fc-donuts{margin-bottom:10px}
-.fc-dn{text-align:center;color:var(--ink);font-size:14px;font-family:var(--fc-font)}
-.fc-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--fc-pink);margin-right:6px;vertical-align:-1px}
-.fc-ring{position:relative;width:min(100%,180px);margin:8px auto 0}
-.fc-ring svg{display:block;width:100%;height:auto}
-.fc-ring .c{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;font-weight:500;color:var(--ink)}
-.fc-dn-bg{stroke:var(--fc-pink)}.fc-dn-bg.empty{stroke:var(--line)}.fc-dn-done{stroke:var(--fc-cb)}
-.fc-today th{background:var(--fc-pink)}
-.fc-legend{display:flex;justify-content:center;gap:20px;font-size:13px;margin:2px 0 6px}
-.fc-lsq{color:var(--fc-pink)}.fc-lst{color:var(--fc-brown)}
-.fc-chart svg{width:100%;height:auto;display:block}
-.fc-gl{stroke:var(--fc-edge);stroke-width:1}
-.fc-ax{fill:var(--fc-ink);font-size:13px;font-family:var(--fc-font)}.fc-xl{font-size:12px}
-.fc-area{fill:var(--fc-pink);opacity:.2}
-.fc-set{fill:none;stroke:var(--fc-pink);stroke-width:2.5}.fc-done{fill:none;stroke:var(--fc-brown);stroke-width:2.5}
-.fc-sq{fill:var(--fc-pink)}.fc-star{fill:var(--fc-brown);font-size:16px}
-@media (max-width:900px){.fc-top{grid-template-columns:1fr}}
+/* Только вкладка «Фокусировка»: месячная таблица в стилистике референса */
+.focus-tracker .focus-period-head{align-items:center;margin:4px 0 16px}
+.focus-tracker .focus-period-nav{background:var(--card);border-radius:16px;padding:4px 7px;gap:8px}
+.focus-tracker .focus-period-nav .arr{width:30px;height:30px;border-radius:10px;background:transparent;font-size:22px}
+.focus-tracker .focus-month-label{font-size:16px;color:var(--ink);min-width:132px;text-align:center}
+.focus-tracker .focus-today{background:transparent;border-radius:10px;font-weight:500}
+.focus-table-card{padding:18px 20px 16px;overflow:hidden}
+.focus-table-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.focus-table-title{font-size:17px;font-weight:700;letter-spacing:-.02em}
+.focus-add{border:0;border-radius:12px;background:var(--bg);color:var(--ink);padding:9px 13px;font-size:13px;font-weight:600;white-space:nowrap}
+.focus-table-scroll{width:100%;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:3px}
+.focus-table{width:100%;min-width:880px;border-collapse:separate;border-spacing:0;font-size:13px}
+.focus-table th,.focus-table td{padding:5px 3px;text-align:center;white-space:nowrap}
+.focus-table thead th{font-weight:500;color:var(--mut);vertical-align:bottom;padding-bottom:9px}
+.focus-table .focus-index-head,.focus-table .focus-index{position:sticky;left:0;z-index:3;min-width:34px;background:var(--card);color:var(--mut)}
+.focus-table .focus-name-head,.focus-table .focus-name-cell{position:sticky;left:34px;z-index:3;min-width:190px;max-width:230px;text-align:left;background:var(--card);padding-left:7px;padding-right:10px}
+.focus-table .focus-name-head{z-index:4}
+.focus-table .focus-day-head{min-width:31px;line-height:1.2}
+.focus-table .focus-day-head span{display:block;font-size:11px}
+.focus-table .focus-day-head b{display:block;color:var(--ink);font-size:13px;margin-top:2px}
+.focus-table .focus-day-head.weekend,.focus-table .focus-day-head.weekend b{color:var(--red)}
+.focus-table .focus-day-head.current-day,.focus-table .current-day{background:var(--bg)}
+.focus-table .focus-stat-head{min-width:58px}.focus-table .focus-delete-head{min-width:24px}
+.focus-table tbody td{border-bottom:1px solid var(--line);height:44px}
+.focus-table .focus-name-cell{background:var(--card)}
+.focus-name{width:100%;min-width:0;border:0;border-radius:10px;background:var(--bg);color:var(--ink);padding:9px 11px;font:inherit;font-size:14px;outline:none}
+.focus-name:focus{box-shadow:0 0 0 2px color-mix(in srgb,var(--olive) 35%,transparent)}
+.focus-check{appearance:none;-webkit-appearance:none;width:29px;height:29px;border:1.6px solid var(--line);border-radius:9px;background:transparent;display:inline-grid;place-items:center;margin:0;cursor:pointer;vertical-align:middle;transition:background .15s,border-color .15s}
+.focus-check:checked{background:var(--olive);border-color:var(--olive)}
+.focus-check:checked:after{content:'✓';color:#fff;font-size:17px;font-weight:700;line-height:1}
+.focus-check:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.focus-stat{font-variant-numeric:tabular-nums;font-size:14px;font-weight:500}
+.focus-remove{border:0;background:none;color:var(--mut);font-size:19px;padding:3px 5px}
+.focus-remove:hover{color:var(--red)}
+.focus-total-row td{border-bottom:0!important;color:var(--mut);font-size:13px;height:35px}
+.focus-total-row .focus-total-label,.focus-total-row .focus-total-name{position:sticky;z-index:2;background:var(--card)}
+.focus-total-row .focus-total-label{left:0;min-width:34px}
+.focus-total-row .focus-total-name{left:34px;text-align:left;padding-left:7px;min-width:190px}
+.focus-total-row .focus-day-total{font-variant-numeric:tabular-nums}
+.focus-empty-row td{height:60px!important;text-align:left!important;color:var(--mut);padding-left:14px!important}
+.focus-summary-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:13px;color:var(--mut);font-size:13px}
+.focus-summary-caption{margin-right:3px}
+.focus-chip{display:inline-flex;align-items:center;background:var(--card);color:var(--ink);border-radius:11px;padding:5px 10px;font-size:13px;white-space:nowrap}
+.focus-top-row{margin-top:9px}.focus-muted{font-size:12px;color:var(--mut)}
+@media(max-width:760px){
+ .focus-tracker .focus-period-head{align-items:flex-start;gap:10px}
+ .focus-tracker .focus-period-nav{width:100%;justify-content:flex-start;gap:5px}
+ .focus-tracker .focus-month-label{min-width:120px;font-size:14px}
+ .focus-table-card{padding:14px 12px}.focus-table-top{align-items:center}
+ .focus-table-title{font-size:16px}.focus-add{padding:8px 10px;font-size:12px}
+ .focus-table{min-width:840px}
+ .focus-table .focus-name-head,.focus-table .focus-name-cell{min-width:150px;max-width:150px}
+ .focus-table .focus-index-head,.focus-table .focus-index{min-width:27px}
+ .focus-table .focus-name-head,.focus-table .focus-name-cell{left:27px}
+ .focus-total-row .focus-total-label{min-width:27px}
+ .focus-total-row .focus-total-name{left:27px;min-width:150px}
+ .focus-check{width:25px;height:25px;border-radius:8px}
+ .focus-summary-row{gap:6px;font-size:12px}.focus-chip{font-size:12px;padding:5px 8px}
+}
+
+
+/* Компоновка фокусировки: карточки дня/недели и таблица месяца */
+.focus-tracker .focus-text-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 14px}
+.focus-tracker .focus-text-card{min-width:0;padding:16px 18px;margin:0}
+.focus-tracker .focus-text-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:9px}
+.focus-tracker .focus-text-title{font-size:var(--type-section-title);font-weight:700;line-height:1.3}
+.focus-tracker .focus-textarea{display:block;width:100%;min-height:84px;resize:vertical;border:0;border-radius:11px;background:var(--bg);color:var(--ink);padding:10px 12px;font:inherit;font-size:var(--type-body);line-height:1.5;outline:none}
+.focus-tracker .focus-textarea:focus{box-shadow:0 0 0 2px color-mix(in srgb,var(--olive) 30%,transparent)}
+.focus-tracker .focus-textarea::placeholder{color:var(--mut);opacity:.85}
+.focus-tracker .focus-text-foot{display:flex;justify-content:space-between;gap:8px;margin-top:6px;color:var(--mut);font-size:12px}
+.focus-tracker .focus-table-card{padding:16px 18px;margin:0}
+.focus-tracker .focus-table{font-size:var(--type-body)}
+.focus-tracker .focus-table .focus-name{font-size:var(--type-body);padding:8px 10px}
+.focus-tracker .focus-table tbody td{height:42px}
+@media(max-width:760px){
+ .focus-tracker .focus-text-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+ .focus-tracker .focus-text-card{padding:14px}
+ .focus-tracker .focus-textarea{font-size:var(--type-body-mobile);min-height:76px}
+ .focus-tracker .focus-table-card{padding:13px 12px}
+}
+
+
+/* Фокусировка: три уровня планирования — день, недели месяца, месяцы года */
+.focus-tracker .focus-section{padding:16px 18px;margin:0 0 12px;min-width:0}
+.focus-tracker .focus-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.focus-tracker .focus-section-title{font-size:var(--type-section-title);font-weight:700;line-height:1.3}
+.focus-tracker .focus-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));column-gap:20px}
+.focus-tracker .focus-check-row{display:flex;align-items:center;gap:10px;min-width:0;padding:8px 2px;border-bottom:1px solid var(--line);font-size:var(--type-body)}
+.focus-tracker .focus-list-check{appearance:none;-webkit-appearance:none;width:20px;height:20px;flex:none;border:1.6px solid var(--line);border-radius:6px;background:transparent;display:grid;place-items:center;margin:0;cursor:pointer}
+.focus-tracker .focus-list-check:checked{background:var(--olive);border-color:var(--olive)}
+.focus-tracker .focus-list-check:checked:after{content:'✓';color:#fff;font-size:13px;font-weight:700}
+.focus-tracker .focus-list-label{flex:1;min-width:0;overflow-wrap:anywhere}
+.focus-tracker .focus-check-row.is-done .focus-list-label{color:var(--mut);text-decoration:line-through}
+.focus-tracker .focus-empty-note{color:var(--mut);font-size:var(--type-body);padding:8px 2px}
+.focus-tracker .focus-add-row{display:flex;gap:7px;align-items:center;margin-top:9px;max-width:460px}
+.focus-tracker .focus-add-input{flex:1;min-width:0;border:0;border-radius:10px;background:var(--bg);color:var(--ink);padding:9px 11px;font:inherit;font-size:var(--type-body)}
+.focus-tracker .focus-add-inline{width:34px;height:34px;border:0;border-radius:10px;background:var(--ink);color:var(--on);font-size:20px;line-height:1}
+.focus-tracker .focus-matrix-wrap{width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.focus-tracker .focus-matrix{width:100%;min-width:560px;border-collapse:separate;border-spacing:0;font-size:var(--type-body)}
+.focus-tracker .focus-matrix th,.focus-tracker .focus-matrix td{padding:6px 7px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+.focus-tracker .focus-matrix th{font-weight:500;color:var(--mut);background:var(--card);font-size:var(--type-secondary)}
+.focus-tracker .focus-matrix .focus-matrix-name{width:34%;min-width:190px;text-align:left}
+.focus-tracker .focus-matrix .focus-matrix-period{min-width:66px}
+.focus-tracker .focus-matrix .focus-matrix-del{width:28px;min-width:28px}
+.focus-tracker .focus-matrix .focus-name{font-size:var(--type-body);padding:8px 10px}
+.focus-tracker .focus-matrix-check{height:42px}
+.focus-tracker .focus-matrix .focus-empty-row td{text-align:left;color:var(--mut);padding:14px}
+.focus-tracker .focus-year-matrix{min-width:760px}
+.focus-tracker .focus-year-matrix .focus-matrix-name{min-width:190px;width:24%}
+.focus-tracker .focus-year-matrix .focus-matrix-period{min-width:43px;padding-left:3px;padding-right:3px}
+.focus-tracker .focus-year-matrix .focus-check{width:23px;height:23px;border-radius:7px}
+@media(max-width:760px){
+ .focus-tracker .focus-section{padding:14px}
+ .focus-tracker .focus-list{grid-template-columns:minmax(0,1fr)}
+ .focus-tracker .focus-check-row{font-size:var(--type-body-mobile);padding:10px 2px}
+ .focus-tracker .focus-add-row{max-width:none}
+ .focus-tracker .focus-matrix{min-width:540px}
+ .focus-tracker .focus-year-matrix{min-width:700px}
+}
+
+
+/* Кнопка добавления — в заголовке каждой секции, как в референсе */
+.focus-tracker .focus-section-head{align-items:center}
+.focus-tracker .focus-header-add{margin-left:auto;flex:none;border:0;border-radius:12px;background:var(--bg);color:var(--ink);padding:8px 13px;font:inherit;font-size:13px;font-weight:600;white-space:nowrap}
+.focus-tracker .focus-header-add:hover{background:var(--line)}
+.focus-tracker .focus-day-item-input{flex:1;min-width:0;border:0;border-radius:9px;background:var(--bg);color:var(--ink);padding:8px 10px;font:inherit;font-size:var(--type-body)}
+.focus-tracker .focus-check-row.is-done .focus-day-item-input{text-decoration:line-through;color:var(--mut)}
+@media(max-width:760px){.focus-tracker .focus-header-add{padding:7px 10px;font-size:12px}.focus-tracker .focus-day-item-input{font-size:var(--type-body-mobile)}}
+
+
+/* Дневной и недельный фокус — две равные колонки */
+.focus-tracker .focus-top-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  align-items:stretch;
+  margin-bottom:12px;
+}
+.focus-tracker .focus-top-grid>.focus-section{
+  min-width:0;
+  margin:0;
+  height:100%;
+}
+.focus-tracker .focus-top-grid .focus-list{grid-template-columns:minmax(0,1fr)}
+.focus-tracker .focus-top-grid .focus-matrix-wrap{max-width:100%}
+.focus-tracker .focus-top-grid .focus-matrix{min-width:500px}
+@media(max-width:760px){
+  .focus-tracker .focus-top-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+  .focus-tracker .focus-top-grid>.focus-section{height:auto}
+}
+
+
+/* Переключение даты внутри карточки дневного фокуса */
+.focus-tracker .focus-day-nav{display:flex;align-items:center;gap:4px;margin-left:auto;white-space:nowrap}
+.focus-tracker .focus-day-date{font-size:13px;font-weight:600;color:var(--ink);min-width:94px;text-align:center}
+.focus-tracker .focus-day-arrow{width:27px;height:27px;border:0;border-radius:8px;background:var(--bg);color:var(--mut);font-size:20px;line-height:1;padding:0}
+.focus-tracker .focus-day-today{border:0;border-radius:8px;background:var(--bg);color:var(--ink);padding:5px 8px;font:inherit;font-size:12px}
+.focus-tracker .focus-section-head{flex-wrap:wrap}
+@media(max-width:760px){
+ .focus-tracker .focus-day-nav{order:3;width:100%;margin:2px 0 0;justify-content:flex-start}
+ .focus-tracker .focus-day-date{min-width:110px;text-align:left}
+}
+
+
+/* Компактная плотность интерфейса вкладки «Фокусировка» */
+.focus-tracker .focus-top-grid{gap:10px;margin-bottom:10px}
+.focus-tracker .focus-section{padding:12px 14px;margin-bottom:10px}
+.focus-tracker .focus-section-head{gap:7px;margin-bottom:7px}
+.focus-tracker .focus-section-title{font-size:15px;line-height:1.2}
+.focus-tracker .focus-period-label{font-size:11px}
+.focus-tracker .focus-header-add{padding:6px 10px;border-radius:9px;font-size:12px}
+.focus-tracker .focus-day-nav{gap:3px}
+.focus-tracker .focus-day-date{font-size:12px;min-width:88px}
+.focus-tracker .focus-day-arrow{width:24px;height:24px;font-size:18px}
+.focus-tracker .focus-day-today{padding:4px 7px;font-size:11px}
+.focus-tracker .focus-check-row{gap:7px;padding:5px 1px;font-size:13px}
+.focus-tracker .focus-list-check{width:17px;height:17px;border-radius:5px}
+.focus-tracker .focus-day-item-input{padding:6px 8px;border-radius:7px;font-size:13px}
+.focus-tracker .focus-remove{font-size:16px;padding:2px 4px}
+.focus-tracker .focus-empty-note{font-size:12px;padding:6px 1px}
+.focus-tracker .focus-matrix{font-size:12px}
+.focus-tracker .focus-matrix th,.focus-tracker .focus-matrix td{padding:4px 5px}
+.focus-tracker .focus-matrix th{font-size:11px}
+.focus-tracker .focus-matrix .focus-matrix-name{min-width:160px}
+.focus-tracker .focus-matrix .focus-matrix-period{min-width:56px}
+.focus-tracker .focus-matrix .focus-name{padding:6px 8px;font-size:12px;border-radius:7px}
+.focus-tracker .focus-matrix-check{height:34px}
+.focus-tracker .focus-check{width:24px;height:24px;border-radius:7px}
+.focus-tracker .focus-year-matrix{min-width:700px}
+@media(max-width:760px){
+ .focus-tracker .focus-section{padding:11px 12px}
+ .focus-tracker .focus-section-title{font-size:14px}
+ .focus-tracker .focus-header-add{padding:6px 8px;font-size:11px}
+ .focus-tracker .focus-day-date{font-size:11px}
+ .focus-tracker .focus-matrix .focus-matrix-name{min-width:145px}
+ .focus-tracker .focus-matrix .focus-matrix-period{min-width:50px}
+}
+
+
+/* Единый компактный способ добавления пунктов во всех блоках фокусировки */
+.focus-tracker .focus-section{padding:14px 16px}
+.focus-tracker .focus-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.focus-tracker .focus-add-bar{display:flex;align-items:center;gap:10px;margin:0 0 10px;min-width:0}
+.focus-tracker .focus-add-bar-input{flex:1;min-width:0;height:40px;border:0;border-radius:11px;background:var(--bg);color:var(--ink);padding:0 14px;font:inherit;font-size:14px;outline:none}
+.focus-tracker .focus-add-bar-input::placeholder{color:var(--mut);opacity:.9}
+.focus-tracker .focus-add-bar-input:focus{box-shadow:0 0 0 2px color-mix(in srgb,var(--olive) 24%,transparent)}
+.focus-tracker .focus-add-bar-button{width:40px;height:40px;flex:none;border:0;border-radius:11px;background:var(--ink);color:var(--on);font-size:23px;font-weight:500;line-height:1;display:grid;place-items:center}
+.focus-tracker .focus-add-count{min-width:54px;text-align:right;color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.focus-tracker .focus-check-row{padding:7px 0;gap:12px;border-bottom:0}
+.focus-tracker .focus-list-check{width:22px;height:22px;border-radius:6px;border-color:var(--line)}
+.focus-tracker .focus-day-item-input{background:transparent;padding:5px 0;font-size:14px;border-radius:0}
+.focus-tracker .focus-remove{margin-left:4px;color:var(--mut);font-size:17px}
+.focus-tracker .focus-matrix-wrap{margin-top:2px}
+@media(max-width:760px){
+ .focus-tracker .focus-section{padding:12px}
+ .focus-tracker .focus-add-bar{gap:7px}
+ .focus-tracker .focus-add-bar-input{height:36px;padding:0 10px;font-size:13px}
+ .focus-tracker .focus-add-bar-button{width:36px;height:36px;border-radius:10px}
+ .focus-tracker .focus-add-count{min-width:42px;font-size:12px}
+ .focus-tracker .focus-list-check{width:20px;height:20px}
+}
+
+
+/* Единая сетка и типографика фокусировки — по размерам карточки «Чек-лист дня» */
+.focus-tracker .focus-section{
+  box-sizing:border-box;
+  padding:14px 16px;
+  margin:0;
+  min-width:0;
+  border-radius:26px;
+}
+.focus-tracker .focus-top-grid{
+  gap:12px;
+  margin:0 0 12px;
+  align-items:stretch;
+}
+.focus-tracker .focus-top-grid>.focus-section{height:100%;min-width:0}
+.focus-tracker .focus-section-head{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex-wrap:wrap;
+  gap:8px 12px;
+  margin:0 0 7px;
+  min-height:24px;
+}
+.focus-tracker .focus-section-title{
+  font-size:16px;
+  line-height:1.25;
+  font-weight:700;
+  letter-spacing:0;
+  white-space:nowrap;
+}
+.focus-tracker .focus-period-label{
+  color:var(--mut);
+  font-size:12px;
+  line-height:1.3;
+  white-space:nowrap;
+}
+.focus-tracker .focus-day-nav{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  margin-left:auto;
+  white-space:nowrap;
+}
+.focus-tracker .focus-day-date{font-size:12px;min-width:88px}
+.focus-tracker .focus-day-arrow{width:26px;height:26px;font-size:18px}
+.focus-tracker .focus-day-today{padding:4px 8px;font-size:11px}
+
+/* Поля добавления и кнопки — одинаковые во всех блоках */
+.focus-tracker .focus-add-bar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  width:100%;
+  min-width:0;
+  margin:0 0 6px;
+}
+.focus-tracker .focus-add-bar-input{
+  flex:1 1 auto;
+  width:0;
+  min-width:0;
+  height:40px;
+  box-sizing:border-box;
+  border:0;
+  border-radius:11px;
+  background:var(--bg);
+  color:var(--ink);
+  padding:0 12px;
+  font:inherit;
+  font-size:14px;
+}
+.focus-tracker .focus-add-bar-button{
+  width:40px;
+  height:40px;
+  flex:0 0 40px;
+  border:0;
+  border-radius:11px;
+  background:var(--ink);
+  color:var(--on);
+  font-size:21px;
+}
+.focus-tracker .focus-add-count{
+  min-width:52px;
+  flex:0 0 auto;
+  text-align:right;
+  color:var(--mut);
+  font-size:13px;
+  font-weight:500;
+  font-variant-numeric:tabular-nums;
+}
+.focus-tracker .focus-list{
+  grid-template-columns:minmax(0,1fr);
+  column-gap:0;
+  margin:0;
+}
+.focus-tracker .focus-check-row{
+  display:flex;
+  align-items:center;
+  min-width:0;
+  gap:9px;
+  padding:5px 0;
+  border-bottom:0;
+  font-size:14px;
+  line-height:1.35;
+}
+.focus-tracker .focus-list-check{
+  width:20px;
+  height:20px;
+  flex:0 0 20px;
+  border-radius:6px;
+}
+.focus-tracker .focus-day-item-input{
+  flex:1;
+  min-width:0;
+  height:28px;
+  box-sizing:border-box;
+  padding:3px 0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--ink);
+  font:inherit;
+  font-size:14px;
+}
+.focus-tracker .focus-remove{
+  flex:0 0 auto;
+  margin-left:3px;
+  padding:2px 4px;
+  font-size:16px;
+  line-height:1;
+}
+.focus-tracker .focus-empty-note{
+  padding:5px 0 2px;
+  font-size:12px;
+  line-height:1.4;
+}
+.focus-tracker .focus-matrix-wrap{
+  width:100%;
+  max-width:100%;
+  margin-top:3px;
+}
+.focus-tracker .focus-matrix{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  font-size:13px;
+}
+.focus-tracker .focus-matrix th,
+.focus-tracker .focus-matrix td{
+  padding:5px 6px;
+  line-height:1.3;
+}
+.focus-tracker .focus-matrix th{font-size:12px;font-weight:500}
+.focus-tracker .focus-matrix .focus-matrix-name{
+  width:34%;
+  min-width:155px;
+}
+.focus-tracker .focus-matrix .focus-matrix-period{min-width:58px}
+.focus-tracker .focus-matrix .focus-matrix-del{width:24px;min-width:24px}
+.focus-tracker .focus-matrix .focus-name{
+  width:100%;
+  box-sizing:border-box;
+  height:30px;
+  padding:4px 8px;
+  border-radius:8px;
+  font:inherit;
+  font-size:13px;
+}
+.focus-tracker .focus-matrix-check{height:34px}
+.focus-tracker .focus-check{width:21px;height:21px;border-radius:6px}
+.focus-tracker .focus-year-matrix{min-width:700px}
+.focus-tracker .focus-year-matrix .focus-matrix-name{min-width:170px;width:24%}
+.focus-tracker .focus-year-matrix .focus-matrix-period{min-width:42px}
+@media(max-width:760px){
+  .focus-tracker .focus-section{padding:13px 14px;border-radius:20px}
+  .focus-tracker .focus-top-grid{gap:10px}
+  .focus-tracker .focus-section-title{font-size:15px}
+  .focus-tracker .focus-add-bar{gap:7px}
+  .focus-tracker .focus-add-bar-input{height:36px;font-size:13px;padding:0 10px}
+  .focus-tracker .focus-add-bar-button{width:36px;height:36px;flex-basis:36px;border-radius:10px}
+  .focus-tracker .focus-add-count{min-width:44px;font-size:12px}
+  .focus-tracker .focus-check-row{font-size:13px}
+  .focus-tracker .focus-day-item-input{font-size:13px}
+  .focus-tracker .focus-matrix{min-width:530px}
+  .focus-tracker .focus-year-matrix{min-width:700px}
+}
+
+
+/* FINAL OVERRIDE: одинаковые поля, кнопки, счётчики и чекбоксы во всех фокусах */
+.focus-tracker .focus-add-bar{
+  display:flex!important;
+  align-items:center!important;
+  gap:8px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0 0 6px!important;
+}
+.focus-tracker .focus-add-bar-input{
+  display:block!important;
+  flex:1 1 0!important;
+  width:0!important;
+  min-width:0!important;
+  height:40px!important;
+  min-height:40px!important;
+  max-height:40px!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:0 12px!important;
+  border:0!important;
+  border-radius:11px!important;
+  background:var(--bg)!important;
+  color:var(--ink)!important;
+  font:inherit!important;
+  font-size:14px!important;
+  line-height:40px!important;
+}
+.focus-tracker .focus-add-bar-button{
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 40px!important;
+  width:40px!important;
+  min-width:40px!important;
+  max-width:40px!important;
+  height:40px!important;
+  min-height:40px!important;
+  max-height:40px!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:11px!important;
+  background:var(--ink)!important;
+  color:var(--on)!important;
+  font-size:21px!important;
+  line-height:1!important;
+}
+.focus-tracker .focus-add-count{
+  display:block!important;
+  flex:0 0 62px!important;
+  width:62px!important;
+  min-width:62px!important;
+  max-width:62px!important;
+  margin:0!important;
+  padding:0!important;
+  text-align:right!important;
+  white-space:nowrap!important;
+  font-size:13px!important;
+  line-height:1.2!important;
+  font-variant-numeric:tabular-nums!important;
+}
+
+/* Оба типа чекбоксов приводятся к одному размеру и одному виду */
+.focus-tracker input.focus-list-check,
+.focus-tracker input.focus-check{
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  display:inline-grid!important;
+  place-content:center!important;
+  flex:0 0 20px!important;
+  width:20px!important;
+  min-width:20px!important;
+  max-width:20px!important;
+  height:20px!important;
+  min-height:20px!important;
+  max-height:20px!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:0!important;
+  border:1.6px solid var(--line)!important;
+  border-radius:6px!important;
+  background:transparent!important;
+  vertical-align:middle!important;
+  cursor:pointer!important;
+  transition:background .15s,border-color .15s!important;
+}
+.focus-tracker input.focus-list-check:checked,
+.focus-tracker input.focus-check:checked{
+  background:var(--olive)!important;
+  border-color:var(--olive)!important;
+}
+.focus-tracker input.focus-list-check:checked:after,
+.focus-tracker input.focus-check:checked:after{
+  content:'✓'!important;
+  display:block!important;
+  color:#fff!important;
+  font-family:Arial,sans-serif!important;
+  font-size:13px!important;
+  font-weight:700!important;
+  line-height:1!important;
+  text-align:center!important;
+}
+.focus-tracker input.focus-list-check:focus-visible,
+.focus-tracker input.focus-check:focus-visible{
+  outline:2px solid var(--red)!important;
+  outline-offset:2px!important;
+}
+.focus-tracker .focus-matrix-check{height:34px!important;vertical-align:middle!important}
+.focus-tracker .focus-check-row{min-height:30px!important;align-items:center!important}
+@media(max-width:760px){
+  .focus-tracker .focus-add-bar{gap:7px!important}
+  .focus-tracker .focus-add-bar-input{
+    height:36px!important;min-height:36px!important;max-height:36px!important;
+    line-height:36px!important;padding:0 10px!important;font-size:13px!important;
+  }
+  .focus-tracker .focus-add-bar-button{
+    flex-basis:36px!important;width:36px!important;min-width:36px!important;max-width:36px!important;
+    height:36px!important;min-height:36px!important;max-height:36px!important;border-radius:10px!important;
+  }
+  .focus-tracker .focus-add-count{flex-basis:56px!important;width:56px!important;min-width:56px!important;max-width:56px!important;font-size:12px!important}
+}
+
+
+/* Фокусировка использует те же .add/.go/.hb controls, что и страница «Сегодня». */
+.focus-tracker .focus-add-bar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  width:100%;
+  min-width:0;
+  margin:0 0 6px;
+  max-width:none;
+}
+.focus-tracker .focus-add-bar input{
+  flex:1 1 0;
+  width:0;
+  min-width:0;
+  height:40px;
+  box-sizing:border-box;
+  font:inherit;
+  font-size:14px;
+}
+.focus-tracker .focus-add-bar .go{
+  flex:0 0 40px;
+  width:40px;
+  height:40px;
+  min-height:40px;
+  box-sizing:border-box;
+  padding:0;
+  border-radius:11px;
+  font-size:20px;
+}
+.focus-tracker .focus-add-count{
+  flex:0 0 62px;
+  width:62px;
+  min-width:62px;
+  text-align:right;
+  white-space:nowrap;
+  color:var(--mut);
+  font-size:13px;
+  font-weight:500;
+  font-variant-numeric:tabular-nums;
+}
+.focus-tracker .focus-matrix-check .hb{
+  width:22px;
+  height:22px;
+  margin:0 auto;
+}
+.focus-tracker .focus-check-row .hb{
+  flex:0 0 22px;
+  width:22px;
+  height:22px;
+  margin:0;
+}
+.focus-tracker .focus-day-item-input{
+  flex:1;
+  min-width:0;
+  height:28px;
+  box-sizing:border-box;
+  border:0;
+  background:transparent;
+  color:var(--ink);
+  padding:3px 0;
+  font:inherit;
+  font-size:14px;
+}
+@media(max-width:760px){
+  .focus-tracker .focus-add-bar input{height:36px;font-size:13px}
+  .focus-tracker .focus-add-bar .go{flex-basis:36px;width:36px;height:36px;min-height:36px}
+  .focus-tracker .focus-add-count{flex-basis:56px;width:56px;min-width:56px;font-size:12px}
+}
+
+
+
+/* Match focus checkboxes pixel-for-pixel with the habit grid checkboxes (.hb). */
+.focus-tracker .focus-check-row .hb,
+.focus-tracker .focus-matrix-check .hb{
+  display:inline-grid!important;
+  place-items:center!important;
+  box-sizing:border-box!important;
+  width:22px!important;
+  min-width:22px!important;
+  max-width:22px!important;
+  height:22px!important;
+  min-height:22px!important;
+  max-height:22px!important;
+  flex:0 0 22px!important;
+  margin:0 auto!important;
+  padding:0!important;
+  border:1.7px solid var(--mut)!important;
+  border-radius:5px!important;
+  background:transparent;
+  color:var(--on)!important;
+  font-family:Arial,sans-serif!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  line-height:1!important;
+  text-align:center!important;
+}
+.focus-tracker .focus-check-row .hb{margin:0!important}
+.focus-tracker .focus-check-row .hb[aria-checked=true],
+.focus-tracker .focus-matrix-check .hb[aria-checked=true]{
+  background:var(--olive)!important;
+  border-color:var(--olive)!important;
+}
+
+
+/* Итоги: месячная аналитика */
+.stats-month-nav{gap:10px}
+.stats-month-label{font-size:15px;font-weight:700;color:var(--ink);min-width:130px;text-align:center}
+.stats-month-tiles .tile b{font-size:clamp(28px,4vw,40px)}
+.stats-chart-card{margin-bottom:12px}
+.stats-week-bars{height:160px;gap:12px}
+.stats-week-bars .stats-week-column{gap:4px}
+.stats-week-bars .stats-week-column i{max-width:62px;min-height:5px}
+.stats-week-value{font-size:12px;color:var(--ink);font-variant-numeric:tabular-nums}
+.stats-week-name{font-size:12px;color:var(--ink)}
+.stats-week-range{font-size:10px;color:var(--mut)}
+.stats-month-details .card{min-width:0}
+.stats-progress-row .row{gap:8px;align-items:center}
+.stats-progress-row .row>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.stats-progress-row .row>span:nth-child(2){min-width:48px;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:760px){
+ .stats-month-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .stats-month-tiles .tile{padding:12px}
+ .stats-month-tiles .tile b{font-size:28px}
+ .stats-week-bars{gap:6px;height:145px}
+ .stats-week-bars .stats-week-column i{max-width:38px}
+ .stats-month-nav{flex-wrap:wrap}
+}
+
 
 /* ===== auto-compact ===== */
 .wrap{padding:14px 16px 37px}
@@ -997,36 +1597,87 @@ ul.cl li,.chk .t,.t{font-size:13.5px}
 .focus-today{font-size:12.5px}
 .focus-card{padding:14px 16px}
 .focus-period-label{font-size:12.5px}
-.focus-check-list{min-height:43px}
-.focus-check:checked:after{font-size:12.5px}
-.focus-check-text{font-size:13.5px}
-.focus-delete{font-size:15.5px}
-.focus-empty{font-size:13px}
-.focus-add input{font-size:13px}
-.focus-add-btn{font-size:17px}
+.focus-input{min-height:90px;padding:12px 11px;font-size:13.5px}
 @media(max-width:760px){.focus-card{padding:12px}
-.focus-check-text{font-size:13.5px}
-.focus-add input{font-size:13.5px}}
+.focus-input{font-size:13.5px;min-height:83px}}
 .today-check-grid{gap:12px}
 .today-empty-col{min-height:144px}
 .hab .ch{gap:10px 14px;font-size:14.5px}
 .hab .habit-month-label{font-size:13px}
 .hab .ch .habit-month-arrow{font-size:16.5px}
 @media(max-width:390px){.hab .habit-month-label{font-size:12.5px}}
-.fc-range{padding:8px 12px}
-.fc-top{gap:12px}
-.fc-card{border-radius:12px;padding:11px 12px}
-.fc-title{font-size:17px}
-.fc-tbl th{font-size:13.5px}
-.fc-cb:checked::after{font-size:12.5px}
-.fc-in{font-size:13px}
-.fc-tbl tr.ft td{font-size:13px}
-.fc-dn{font-size:13px}
-.fc-ring .c{font-size:16px}
-.fc-legend{gap:16px;font-size:12.5px}
-.fc-ax{font-size:12.5px}
-.fc-star{font-size:14px}
-
+.focus-tracker .focus-period-nav{border-radius:12px}
+.focus-tracker .focus-period-nav .arr{font-size:17px}
+.focus-tracker .focus-month-label{font-size:14px}
+.focus-table-card{padding:14px 16px 12px}
+.focus-table-title{font-size:14.5px}
+.focus-add{font-size:12.5px}
+.focus-table{font-size:12.5px}
+.focus-table .focus-day-head b{font-size:12.5px}
+.focus-name{font-size:13px}
+.focus-check:checked:after{font-size:14.5px}
+.focus-stat{font-size:13px}
+.focus-remove{font-size:15.5px}
+.focus-total-row td{font-size:12.5px}
+.focus-summary-row{font-size:12.5px}
+.focus-chip{font-size:12.5px}
+@media(max-width:760px){.focus-tracker .focus-month-label{font-size:13px}
+.focus-table-card{padding:11px 12px}
+.focus-table-title{font-size:14px}}
+.focus-tracker .focus-text-grid{gap:11px}
+.focus-tracker .focus-text-card{padding:12px 14px}
+.focus-tracker .focus-textarea{min-height:67px}
+.focus-tracker .focus-table-card{padding:12px 14px}
+@media(max-width:760px){.focus-tracker .focus-text-card{padding:11px}
+.focus-tracker .focus-textarea{min-height:61px}}
+.focus-tracker .focus-section{padding:12px 14px}
+.focus-tracker .focus-list-check:checked:after{font-size:12.5px}
+.focus-tracker .focus-add-inline{font-size:16px}
+.focus-tracker .focus-matrix .focus-empty-row td{padding:11px}
+@media(max-width:760px){.focus-tracker .focus-section{padding:11px}}
+.focus-tracker .focus-header-add{font-size:12.5px}
+.focus-tracker .focus-top-grid{gap:11px}
+.focus-tracker .focus-day-date{font-size:12.5px}
+.focus-tracker .focus-day-arrow{font-size:16px}
+.focus-tracker .focus-section{padding:12px 11px}
+.focus-tracker .focus-section-title{font-size:13.5px}
+.focus-tracker .focus-day-arrow{font-size:15px}
+.focus-tracker .focus-check-row{font-size:12.5px}
+.focus-tracker .focus-day-item-input{font-size:12.5px}
+.focus-tracker .focus-remove{font-size:14px}
+@media(max-width:760px){.focus-tracker .focus-section-title{font-size:13px}}
+.focus-tracker .focus-section{padding:11px 12px}
+.focus-tracker .focus-add-bar-input{padding:0 11px;font-size:13px}
+.focus-tracker .focus-add-bar-button{font-size:17.5px}
+.focus-tracker .focus-add-count{font-size:12.5px}
+.focus-tracker .focus-day-item-input{font-size:13px}
+.focus-tracker .focus-remove{font-size:14.5px}
+@media(max-width:760px){.focus-tracker .focus-add-bar-input{font-size:12.5px}}
+.focus-tracker .focus-section{padding:11px 12px;border-radius:14px}
+.focus-tracker .focus-section-title{font-size:14px}
+.focus-tracker .focus-day-arrow{font-size:15px}
+.focus-tracker .focus-add-bar-input{font-size:13px}
+.focus-tracker .focus-add-bar-button{font-size:16.5px}
+.focus-tracker .focus-add-count{font-size:12.5px}
+.focus-tracker .focus-check-row{font-size:13px}
+.focus-tracker .focus-day-item-input{font-size:13px}
+.focus-tracker .focus-remove{font-size:14px}
+.focus-tracker .focus-matrix{font-size:12.5px}
+.focus-tracker .focus-matrix .focus-name{font-size:12.5px}
+@media(max-width:760px){.focus-tracker .focus-section{padding:13px 11px;border-radius:12px}
+.focus-tracker .focus-section-title{font-size:13.5px}
+.focus-tracker .focus-add-bar-input{font-size:12.5px}
+.focus-tracker .focus-check-row{font-size:12.5px}
+.focus-tracker .focus-day-item-input{font-size:12.5px}}
+.focus-tracker .focus-add-bar input{font-size:13px}
+.focus-tracker .focus-add-bar .go{min-height:32px;font-size:16px}
+.focus-tracker .focus-add-count{font-size:12.5px}
+.focus-tracker .focus-day-item-input{font-size:13px}
+@media(max-width:760px){.focus-tracker .focus-add-bar input{font-size:12.5px}
+.focus-tracker .focus-add-bar .go{min-height:29px}}
+.stats-month-label{font-size:13.5px}
+.stats-month-tiles .tile b{font-size:24px}
+@media(max-width:760px){.stats-month-tiles .tile b{font-size:20px}}
 /* ===== primary = blue ===== */
 .pill,
 .d[aria-pressed=true],
@@ -1041,10 +1692,10 @@ ul.cl li,.chk .t,.t{font-size:13.5px}
 .kanban-column-add-btn,
 .kanban-sub-save,
 .kanban-sub-confirm,
-.focus-add-btn{background:var(--blue);color:#fff}
+.focus-tracker .focus-add-inline,
+.focus-tracker .focus-add-bar-button{background:var(--blue);color:#fff}
 /* ===== Apple style ===== */
 :root{--type-body:13px;--type-body-mobile:13px;--type-secondary:12px;--type-section-title:14px;--type-page-title:22px}
-
 :root{--bg:#F5F5F7;--card:#FFFFFF;--ink:#1D1D1F;--mut:#86868B;--line:#E5E5EA;--red:#FF3B30;--olive:#34C759;--green:#34C759;--blue:#007AFF;--on:#FFFFFF;--fill:rgba(118,118,128,.12);--seg:#FFFFFF;--shadow:0 0 0 .5px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.05)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--card:#1C1C1E;--ink:#F5F5F7;--mut:#98989D;--line:#38383A;--red:#FF453A;--olive:#30D158;--green:#30D158;--blue:#0A84FF;--on:#000000;--fill:rgba(118,118,128,.24);--seg:#636366;--shadow:0 0 0 .5px rgba(255,255,255,.08)}}
 :root[data-theme="dark"]{--bg:#000000;--card:#1C1C1E;--ink:#F5F5F7;--mut:#98989D;--line:#38383A;--red:#FF453A;--olive:#30D158;--green:#30D158;--blue:#0A84FF;--on:#000000;--fill:rgba(118,118,128,.24);--seg:#636366;--shadow:0 0 0 .5px rgba(255,255,255,.08)}
@@ -1068,51 +1719,40 @@ h2{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:2px 0 10px}
 .cb[aria-checked=true]{background:var(--blue);border-color:var(--blue)}
 .hb[aria-checked=true]{background:var(--green);border-color:var(--green)}
 input[type=text],input[type=date],input[type=time],input[type=number],input[type=email],input[type=password],select{border-radius:8px}
-/* фокусировка */
-.fc,:root[data-theme="dark"] .fc,:root:not([data-theme="light"]) .fc{--fc-head:var(--fill);--fc-cell:var(--card);--fc-line:var(--line);--fc-edge:var(--line);--fc-cb:var(--blue);--fc-pink:color-mix(in srgb,var(--mut) 45%,transparent);--fc-pink2:color-mix(in srgb,var(--mut) 45%,transparent);--fc-brown:var(--green);--fc-ink:var(--ink);--fc-mut:var(--mut);--fc-font:inherit}
-.fc-top{grid-template-columns:minmax(230px,.75fr) 3fr;gap:12px}
-.fc-card{border:0;border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
-.fc-title{font-family:inherit;font-size:14px;font-weight:600;text-transform:none;text-align:left;letter-spacing:-.01em;margin:0 0 8px}
-.fc-chartcard .fc-title{color:var(--ink);font-weight:600}
-.fc-seg{justify-content:flex-start;gap:0;background:var(--fill);border-radius:7px;padding:2px;width:max-content;margin-bottom:8px}
-.fc-seg button{border:0;background:none;border-radius:5px;padding:2px 11px;font-size:11.5px;color:var(--ink)}
-.fc-seg button[aria-pressed=true]{background:var(--seg);box-shadow:0 1px 2px rgba(0,0,0,.18)}
-.fc-sub{text-align:left;font-size:11px;margin-top:6px}
-.fc-tbl{border:0;border-collapse:separate;border-spacing:0;background:transparent}
-.fc-tbl th{background:transparent;font-family:inherit;text-transform:none;font-size:12px;font-weight:600;text-align:left;padding:2px 4px 6px;color:var(--mut);border-bottom:.5px solid var(--line)}
-.fc-today th{background:transparent;color:var(--blue)}
-.fc-tbl td{height:26px;border-bottom:.5px solid var(--line)}
-.fc-tbl td.fcc{width:26px;border-right:0}
-.fc-cb{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--mut)}
-.fc-cb:checked{background:var(--blue);border-color:var(--blue)}
-.fc-cb:checked::after{color:#fff;font-size:10px}
-.fc-in{height:25px;font-size:12.5px;padding:0 4px}
-.fc-in::placeholder{font-style:normal}
-.fc-tbl tr.ft td{background:transparent;font-family:inherit;font-size:11px;height:22px;color:var(--mut);border-bottom:0}
-.fc-tbl tr.ft:first-of-type td{border-top:.5px solid var(--line)}
-.fc-tbl td.num{border-right:0;text-align:center;font-variant-numeric:tabular-nums}
-.fl{gap:6px;padding:0 2px}
-.fbar{height:4px;border-radius:2px;background:var(--fill)}.fbar i{border-radius:2px}
-.fc-ok i{background:var(--green)}.fc-rest i{background:var(--blue)}
-.fc-scroll{margin-top:12px}
-.fc-donuts,.fc-days{min-width:960px;gap:10px}
-.fc-dn{font-family:inherit;font-size:11px;color:var(--mut)}
-.fc-dot{width:7px;height:7px;margin-right:5px;vertical-align:1px}
-.fc-ring{width:min(100%,92px);margin-top:6px}
-.fc-ring .c{font-size:13px;font-weight:600}
-.fc-dn-bg{stroke:var(--fc-pink)}.fc-dn-bg.empty{stroke:var(--fill)}.fc-dn-done{stroke:var(--green)}
-.fc-ax{font-family:inherit;font-size:11px;fill:var(--mut)}.fc-xl{font-size:10px}
-.fc-gl{stroke:var(--line);stroke-width:.5}
-.fc-set,.fc-done{stroke-width:2}.fc-area{opacity:.12}
-.fc-star{font-size:12px}
-.fc-legend{font-size:11px;color:var(--mut)}
-.fc-range{background:var(--fill);border-radius:8px;padding:5px 12px;font-size:12px}
-
-.fc-days .fc-tbl{background:var(--card);border-radius:12px;box-shadow:var(--shadow);padding:8px 8px 4px}
-.fc-days .fc-tbl th{padding:0 2px 6px}
-.fc-days .fc-in{font-size:12px}
-.fc-tbl td.fcc{width:24px}
-.fc-in::placeholder{font-size:11.5px}
+.today-check-grid{gap:12px}
+@media(max-width:760px){.today-check-grid{gap:12px}}
+/* тело */
+.bdy-sub{color:var(--mut);margin:0 0 12px}
+.bdy-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.bdy-tile{padding:12px 14px}
+.bdy-tile b{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bdy-tile span{color:var(--mut);font-size:12px}
+.bdy-tile .good,.bdy-lost.good,.bdy-d.good{color:var(--green)}
+.bdy-tile .bad,.bdy-lost.bad,.bdy-d.bad{color:var(--red)}
+.bdy-card{padding:12px 14px;margin-bottom:10px}
+.bdy-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.bdy-head h3{margin:0;font-size:14px;font-weight:600}
+.bdy-add{border:0;background:var(--blue);color:#fff;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:500}
+.bdy-scroll{overflow-x:auto}
+.bdy-tbl{border-collapse:separate;border-spacing:0;width:100%;min-width:1000px}
+.bdy-tbl th{font-size:11.5px;font-weight:600;color:var(--mut);text-align:center;padding:2px 6px 8px;border-bottom:.5px solid var(--line);vertical-align:bottom}
+.bdy-tbl th small{display:block;font-weight:400;font-size:10.5px}
+.bdy-tbl td{padding:3px 4px;border-bottom:.5px solid var(--line);text-align:center;vertical-align:top}
+.bdy-tbl th:first-child,.bdy-tbl td:first-child{position:sticky;left:0;background:var(--card);z-index:1;text-align:left}
+.bdy-in{width:64px;border:0;background:transparent;text-align:center;color:var(--ink);font:inherit;padding:4px 2px;border-radius:6px;min-width:0}
+.bdy-in:hover,.bdy-in:focus{background:var(--fill)}
+.bdy-date{width:120px;text-align:left;padding-left:4px}
+.bdy-d{display:block;font-size:10.5px;line-height:1.1;color:var(--mut);font-variant-numeric:tabular-nums}
+.bdy-lost{display:block;padding:5px 2px;font-weight:600;font-variant-numeric:tabular-nums}
+.bdy-x{border:0;background:none;color:var(--mut);font-size:15px;opacity:0;padding:4px}
+.bdy-tbl tr:hover .bdy-x,.bdy-x:focus-visible{opacity:1}
+.bdy-empty{color:var(--mut);text-align:center;padding:20px 0;border-bottom:0!important}
+.bdy-chart svg{width:100%;height:auto;display:block}
+.bdy-gl{stroke:var(--line);stroke-width:.5}.bdy-ax{fill:var(--mut);font-size:10.5px}
+.bdy-plan{fill:none;stroke:var(--mut);stroke-width:1.8;stroke-dasharray:4 4}
+.bdy-fact{fill:none;stroke:var(--blue);stroke-width:2.2}.bdy-dot{fill:var(--blue)}
+.bdy-legend{display:flex;gap:14px;font-size:11px;color:var(--mut)}
+@media(max-width:760px){.bdy-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -1145,9 +1785,9 @@ var DS=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
 var MG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 var MN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 var CATS=[];
-var TABS=[['today','Сегодня'],['focus','Фокусировка'],['tasks','Задачи'],['plans','Планы'],['mood','Состояние'],['stats','Итоги']];
-var KEY='life-planner-v1',DH=['Чтение','Зарядка/разминка/Осанка','30 минут на разбор контента','Привычка 4'].map(function(n,i){return{id:'h'+i,name:n}}),S={tasks:{},focus:{},money:[],habits:DH.slice(),habitsByMonth:{},hlog:{},daily:[],dchk:{},mood:{rating:{},health:{},anx:{}},mdefs:defMood(),palettes:defPal(),palActive:'std',custom:[],plans:{weekly:[],monthly:[]},taskBoard:{days:{},someday:[],media:[],finishing:[]}};
-try{var r=localStorage.getItem(KEY);if(r){var p=JSON.parse(r);if(p)S={tasks:p.tasks||{},focus:p.focus||{},money:p.money||[],habits:migH(p),habitsByMonth:p.habitsByMonth||{},hlog:migL(p),mood:migM(p),mdefs:p.mdefs||defMood(),palettes:p.palettes||defPal(),palActive:p.palActive||'std',custom:p.custom||[],daily:p.daily||[],dchk:p.dchk||{},plans:p.plans||{weekly:[],monthly:[]},taskBoard:p.taskBoard||{days:{},someday:[],media:[],finishing:[]}}}}catch(e){}
+var TABS=[['today','Сегодня'],['focus','Фокусировка'],['tasks','Планы'],['mood','Состояние'],['body','Тело'],['stats','Итоги']];
+var KEY='life-planner-v1',DH=['Чтение','Зарядка/разминка/Осанка','30 минут на разбор контента','Привычка 4'].map(function(n,i){return{id:'h'+i,name:n}}),S={tasks:{},focus:{},money:[],habits:DH.slice(),habitsByMonth:{},hlog:{},daily:[],dchk:{},mood:{rating:{},health:{},anx:{}},mdefs:defMood(),palettes:defPal(),palActive:'std',custom:[],plans:{weekly:[],monthly:[]},taskBoard:{days:{},someday:[],media:[],finishing:[]},body:{rows:[]}};
+try{var r=localStorage.getItem(KEY);if(r){var p=JSON.parse(r);if(p)S={tasks:p.tasks||{},focus:p.focus||{},money:p.money||[],habits:migH(p),habitsByMonth:p.habitsByMonth||{},hlog:migL(p),mood:migM(p),mdefs:p.mdefs||defMood(),palettes:p.palettes||defPal(),palActive:p.palActive||'std',custom:p.custom||[],daily:p.daily||[],dchk:p.dchk||{},plans:p.plans||{weekly:[],monthly:[]},taskBoard:p.taskBoard||{days:{},someday:[],media:[],finishing:[]},body:p.body||{rows:[]}}}}catch(e){}
 function oldH(p){return p.habits&&p.habits.length&&typeof p.habits[0]==='string'}
 function migH(p){if(!p.habits)return DH.slice();if(oldH(p)){var o=[];p.habits.forEach(function(n,i){if(n.trim())o.push({id:'h'+i,name:n})});return o}return p.habits}
 function migL(p){var l=p.hlog||{};if(!oldH(p))return l;var r={};for(var k in l)r[k]=l[k].map(function(i){return 'h'+i});return r}
@@ -1202,7 +1842,7 @@ function hname(id,y,mo){var hs=habitsFor(y===undefined?sel.getFullYear():y,mo===
 function hgoals(y,mo){var hs=habitsFor(y===undefined?sel.getFullYear():y,mo===undefined?sel.getMonth():mo),g=[];hs.forEach(function(h){if(h.name&&h.name.trim())g.push(h.id)});return g}
 function hday(k){var parts=k.split('-'),g=hgoals(+parts[0],(+parts[1])-1),a=S.hlog[k]||[],d=0;g.forEach(function(i){if(a.indexOf(i)>-1)d++});return{t:g.length,d:d,p:g.length?Math.round(d/g.length*100):0}}
 function cday(k){var a=S.dchk[k]||[],d=0,t=S.daily.length;S.daily.forEach(function(x){if(a.indexOf(x.id)>-1)d++});return{t:t,d:d,p:t?Math.round(d/t*100):0}}
-function dayStat(k){var h=hday(k),c=cday(k);return{t:h.t+c.t,d:h.d+c.d}}
+function dayStat(k){var h=hday(k),c=cday(k),f=fday(k);return{t:h.t+c.t+f.t,d:h.d+c.d+f.d}}
 function vCheck(k){
   var c=el('section','card chk hab'),ch=el('div','ch'),s=cday(k),a=S.dchk[k]||[];
   ch.appendChild(el('span','','Чек-лист дня'));c.appendChild(ch);
@@ -1219,13 +1859,13 @@ function vCheck(k){
   i1.addEventListener('keydown',function(e){if(e.key==='Enter')go.click()});ad.appendChild(i1);ad.appendChild(go);ch.appendChild(ad);ch.appendChild(el('span','',s.d+' из '+s.t));return c}
 
 function vToday(){
-  var k=iso(sel),ts=cday(k),hd=hday(k),f=el('div');
-  var all={t:ts.t+hd.t,d:ts.d+hd.d};all.p=all.t?Math.round(all.d/all.t*100):0;
+  var k=iso(sel),ts=cday(k),hd=hday(k),fd=fday(k),f=el('div');
+  var all={t:ts.t+hd.t+fd.t,d:ts.d+hd.d+fd.d};all.p=all.t?Math.round(all.d/all.t*100):0;
   var h=el('section','card hero'),a=el('div');
   a.appendChild(el('span','pill',sel.getDate()+' '+MG[sel.getMonth()]));
   a.appendChild(el('div','big',DN[(sel.getDay()+6)%7]));
   var rg=ring(all.p),c=el('div','c');c.innerHTML='<b>'+all.p+'<small>%</small></b><small>'+all.d+' из '+all.t+'</small>';rg.appendChild(c);
-  var m=el('div','mini');[['Привычки',hd],['Чек-лист',ts]].forEach(function(x){var s=x[1],r=el('div','row');r.appendChild(el('span','',x[0]));r.appendChild(el('span','',s.d+'/'+s.t));r.appendChild(bar(s.p));m.appendChild(r)});
+  var m=el('div','mini');[['Привычки',hd],['Чек-лист',ts],['Фокус',fd]].forEach(function(x){var s=x[1],r=el('div','row');r.appendChild(el('span','',x[0]));r.appendChild(el('span','',s.d+'/'+s.t));r.appendChild(bar(s.p));m.appendChild(r)});
   h.appendChild(a);h.appendChild(rg);h.appendChild(m);f.appendChild(h);
   var wk=mon(sel),wb=el('div','weekbar');
   wb.appendChild(btn('arr','‹',function(){sel=addD(sel,-7);render()},'Предыдущая неделя'));
@@ -1238,7 +1878,7 @@ function vToday(){
   f.appendChild(sp);
   var todayGrid=el('div','today-check-grid');
   var checkCol=el('div','today-check-col');checkCol.appendChild(vCheck(k));
-  var emptyCol=el('div','today-empty-col');emptyCol.setAttribute('aria-hidden','true');
+  var emptyCol=el('div','today-check-col');emptyCol.appendChild(vFocusDay(k));
   todayGrid.appendChild(checkCol);todayGrid.appendChild(emptyCol);f.appendChild(todayGrid);
   var hb=vHabits(habitSel.getFullYear(),habitSel.getMonth());hb.style.marginBottom='12px';f.appendChild(hb);
   return f}
@@ -1442,79 +2082,210 @@ function vMoney(){
   c.appendChild(ul);f.appendChild(c);return f}
 
 
-var fcMode='weekly',fcFocus=null;
-function fcChart(tot,dn){
-  var W=900,H=300,L=40,R=16,T=14,B=34,mx=Math.max.apply(null,tot.concat([4])),step=mx<=6?1:Math.ceil(mx/6),top=Math.ceil(mx/step)*step,base=H-B,g='',pts=[],pd=[],i,v;
-  function X(i){return L+(W-L-R)*i/6}
-  function Y(v){return T+(H-T-B)*(1-v/top)}
-  for(v=0;v<=top;v+=step)g+='<line class="fc-gl" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'"/><text class="fc-ax" x="'+(L-8)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end">'+v+'</text>';
-  for(i=0;i<7;i++){pts.push(X(i).toFixed(1)+','+Y(tot[i]).toFixed(1));pd.push(X(i).toFixed(1)+','+Y(dn[i]).toFixed(1));
-    g+='<text class="fc-ax fc-xl" x="'+X(i).toFixed(1)+'" y="'+(H-10)+'" text-anchor="'+(i===0?'start':i===6?'end':'middle')+'">'+DN[i].toUpperCase()+'</text>'}
-  g+='<polygon class="fc-area" points="'+L+','+base+' '+pts.join(' ')+' '+(W-R)+','+base+'"/><polyline class="fc-set" points="'+pts.join(' ')+'"/><polyline class="fc-done" points="'+pd.join(' ')+'"/>';
-  for(i=0;i<7;i++)g+='<rect class="fc-sq" x="'+(X(i)-4).toFixed(1)+'" y="'+(Y(tot[i])-4).toFixed(1)+'" width="8" height="8"/><text class="fc-star" x="'+X(i).toFixed(1)+'" y="'+(Y(dn[i])+5).toFixed(1)+'" text-anchor="middle">★</text>';
-  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Поставлено и выполнено по дням недели">'+g+'</svg>'}
-function fcDonut(t,d){
-  var C=2*Math.PI*37.5;
-  return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" class="fc-dn-bg'+(t?'':' empty')+'"/>'+
-    (t&&d?'<circle cx="50" cy="50" r="37.5" fill="none" stroke-width="25" class="fc-dn-done" stroke-dasharray="'+(C*d/t).toFixed(2)+' '+C.toFixed(2)+'" transform="rotate(-90 50 50)"/>':'')+'</svg>'}
+function fday(k){var a=S.focus&&S.focus.daily&&S.focus.daily[k];if(!Array.isArray(a))return{t:0,d:0,p:0};var d=0;a.forEach(function(x){if(x.done)d++});return{t:a.length,d:d,p:a.length?Math.round(d/a.length*100):0}}
+function vFocusDay(k){
+  S.focus=S.focus||{};S.focus.daily=S.focus.daily||{};
+  var arr=Array.isArray(S.focus.daily[k])?S.focus.daily[k]:[],c=el('section','card chk hab'),ch=el('div','ch'),s=fday(k);
+  c.setAttribute('data-fd','1');ch.appendChild(el('span','','Фокус дня'));c.appendChild(ch);
+  var ul=el('ul','cl');if(!arr.length)ul.appendChild(el('li','empty','Добавьте главные дела на этот день. Они же видны во вкладке «Фокусировка».'));
+  arr.forEach(function(x){
+    var li=el('li',x.done?'done':''),cb=btn('hb',x.done?'✓':'',function(){x.done=!x.done;S.focus.daily[k]=arr;save();keep(render)},'Выполнено: '+x.text);
+    cb.setAttribute('role','checkbox');cb.setAttribute('aria-checked',!!x.done);
+    li.appendChild(cb);li.appendChild(el('span','t',x.text));
+    li.appendChild(btn('x','×',function(){S.focus.daily[k]=arr.filter(function(z){return z!==x});save();keep(render)},'Удалить: '+x.text));ul.appendChild(li)});
+  c.appendChild(ul);
+  var ad=el('div','add'),i1=document.createElement('input'),go=btn('go','+',function(){var v=i1.value.trim();if(!v){i1.focus();return}
+    arr.push({id:uid(),text:v,done:false});S.focus.daily[k]=arr;save();keep(render);var n=document.querySelector('.chk[data-fd] .add input');if(n)n.focus()},'Добавить дело');
+  i1.type='text';i1.placeholder='Новое дело';i1.maxLength=100;i1.setAttribute('aria-label','Новое дело на день');
+  i1.addEventListener('keydown',function(e){if(e.key==='Enter')go.click()});ad.appendChild(i1);ad.appendChild(go);ch.appendChild(ad);ch.appendChild(el('span','',s.d+' из '+s.t));return c}
+
+var BCOLS=[['plan','План','кг',0],['fact','Факт','кг',-1],['lost'],['bmi','ИМТ','',-1],['fat','Жир','%',-1],['water','Вода','%',1],['protein','Белок','%',1],['visc','Висцеральный жир','',-1],['muscle','Мышцы','кг',1],['bone','Костная масса','кг',1],['age','Возраст тела','лет',-1]];
+function nfmt(n){return typeof n!=='number'||isNaN(n)?'':String(Math.round(n*100)/100).replace('.',',')}
+function bodyChart(rows){
+  var pts=rows.filter(function(r){return typeof r.fact==='number'||typeof r.plan==='number'});if(pts.length<2)return'';
+  var W=900,H=190,L=40,R=12,T=10,B=24,vals=[],n=pts.length,g='',i;
+  pts.forEach(function(r){['plan','fact'].forEach(function(k){if(typeof r[k]==='number')vals.push(r[k])})});
+  var lo=Math.floor(Math.min.apply(null,vals)-1),hi=Math.ceil(Math.max.apply(null,vals)+1);
+  function X(i){return L+(W-L-R)*i/(n-1)}function Y(v){return T+(H-T-B)*(1-(v-lo)/(hi-lo))}
+  for(i=0;i<=4;i++){var v=lo+(hi-lo)*i/4;g+='<line class="bdy-gl" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'"/><text class="bdy-ax" x="'+(L-6)+'" y="'+(Y(v)+3.5).toFixed(1)+'" text-anchor="end">'+nfmt(Math.round(v*10)/10)+'</text>'}
+  var step=Math.ceil(n/8);
+  pts.forEach(function(r,i){if(i%step===0||i===n-1){var d=r.date.split('-');g+='<text class="bdy-ax" x="'+X(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="'+(i===0?'start':i===n-1?'end':'middle')+'">'+d[2]+'.'+d[1]+'</text>'}});
+  ['plan','fact'].forEach(function(k){var p=[];pts.forEach(function(r,i){if(typeof r[k]==='number')p.push(X(i).toFixed(1)+','+Y(r[k]).toFixed(1))});
+    g+='<polyline class="bdy-'+k+'" points="'+p.join(' ')+'"/>';if(k==='fact')p.forEach(function(q){var c=q.split(',');g+='<circle class="bdy-dot" cx="'+c[0]+'" cy="'+c[1]+'" r="3"/>'})});
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="План и факт веса">'+g+'</svg>'}
+function vBody(){
+  S.body=S.body||{rows:[]};var R=S.body.rows=S.body.rows||[],f=el('div','bdy');
+  var rows=R.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0}),base=null,last=null;
+  rows.forEach(function(r){if(typeof r.fact==='number'){if(base===null)base=r.fact;last=r}});
+  f.appendChild(el('h2','','Тело'));f.appendChild(el('p','bdy-sub','Вес и состав тела по датам: внесите замеры с весов и сравнивайте с планом и с прошлой записью.'));
+  var tl=el('div','bdy-tiles'),lost=last&&base!==null?Math.round((base-last.fact)*100)/100:null,dev=last&&typeof last.plan==='number'?Math.round((last.fact-last.plan)*100)/100:null;
+  [['Вес сейчас',last?nfmt(last.fact)+' кг':'—',''],['Потеряно всего',lost===null?'—':nfmt(lost)+' кг',lost>0?'good':lost<0?'bad':''],['Отклонение от плана',dev===null?'—':(dev>0?'+':'')+nfmt(dev)+' кг',dev>0?'bad':dev<0?'good':''],['Записей',String(rows.length),'']].forEach(function(x){
+    var c=el('div','card bdy-tile'),b=el('b',x[2],x[1]);c.appendChild(b);c.appendChild(el('span','',x[0]));tl.appendChild(c)});
+  f.appendChild(tl);
+  var chs=bodyChart(rows);
+  if(chs){var cc=el('section','card bdy-card bdy-chart'),hd0=el('div','bdy-head');hd0.appendChild(el('h3','','План и факт'));
+    var lg=el('div','bdy-legend');lg.innerHTML='<span>— — План</span><span style="color:var(--blue)">● Факт</span>';hd0.appendChild(lg);cc.appendChild(hd0);
+    var cw=el('div');cw.innerHTML=chs;cc.appendChild(cw);f.appendChild(cc)}
+  var tc=el('section','card bdy-card'),hd=el('div','bdy-head');hd.appendChild(el('h3','','Результаты'));
+  hd.appendChild(btn('bdy-add','+ Запись',function(){R.push({id:uid(),date:iso(new Date())});save();render()}));tc.appendChild(hd);
+  var sc=el('div','bdy-scroll'),tb=el('table','bdy-tbl'),th=el('thead'),tr=el('tr');
+  tr.appendChild(el('th','','Дата'));
+  BCOLS.forEach(function(c){var h=el('th','',c[0]==='lost'?'Всего потеряно':c[1]);var u=c[0]==='lost'?'кг':c[2];if(u)h.appendChild(el('small','',u));tr.appendChild(h)});
+  tr.appendChild(el('th',''));th.appendChild(tr);tb.appendChild(th);
+  var bd=el('tbody');
+  if(!rows.length){var er=el('tr'),ec=el('td','bdy-empty','Пока нет записей. Нажмите «+ Запись» и внесите первые замеры.');ec.colSpan=BCOLS.length+2;er.appendChild(ec);bd.appendChild(er)}
+  rows.forEach(function(r,ri){
+    var row=el('tr'),dc=el('td'),di=document.createElement('input');di.type='date';di.value=r.date;di.className='bdy-in bdy-date';di.setAttribute('aria-label','Дата');
+    di.addEventListener('change',function(){r.date=di.value||iso(new Date());save();render()});dc.appendChild(di);row.appendChild(dc);
+    BCOLS.forEach(function(c){
+      var td=el('td');
+      if(c[0]==='lost'){var v=base!==null&&typeof r.fact==='number'?Math.round((base-r.fact)*100)/100:null;td.appendChild(el('span','bdy-lost'+(v>0?' good':v<0?' bad':''),v===null?'':nfmt(v)));row.appendChild(td);return}
+      var k=c[0],inp=document.createElement('input');inp.type='text';inp.setAttribute('inputmode','decimal');inp.className='bdy-in';inp.value=nfmt(r[k]);inp.setAttribute('aria-label',c[1]+', '+r.date);
+      inp.addEventListener('change',function(){var t=inp.value.trim();if(!t)delete r[k];else{var n=parseFloat(t.replace(',','.'));if(isNaN(n)){inp.value=nfmt(r[k]);return}r[k]=n}save();render()});
+      inp.addEventListener('keydown',function(e){if(e.key==='Enter')inp.blur()});td.appendChild(inp);
+      var prev=null;for(var j=ri-1;j>=0;j--){if(typeof rows[j][k]==='number'){prev=rows[j][k];break}}
+      if(prev!==null&&typeof r[k]==='number'){var d=Math.round((r[k]-prev)*100)/100;if(d!==0){var good=c[3]===0?'':((d<0)===(c[3]<0)?' good':' bad');td.appendChild(el('span','bdy-d'+good,(d>0?'+':'−')+nfmt(Math.abs(d))))}}
+      row.appendChild(td)});
+    var xc=el('td');xc.appendChild(btn('bdy-x','×',function(){S.body.rows=R.filter(function(z){return z!==r});save();render()},'Удалить запись '+r.date));row.appendChild(xc);bd.appendChild(row)});
+  tb.appendChild(bd);sc.appendChild(tb);tc.appendChild(sc);f.appendChild(tc);return f}
+
 function vFocus(){
-  S.focus=S.focus||{};['daily','weekly','monthly'].forEach(function(k){S.focus[k]=S.focus[k]||{}});
-  var f=el('div','fc'),wk=mon(sel),we=addD(wk,6),td=iso(new Date()),mKey=monthKey(sel.getFullYear(),sel.getMonth());
-  function list(kind,key){var m=S.focus[kind],a=m[key];if(a===undefined)return[];
-    if(!Array.isArray(a)){a=String(a||'').split(/\n+/).map(function(t){return t.trim()}).filter(Boolean).map(function(t){return{id:uid(),text:t,done:false}});m[key]=a}return a}
-  function rows(kind,key,arr,ph,n){
-    var tb=document.createElement('tbody'),N=Math.max(n,arr.length+(arr.length>=n?1:0)),ins=[];
-    for(var i=0;i<N;i++)(function(i){
-      var it=arr[i],tr=el('tr',it&&it.done?'done':''),c1=el('td','fcc'),c2=el('td','tx'),cb=document.createElement('input'),ip=document.createElement('input');
-      cb.type='checkbox';cb.className='fc-cb';cb.checked=!!(it&&it.done);cb.disabled=!it;cb.setAttribute('aria-label',it?'Выполнено: '+it.text:'Пустая строка');
-      cb.addEventListener('change',function(){it.done=cb.checked;save();keep(render)});
-      ip.type='text';ip.className='fc-in';ip.maxLength=160;ip.value=it?it.text:'';ip.placeholder=(i===0&&!arr.length)?ph:'';
-      ip.setAttribute('data-fc',kind+'|'+key+'|'+i);ip.setAttribute('aria-label','Задача '+(i+1));
-      ip.addEventListener('focus',function(){if(i>arr.length&&ins[arr.length])ins[arr.length].focus()});
-      ip.addEventListener('change',function(){var v=ip.value.trim();
-        if(it){if(v)it.text=v;else arr.splice(arr.indexOf(it),1)}
-        else if(v){arr.push({id:uid(),text:v,done:false});fcFocus=kind+'|'+key+'|'+arr.length}
-        S.focus[kind][key]=arr;save();keep(render)});
-      ins.push(ip);c1.appendChild(cb);c2.appendChild(ip);tr.appendChild(c1);tr.appendChild(c2);tb.appendChild(tr)})(i);
-    return tb}
-  function foot(tb,t,d){[['Выполнено',d,'fc-ok'],['Осталось',t-d,'fc-rest']].forEach(function(x){
-    var tr=el('tr','ft'),b=el('td','lbl'),w=el('div','fl'),bar=el('span','fbar '+x[2]),fill=el('i');
-    fill.style.width=(t?Math.round(x[1]/t*100):0)+'%';bar.appendChild(fill);w.appendChild(el('span','',x[0]));w.appendChild(bar);b.appendChild(w);
-    tr.appendChild(el('td','num',x[1]));tr.appendChild(b);tb.appendChild(tr)})}
-  function sh(d){return d.getDate()+' '+MG[d.getMonth()].slice(0,3)}
-  var hd=el('div','fc-head'),nv=el('div','fc-nav');
-  hd.appendChild(el('h2','','Фокусировка'));
-  nv.appendChild(btn('arr','‹',function(){sel=addD(sel,-7);render()},'Предыдущая неделя'));
-  nv.appendChild(btn('fc-range',sh(wk)+' – '+sh(we)+' '+we.getFullYear(),function(){sel=new Date();render()},'Перейти к текущей неделе'));
-  nv.appendChild(btn('arr','›',function(){sel=addD(sel,7);render()},'Следующая неделя'));
-  hd.appendChild(nv);f.appendChild(hd);
+  S.focus=S.focus||{};S.focus.months=S.focus.months||{};S.focus.daily=S.focus.daily||{};S.focus.weekly=S.focus.weekly||{};S.focus.yearly=S.focus.yearly||{};
+  if(!window.focusMonthDate)window.focusMonthDate=new Date(sel.getFullYear(),sel.getMonth(),1);
+  var md=new Date(focusMonthDate.getFullYear(),focusMonthDate.getMonth(),1),year=md.getFullYear(),month=md.getMonth(),monthKeyValue=monthKey(year,month);
+  var todayDate=new Date(),today=iso(todayDate),f=el('div','focus-view focus-tracker');
+  window.focusDayDate=new Date(sel.getFullYear(),sel.getMonth(),sel.getDate());
+  var selectedDay=new Date(focusDayDate.getFullYear(),focusDayDate.getMonth(),focusDayDate.getDate()),dayKey=iso(selectedDay);
+  var head=el('div','focus-period-head');head.appendChild(el('h2','','Фокусировка'));
+  var nav=el('div','focus-period-nav');
+  nav.appendChild(btn('arr','‹',function(){focusMonthDate=new Date(year,month-1,1);render()},'Предыдущий месяц'));
+  nav.appendChild(el('strong','focus-month-label',MN[month]+' '+year));
+  nav.appendChild(btn('arr','›',function(){focusMonthDate=new Date(year,month+1,1);render()},'Следующий месяц'));
+  nav.appendChild(btn('focus-today','Сегодня',function(){focusMonthDate=new Date();render()},'Перейти к текущему месяцу'));
+  head.appendChild(nav);f.appendChild(head);
 
-  var tot=[],dn=[],dl=[];
-  for(var i=0;i<7;i++){var d=addD(wk,i),a=list('daily',iso(d));dl.push({d:d,a:a});tot.push(a.length);dn.push(a.filter(function(x){return x.done}).length)}
+  function addTextInput(parent,value,placeholder,cls,onSave){
+    var wrap=el('div',cls||'focus-add-row'),input=document.createElement('input');
+    input.type='text';input.placeholder=placeholder;input.value=value||'';input.className='focus-add-input';
+    input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();onSave(input.value);}});
+    wrap.appendChild(input);wrap.appendChild(btn('focus-add-inline','+',function(){onSave(input.value)},'Добавить пункт'));parent.appendChild(wrap);return input;
+  }
+  function section(title,sub){
+    var card=el('section','card focus-section'),top=el('div','focus-section-head');
+    top.appendChild(el('div','focus-section-title',title));
+    if(sub)top.appendChild(el('span','focus-period-label',sub));
+    card.appendChild(top);return card;
+  }
+  function addSectionAction(card,label,callback){
+    var head=card.querySelector('.focus-section-head');
+    if(head)head.appendChild(btn('focus-header-add','+ '+label,callback));
+  }
+  function focusAddBar(parent,placeholder,onAdd,countText){
+    /* Exact same controls as the Today page checklist: .add input + .go button. */
+    var bar=el('div','add focus-add-bar'),input=document.createElement('input');
+    input.type='text';input.placeholder=placeholder;input.maxLength=100;
+    var count=el('span','focus-add-count',countText||'0');
+    var addButton=btn('go','+',function(){var value=input.value.trim();if(!value){input.focus();return;}onAdd(value);input.value='';input.focus();});
+    input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();addButton.click()}});
+    bar.appendChild(input);bar.appendChild(addButton);bar.appendChild(count);parent.appendChild(bar);
+    return {input:input,count:count};
+  }
+  function makeCheck(label,checked,callback){
+    var row=el('div','focus-check-row'),cb=document.createElement('input');cb.type='checkbox';cb.className='focus-list-check';cb.checked=!!checked;
+    cb.addEventListener('change',function(){callback(cb.checked)});
+    var text=el('span','focus-list-label',label);if(checked)row.classList.add('is-done');
+    row.appendChild(cb);row.appendChild(text);return row;
+  }
+  function makeDelete(parent,callback){parent.appendChild(btn('focus-remove','×',callback,'Удалить пункт'))}
 
-  var top=el('div','fc-top'),lc=el('section','fc-card'),rc=el('section','fc-card fc-chartcard');
-  var wKind=fcMode,wKey=fcMode==='weekly'?iso(wk):mKey,wArr=list(wKind,wKey);
-  lc.appendChild(el('h3','fc-title','Фокусировка на '+(fcMode==='weekly'?'неделю':'месяц')));
-  var sg=el('div','fc-seg');[['weekly','Неделя'],['monthly','Месяц']].forEach(function(m){var b=btn('',m[1],function(){fcMode=m[0];render()});b.setAttribute('aria-pressed',fcMode===m[0]);sg.appendChild(b)});
-  lc.appendChild(sg);
-  var lt=el('table','fc-tbl');lt.appendChild(rows(wKind,wKey,wArr,'',10));lc.appendChild(lt);
-  var wd=wArr.filter(function(x){return x.done}).length;lc.appendChild(el('div','fc-sub',wArr.length?'Выполнено '+wd+' из '+wArr.length:'Впишите главные цели в первую строку'));
-  rc.appendChild(el('h3','fc-title','Поставлено и Выполнено'));
-  var lg=el('div','fc-legend');lg.innerHTML='<span><b class="fc-lsq">■</b> Поставлено</span><span><b class="fc-lst">★</b> Выполнено</span>';rc.appendChild(lg);
-  var ch=el('div','fc-chart');ch.innerHTML=fcChart(tot,dn);rc.appendChild(ch);
-  top.appendChild(lc);top.appendChild(rc);f.appendChild(top);
+  /* Фокус на день: список конкретных действий с отметками для выбранного дня */
+  var dayItems=S.focus.daily[dayKey];
+  if(!Array.isArray(dayItems))dayItems=[];
+  var topGrid=el('div','focus-top-grid');
+  var dayCard=section('Фокус на день','');
+  var dayHead=dayCard.querySelector('.focus-section-head'),dayNav=el('div','focus-day-nav');
+  dayNav.appendChild(btn('focus-day-arrow','‹',function(){sel=new Date(selectedDay.getFullYear(),selectedDay.getMonth(),selectedDay.getDate()-1);render()},'Предыдущий день'));
+  dayNav.appendChild(el('strong','focus-day-date',selectedDay.getDate()+' '+MG[selectedDay.getMonth()]+' '+selectedDay.getFullYear()));
+  dayNav.appendChild(btn('focus-day-arrow','›',function(){sel=new Date(selectedDay.getFullYear(),selectedDay.getMonth(),selectedDay.getDate()+1);render()},'Следующий день'));
+  if(dayKey!==today)dayNav.appendChild(btn('focus-day-today','Сегодня',function(){sel=new Date();render()}));
+  dayHead.appendChild(dayNav);
+  var dayAdd=focusAddBar(dayCard,'Новое дело',function(value){dayItems.push({id:uid(),text:value,done:false});S.focus.daily[dayKey]=dayItems;save();render();},'0 из '+dayItems.length);
+  var dayList=el('div','focus-list');
+  dayItems.forEach(function(item,index){
+    var row=el('div','focus-check-row'+(item.done?' is-done':''));
+    var cb=btn('hb',item.done?'✓':'',function(){item.done=!item.done;S.focus.daily[dayKey]=dayItems;save();render()},'Отметить выполнение: '+(item.text||'задача'));
+    cb.setAttribute('role','checkbox');cb.setAttribute('aria-checked',!!item.done);
+    var taskInput=document.createElement('input');taskInput.type='text';taskInput.className='focus-day-item-input';taskInput.value=item.text||'';taskInput.placeholder='Название задачи';
+    taskInput.addEventListener('change',function(){item.text=taskInput.value.trim();S.focus.daily[dayKey]=dayItems;save()});
+    taskInput.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();item.text=taskInput.value.trim();S.focus.daily[dayKey]=dayItems;save();taskInput.blur()}});
+    row.appendChild(cb);row.appendChild(taskInput);
+    makeDelete(row,function(){dayItems.splice(index,1);S.focus.daily[dayKey]=dayItems;save();render()});dayList.appendChild(row);
+  });
+  if(!dayItems.length)dayList.appendChild(el('div','focus-empty-note','На эту дату пока нет пунктов.'));
+  dayCard.appendChild(dayList);
+  dayAdd.count.textContent=dayItems.filter(function(x){return !!x.done}).length+' из '+dayItems.length;
+  topGrid.appendChild(dayCard);
 
-  var sc=el('div','fc-scroll'),dg=el('div','fc-donuts'),dy=el('div','fc-days');
-  dl.forEach(function(x,i){
-    var t=tot[i],d=dn[i],dd=el('div','fc-dn'),ring=el('div','fc-ring');
-    dd.appendChild(el('div','fc-dl','')).innerHTML='<i class="fc-dot"></i>Осталось '+(t-d);
-    ring.innerHTML=fcDonut(t,d)+'<div class="c">'+(t?d+'/'+t:'–')+'</div>';dd.appendChild(ring);dg.appendChild(dd);
-    var tb=el('table','fc-tbl'+(iso(x.d)===td?' fc-today':'')),th=el('thead'),tr=el('tr'),h=el('th',null,DN[i]);h.colSpan=2;tr.appendChild(h);th.appendChild(tr);var cg=el('colgroup'),k1=el('col');k1.style.width='24px';cg.appendChild(k1);cg.appendChild(el('col'));tb.appendChild(cg);tb.appendChild(th);
-    var body=rows('daily',iso(x.d),x.a,'Задача на день',10);foot(body,t,d);tb.appendChild(body);dy.appendChild(tb)});
-  sc.appendChild(dg);sc.appendChild(dy);f.appendChild(sc);
-  if(fcFocus){var tg=fcFocus;fcFocus=null;setTimeout(function(){var n=f.querySelector('[data-fc="'+tg+'"]');if(n)n.focus()},0)}
-  return f}
+  /* Фокус на неделю: отдельные цели и отметки по неделям выбранного месяца */
+  var wkData=S.focus.weekly[monthKeyValue];
+  if(!wkData||Array.isArray(wkData)){wkData={items:[],checks:{}};S.focus.weekly[monthKeyValue]=wkData}
+  wkData.items=wkData.items||[];wkData.checks=wkData.checks||{};
+  var weekCard=section('Фокус на неделю',MN[month]+' '+year);
+  var weekAdd=focusAddBar(weekCard,'Новое дело',function(value){wkData.items.push({id:uid(),name:value});save();render();},'0 из '+(wkData.items.length*5));
+  function updateWeekCount(){var done=0;wkData.items.forEach(function(it){for(var n=1;n<=5;n++){if(wkData.checks[it.id]&&wkData.checks[it.id][n])done++}});weekAdd.count.textContent=done+' из '+(wkData.items.length*5)}
+  updateWeekCount();
+  var weekWrap=el('div','focus-matrix-wrap'),weekTable=el('table','focus-matrix');
+  var wh=el('tr');wh.appendChild(el('th','focus-matrix-name','Что нужно сделать'));
+  for(var wi=1;wi<=5;wi++)wh.appendChild(el('th','focus-matrix-period',wi+' неделя'));
+  wh.appendChild(el('th','focus-matrix-del',''));var wthead=el('thead');wthead.appendChild(wh);weekTable.appendChild(wthead);
+  var wbody=el('tbody');
+  wkData.items.forEach(function(item,index){
+    var tr=el('tr'),nameCell=el('td','focus-matrix-name'),input=document.createElement('input');input.type='text';input.className='focus-name';input.value=item.name||'';input.placeholder='Название фокуса';
+    input.addEventListener('change',function(){item.name=input.value.trim()||'Без названия';save()});
+    input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();item.name=input.value.trim()||'Без названия';save();input.blur()}});
+    nameCell.appendChild(input);tr.appendChild(nameCell);
+    for(var w=1;w<=5;w++){
+      var td=el('td','focus-matrix-check'),isWeekDone=!!(wkData.checks[item.id]&&wkData.checks[item.id][w]);
+      var cb=btn('hb',isWeekDone?'✓':'',(function(it,num,initial){return function(){wkData.checks[it.id]=wkData.checks[it.id]||{};wkData.checks[it.id][num]=!initial;save();render()}})(item,w,isWeekDone),'Отметить '+w+' неделю');
+      cb.setAttribute('role','checkbox');cb.setAttribute('aria-checked',isWeekDone);td.appendChild(cb);tr.appendChild(td);
+    }
+    var del=el('td','focus-matrix-del');del.appendChild(btn('focus-remove','×',function(){wkData.items.splice(index,1);delete wkData.checks[item.id];save();render()},'Удалить фокус'));tr.appendChild(del);wbody.appendChild(tr);
+  });
+  if(!wkData.items.length){var er=el('tr','focus-empty-row'),ec=el('td','','Добавьте цели на месяц и отмечайте их выполнение по неделям.');ec.colSpan=7;er.appendChild(ec);wbody.appendChild(er)}
+  weekTable.appendChild(wbody);weekWrap.appendChild(weekTable);weekCard.appendChild(weekWrap);
+  topGrid.appendChild(weekCard);
+  f.appendChild(topGrid);
 
+  /* Фокус на месяц: годовая таблица, без дневных колонок */
+  var yrData=S.focus.yearly[year];
+  if(!yrData||Array.isArray(yrData)){yrData={items:[],checks:{}};S.focus.yearly[year]=yrData}
+  yrData.items=yrData.items||[];yrData.checks=yrData.checks||{};
+  var yearCard=section('Фокус на месяц','Год '+year);
+  var yearAdd=focusAddBar(yearCard,'Новое дело',function(value){yrData.items.push({id:uid(),name:value});save();render();},'0 из '+(yrData.items.length*12));
+  function updateYearCount(){var done=0;yrData.items.forEach(function(it){for(var n=0;n<12;n++){if(yrData.checks[it.id]&&yrData.checks[it.id][n])done++}});yearAdd.count.textContent=done+' из '+(yrData.items.length*12)}
+  updateYearCount();
+  var yearWrap=el('div','focus-matrix-wrap'),yearTable=el('table','focus-matrix focus-year-matrix');
+  var yh=el('tr');yh.appendChild(el('th','focus-matrix-name','Цель'));
+  for(var mi=0;mi<12;mi++)yh.appendChild(el('th','focus-matrix-period',MN[mi].slice(0,3)));
+  yh.appendChild(el('th','focus-matrix-del',''));var ythead=el('thead');ythead.appendChild(yh);yearTable.appendChild(ythead);
+  var ybody=el('tbody');
+  yrData.items.forEach(function(item,index){
+    var tr=el('tr'),nameCell=el('td','focus-matrix-name'),input=document.createElement('input');input.type='text';input.className='focus-name';input.value=item.name||'';input.placeholder='Название цели';
+    input.addEventListener('change',function(){item.name=input.value.trim()||'Без названия';save()});
+    input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();item.name=input.value.trim()||'Без названия';save();input.blur()}});
+    nameCell.appendChild(input);tr.appendChild(nameCell);
+    for(var m=0;m<12;m++){
+      var td=el('td','focus-matrix-check'),isMonthDone=!!(yrData.checks[item.id]&&yrData.checks[item.id][m]);
+      var cb=btn('hb',isMonthDone?'✓':'',(function(it,num,initial){return function(){yrData.checks[it.id]=yrData.checks[it.id]||{};yrData.checks[it.id][num]=!initial;save();render()}})(item,m,isMonthDone),'Отметить '+MN[m]);
+      cb.setAttribute('role','checkbox');cb.setAttribute('aria-checked',isMonthDone);td.appendChild(cb);tr.appendChild(td);
+    }
+    var del=el('td','focus-matrix-del');del.appendChild(btn('focus-remove','×',function(){yrData.items.splice(index,1);delete yrData.checks[item.id];save();render()},'Удалить цель'));tr.appendChild(del);ybody.appendChild(tr);
+  });
+  if(!yrData.items.length){var er2=el('tr','focus-empty-row'),ec2=el('td','','Добавьте цели на год и отмечайте месяцы, в которых они выполнены.');ec2.colSpan=14;er2.appendChild(ec2);ybody.appendChild(er2)}
+  yearTable.appendChild(ybody);yearWrap.appendChild(yearTable);yearCard.appendChild(yearWrap);
+  f.appendChild(yearCard);
+  return f;
+}
 
 var planYear=sel.getFullYear(),planMonth=sel.getMonth();
 function vPlans(){
@@ -1562,7 +2333,7 @@ function vTasks(){
   }
   board.columns.forEach(function(c){c.items=Array.isArray(c.items)?c.items:[];});
   var f=el('div','task-view kanban-view');
-  var head=el('div','task-month-head kanban-head');head.appendChild(el('h2','','Задачи'));
+  var head=el('div','task-month-head kanban-head');head.appendChild(el('h2','','Планы'));
   var addColToggle=btn('kanban-add-column','+ Добавить колонку',function(){board.showAddColumn=!board.showAddColumn;render()});
   head.appendChild(addColToggle);f.appendChild(head);
   if(board.showAddColumn){
@@ -1625,29 +2396,82 @@ function vTasks(){
 }
 
 function vStats(){
-  var f=el('div'),wk=mon(sel),days=[],tot=0,dn=0,best=-1,bi=0;
-  for(var i=0;i<7;i++){var s=dayStat(iso(addD(wk,i)));days.push(s);tot+=s.t;dn+=s.d;if(s.d>best){best=s.d;bi=i}}
+  var f=el('div','stats-month-view'),base=window.statsMonthDate||new Date(sel.getFullYear(),sel.getMonth(),1);
+  var y=base.getFullYear(),mo=base.getMonth(),daysInMonth=new Date(y,mo+1,0).getDate();
+  var first=new Date(y,mo,1),offset=(first.getDay()+6)%7,weekCount=Math.ceil((offset+daysInMonth)/7);
+  var totalDone=0,totalPossible=0,bestDay=-1,bestDate=null,weekData=[];
   f.appendChild(el('h2','','Итоги'));
-  var wb=el('div','weekbar');wb.appendChild(btn('arr','‹',function(){sel=addD(sel,-7);render()},'Предыдущая неделя'));
-  var e=addD(wk,6);wb.appendChild(el('span','',wk.getDate()+' '+MG[wk.getMonth()].slice(0,3)+' – '+e.getDate()+' '+MG[e.getMonth()].slice(0,3)));
-  wb.appendChild(btn('arr','›',function(){sel=addD(sel,7);render()},'Следующая неделя'));f.appendChild(wb);
-  var tl=el('div','tiles');[[dn,'Сделано за неделю'],[tot?Math.round(dn/tot*100)+'%':'0%','Выполнение'],[tot,'План на неделю'],[best>0?DS[bi]:'—','Лучший день']].forEach(function(a){var c=el('div','card tile');c.appendChild(el('b','',a[0]));c.appendChild(el('span','',a[1]));tl.appendChild(c)});f.appendChild(tl);
-  var two=el('div','two'),c1=el('section','card');c1.appendChild(el('div','ch','По дням'));
-  var mx=Math.max.apply(null,days.map(function(s){return s.d}).concat([1])),bs=el('div','bars');
-  days.forEach(function(s,i){var c=el('div'),b=el('i',i===bi&&best>0?'top':s.d?'on':'');b.style.height=Math.max(4,s.d/mx*130)+'px';c.appendChild(el('span','',s.d));c.appendChild(b);c.appendChild(el('span','',DS[i]));bs.appendChild(c)});
-  c1.appendChild(bs);two.appendChild(c1);
-  var c2=el('section','card');c2.appendChild(el('div','ch','По привычкам'));
-  hgoals(sel.getFullYear(),sel.getMonth()).forEach(function(i){var d=0;for(var j=0;j<7;j++)if((S.hlog[iso(addD(wk,j))]||[]).indexOf(i)>-1)d++;
-    var r=el('div','mini'),w=el('div','row');w.appendChild(el('span','',hname(i)));w.appendChild(el('span','',d+'/7'));w.appendChild(bar(Math.round(d/7*100)));r.appendChild(w);r.style.marginBottom='14px';c2.appendChild(r)});
-  if(!hgoals(sel.getFullYear(),sel.getMonth()).length)c2.appendChild(el('div','empty','Впишите привычки на вкладке «Сегодня»'));
-  two.appendChild(c2);f.appendChild(two);return f}
+  var nav=el('div','weekbar stats-month-nav');
+  nav.appendChild(btn('arr','‹',function(){window.statsMonthDate=new Date(y,mo-1,1);render()},'Предыдущий месяц'));
+  nav.appendChild(el('strong','stats-month-label',MN[mo]+' '+y));
+  nav.appendChild(btn('arr','›',function(){window.statsMonthDate=new Date(y,mo+1,1);render()},'Следующий месяц'));
+  nav.appendChild(btn('today-small','Сегодня',function(){window.statsMonthDate=new Date();render()},'Текущий месяц'));
+  f.appendChild(nav);
+
+  for(var d=1;d<=daysInMonth;d++){
+    var dateKey=iso(new Date(y,mo,d)),st=dayStat(dateKey);
+    totalDone+=st.d;totalPossible+=st.t;
+    if(st.d>bestDay){bestDay=st.d;bestDate=d}
+  }
+  var bestWeek=0,bestWeekDone=-1;
+  for(var w=0;w<weekCount;w++){
+    var from=Math.max(1,w*7-offset+1),to=Math.min(daysInMonth,(w+1)*7-offset),done=0,possible=0;
+    for(var dd=from;dd<=to;dd++){var stat=dayStat(iso(new Date(y,mo,dd)));done+=stat.d;possible+=stat.t}
+    weekData.push({label:(w+1)+' нед.',done:done,possible:possible,percent:possible?Math.round(done/possible*100):0,from:from,to:to});
+    if(done>bestWeekDone){bestWeekDone=done;bestWeek=w+1}
+  }
+  var tiles=el('div','tiles stats-month-tiles');
+  [
+    [totalDone,'Выполнено за месяц'],
+    [totalPossible?Math.round(totalDone/totalPossible*100)+'%':'0%','Выполнение'],
+    [totalPossible,'Всего отметок по плану'],
+    [bestDate?bestDate+' '+MG[mo].slice(0,3):'—','Самый продуктивный день']
+  ].forEach(function(v){var c=el('div','card tile');c.appendChild(el('b','',String(v[0])));c.appendChild(el('span','',v[1]));tiles.appendChild(c)});
+  f.appendChild(tiles);
+
+  var weeklyCard=el('section','card stats-chart-card');weeklyCard.appendChild(el('div','ch','По неделям'));
+  var maxWeek=Math.max.apply(null,weekData.map(function(x){return x.done}).concat([1])),bars=el('div','bars stats-week-bars');
+  weekData.forEach(function(wk,index){
+    var col=el('div','stats-week-column');
+    col.appendChild(el('span','stats-week-value',String(wk.done)));
+    var bar=el('i',wk.done?'on':'');bar.style.height=Math.max(4,wk.done/maxWeek*112)+'px';col.appendChild(bar);
+    col.appendChild(el('span','stats-week-name',wk.label));
+    col.appendChild(el('small','stats-week-range',wk.from+'–'+wk.to));
+    bars.appendChild(col);
+  });
+  weeklyCard.appendChild(bars);f.appendChild(weeklyCard);
+
+  var two=el('div','two stats-month-details');
+  var habitsCard=el('section','card');habitsCard.appendChild(el('div','ch','Привычки за месяц'));
+  var monthHabits=hgoals(y,mo);
+  monthHabits.forEach(function(id){
+    var count=0;for(var day=1;day<=daysInMonth;day++){if((S.hlog[iso(new Date(y,mo,day))]||[]).indexOf(id)>-1)count++}
+    var row=el('div','mini stats-progress-row'),line=el('div','row');
+    line.appendChild(el('span','',hname(id)));line.appendChild(el('span','',count+'/'+daysInMonth));line.appendChild(bar(Math.round(count/daysInMonth*100)));
+    row.appendChild(line);row.style.marginBottom='10px';habitsCard.appendChild(row);
+  });
+  if(!monthHabits.length)habitsCard.appendChild(el('div','empty','В этом месяце привычки не добавлены.'));
+  two.appendChild(habitsCard);
+
+  var checklistCard=el('section','card');checklistCard.appendChild(el('div','ch','Чек-лист за месяц'));
+  if(S.daily.length){
+    S.daily.forEach(function(item){
+      var count=0;for(var day=1;day<=daysInMonth;day++){if((S.dchk[iso(new Date(y,mo,day))]||[]).indexOf(item.id)>-1)count++}
+      var row=el('div','mini stats-progress-row'),line=el('div','row');
+      line.appendChild(el('span','',item.text));line.appendChild(el('span','',count+'/'+daysInMonth));line.appendChild(bar(Math.round(count/daysInMonth*100)));
+      row.appendChild(line);row.style.marginBottom='10px';checklistCard.appendChild(row);
+    });
+  }else checklistCard.appendChild(el('div','empty','В этом месяце чек-лист не заполнен.'));
+  two.appendChild(checklistCard);f.appendChild(two);
+  return f;
+}
 
 function render(){closePop();
-  if(['today','focus','tasks','plans','mood','stats'].indexOf(tab)<0)tab='today';
+  if(['today','focus','tasks','mood','body','stats'].indexOf(tab)<0)tab='today';
   var tb=document.getElementById('tabs');tb.textContent='';themeLabel();
   TABS.forEach(function(t){var b=btn('tab',t[1],function(){setTab(t[0])});if(t[0]===tab)b.setAttribute('aria-current','page');tb.appendChild(b)});
-  view.textContent='';view.appendChild({today:vToday,focus:vFocus,tasks:vTasks,plans:vPlans,mood:vMood,stats:vStats}[tab]())}
-function fromHash(){var h=(location.hash||'').slice(1);if(/^(today|focus|tasks|plans|mood|stats)$/.test(h))tab=h;else if(h==='calendar'||h==='money')tab='today'}
+  view.textContent='';view.appendChild({today:vToday,focus:vFocus,tasks:vTasks,mood:vMood,body:vBody,stats:vStats}[tab]())}
+function fromHash(){var h=(location.hash||'').slice(1);if(/^(today|focus|tasks|mood|body|stats)$/.test(h))tab=h;else if(h==='calendar'||h==='money')tab='today'}
 window.addEventListener('hashchange',function(){fromHash();render()});
 var TK='life-planner-theme',root=document.documentElement;
 try{var tv=localStorage.getItem(TK);if(tv==='light'||tv==='dark')root.setAttribute('data-theme',tv)}catch(e){}
@@ -1664,7 +2488,7 @@ var authScreen=document.getElementById('authscreen'),plannerWrap=document.getEle
 function authMessage(msg,isError){authMsg.textContent=msg;authMsg.className='authmsg'+(isError?' err':'')}
 function normalizeState(p){
   p=p||{};
-  return {tasks:p.tasks||{},focus:p.focus||{},money:p.money||[],habits:migH(p),habitsByMonth:p.habitsByMonth||{},hlog:migL(p),mood:migM(p),mdefs:p.mdefs||defMood(),palettes:p.palettes||defPal(),palActive:p.palActive||'std',custom:p.custom||[],daily:p.daily||[],dchk:p.dchk||{},plans:p.plans||{weekly:[],monthly:[]},taskBoard:p.taskBoard||{days:{},someday:[],media:[],finishing:[]}};
+  return {tasks:p.tasks||{},focus:p.focus||{},money:p.money||[],habits:migH(p),habitsByMonth:p.habitsByMonth||{},hlog:migL(p),mood:migM(p),mdefs:p.mdefs||defMood(),palettes:p.palettes||defPal(),palActive:p.palActive||'std',custom:p.custom||[],daily:p.daily||[],dchk:p.dchk||{},plans:p.plans||{weekly:[],monthly:[]},taskBoard:p.taskBoard||{days:{},someday:[],media:[],finishing:[]},body:p.body||{rows:[]}};
 }
 function setAppVisible(on){authScreen.style.display=on?'none':'grid';plannerWrap.style.display=on?'block':'none'}
 function addAccountBar(){
