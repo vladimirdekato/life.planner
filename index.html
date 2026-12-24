@@ -3915,7 +3915,7 @@ async function loadCloudForUser(user){
       var put=await cloudClient.from('planner_data').upsert({user_id:user.id,data:S,updated_at:stamp},{onConflict:'user_id'});
       if(put.error)throw put.error;lastCloudUpdatedAt=stamp;
     }
-    cloudReady=true;loadingUserId=null;setAppVisible(true);addAccountBar();render();setCloudStatus('Синхронизировано');
+    cloudReady=true;loadingUserId=null;if(removedTest)save();setAppVisible(true);addAccountBar();render();setCloudStatus('Синхронизировано');
     if(cloudChannel){await cloudClient.removeChannel(cloudChannel);cloudChannel=null}
     cloudChannel=cloudClient.channel('planner-sync-'+user.id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'planner_data',filter:'user_id=eq.'+user.id},function(payload){
       var row=payload.new;if(!row||!row.data||!row.updated_at||row.updated_at===lastCloudUpdatedAt)return;
