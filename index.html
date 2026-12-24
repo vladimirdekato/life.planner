@@ -3494,7 +3494,18 @@ function render(){closePop();
   mobileNav.appendChild(menu);
   tabList().forEach(function(t){var b=btn('tab',t[1],function(){setTab(t[0])});if(t[0]===tab)b.setAttribute('aria-current','page');tb.appendChild(b)});
   var gear=document.getElementById('settingsgear');if(gear){gear.onclick=function(){setTab('settings')};if(tab==='settings')gear.setAttribute('aria-current','page');else gear.removeAttribute('aria-current')}
-  view.textContent='';view.appendChild((({today:vToday,schedule:vSchedule,focus:vFocus,tasks:vTasks,mood:vMood,body:vBody,notes:vNotes,stats:vStats,settings:vSettings})[tab]||function(){return vPage(tab.slice(2))})())}
+  view.textContent='';view.appendChild((({today:vToday,schedule:vSchedule,focus:vFocus,tasks:vTasks,mood:vMood,body:vBody,notes:vNotes,stats:vStats,settings:vSettings})[tab]||function(){return vPage(tab.slice(2))})());
+  if(window.matchMedia&&window.matchMedia('(max-width:760px)').matches){
+    var habitScroller=view.querySelector('.hab .scroll'),todayHead=habitScroller&&habitScroller.querySelector('thead th.cur, tr:first-child th.cur');
+    if(habitScroller&&todayHead){
+      requestAnimationFrame(function(){
+        var first=habitScroller.querySelector('tr:first-child th.sk'),second=habitScroller.querySelector('tr:first-child th.sk2');
+        var fixed=(first?first.offsetWidth:0)+(second?second.offsetWidth:0);
+        habitScroller.scrollLeft=Math.max(0,todayHead.offsetLeft-fixed-6);
+      });
+    }
+  }
+}
 function fromHash(){var h=(location.hash||'').slice(1);if(/^(today|schedule|focus|tasks|mood|body|notes|stats|settings|p-[a-z0-9]+)$/.test(h))tab=h;else if(h==='calendar'||h==='money')tab='today'}
 window.addEventListener('hashchange',function(){fromHash();render()});
 var TK='life-planner-theme',root=document.documentElement;
