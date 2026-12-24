@@ -3586,8 +3586,15 @@ if(!window.supabase||!window.supabase.createClient){authMessage('Не загру
 else{
   cloudClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
   cloudClient.auth.onAuthStateChange(function(event,session){
-    if(session&&session.user){if(!cloudUser||cloudUser.id!==session.user.id||!cloudReady)loadCloudForUser(session.user)}
-    else{cloudReady=false;cloudUser=null;loadingUserId=null;setAppVisible(false);if(event==='SIGNED_OUT')authMessage('Ты вышел из планера. Войди снова, чтобы продолжить.')}
+    if(session&&session.user){
+      // Defer database work until the Supabase auth callback releases its internal lock.
+      setTimeout(function(){
+        if(!cloudUser||cloudUser.id!==session.user.id||!cloudReady)loadCloudForUser(session.user);
+      },0);
+    }else{
+      cloudReady=false;cloudUser=null;loadingUserId=null;setAppVisible(false);
+      if(event==='SIGNED_OUT')authMessage('Ты вышел из планера. Войди снова, чтобы продолжить.');
+    }
   });
   cloudClient.auth.getSession().then(function(r){if(r.data&&r.data.session)loadCloudForUser(r.data.session.user);else setAppVisible(false)}).catch(function(e){authMessage('Ошибка авторизации: '+e.message,true)});
 }
