@@ -3804,11 +3804,24 @@ async function loadCloudForUser(user){
   }catch(e){console.error(e);loadingUserId=null;cloudReady=false;setAppVisible(false);authMessage('Не удалось загрузить данные: '+(e.message||'ошибка подключения'),true)}
 }
 async function handleLogin(e){
-  e.preventDefault();var email=document.getElementById('auth-email').value.trim(),password=document.getElementById('auth-password').value;
-  authMessage('Проверяю данные…');
-  var r=await cloudClient.auth.signInWithPassword({email:email,password:password});
-  if(r.error){authMessage(r.error.message==='Invalid login credentials'?'Неверная почта или пароль':r.error.message,true);return}
-  authMessage('Вход выполнен. Загружаю планер…');
+  e.preventDefault();
+  var email=document.getElementById('auth-email').value.trim(),password=document.getElementById('auth-password').value,loginBtn=document.getElementById('loginbtn');
+  if(!cloudClient){authMessage('Не удалось подключиться к сервису авторизации. Обнови страницу и попробуй ещё раз.',true);return}
+  loginBtn.disabled=true;loginBtn.textContent='Входим…';authMessage('Проверяю данные…');
+  try{
+    var r=await cloudClient.auth.signInWithPassword({email:email,password:password});
+    if(r.error)throw r.error;
+    if(!r.data||!r.data.session||!r.data.user)throw new Error('Сервис не вернул активную сессию. Проверь почту и пароль.');
+    authMessage('Вход выполнен. Загружаю планер…');
+    await loadCloudForUser(r.data.user);
+  }catch(e){
+    console.error('Ошибка входа:',e);
+    var message=e&&e.message?e.message:'Неизвестная ошибка авторизации';
+    if(message==='Invalid login credentials')message='Неверная почта или пароль';
+    authMessage(message,true);
+  }finally{
+    loginBtn.disabled=false;loginBtn.textContent='Войти';
+  }
 }
 document.getElementById('authform').addEventListener('submit',handleLogin);
 document.getElementById('signupbtn').addEventListener('click',async function(){
