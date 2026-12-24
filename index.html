@@ -2320,6 +2320,24 @@ input[type=text],input[type=date],input[type=time],input[type=number],input[type
   }
 }
 
+
+/* Clearly labeled jump to today in the weekly calendar */
+.weekbar .week-today{
+  width:auto!important;
+  min-width:0!important;
+  height:30px!important;
+  padding:0 12px!important;
+  border-radius:16px!important;
+  white-space:nowrap!important;
+  font-size:12px!important;
+  font-weight:600!important;
+  background:var(--card)!important;
+  color:var(--ink)!important;
+}
+@media(max-width:760px){
+  .weekbar .week-today{height:30px!important;padding:0 12px!important;font-size:12px!important}
+}
+
 </style>
 </head>
 <body>
@@ -2508,7 +2526,7 @@ function vToday(){
   wb.appendChild(btn('arr','‹',function(){sel=addD(sel,-7);render()},'Предыдущая неделя'));
   var e=addD(wk,6);wb.appendChild(el('span','',wk.getDate()+' '+MG[wk.getMonth()].slice(0,3)+' – '+e.getDate()+' '+MG[e.getMonth()].slice(0,3)));
   wb.appendChild(btn('arr','›',function(){sel=addD(sel,7);render()},'Следующая неделя'));
-  wb.appendChild(btn('arr','•',function(){sel=new Date();render()},'Сегодня'));f.appendChild(wb);
+  wb.appendChild(btn('arr week-today','Сегодня',function(){sel=new Date();render()},'Перейти к сегодняшнему дню'));f.appendChild(wb);
   var sp=el('div','strip');
   for(var i=0;i<7;i++)(function(d){var kk=iso(d),s=dayStat(kk),b=btn('d'+(kk===iso(new Date())?' today':''),'',function(){sel=d;render()});
     b.setAttribute('aria-pressed',kk===k);b.appendChild(el('span','',DS[i]));b.appendChild(el('span','n'+(s.t&&s.d===s.t?' all':s.d?' part':''),d.getDate()));sp.appendChild(b)})(addD(wk,i));
