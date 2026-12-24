@@ -734,15 +734,20 @@ h2,.task-month-head h2,.kanban-head h2{
 .hab .hn:focus{border-color:var(--line);outline:0}
 .hab .foot td{border-top:1px solid var(--line)}
 @media(max-width:760px){
-  .hab .ch{gap:9px 10px}
-  .hab .ch > span:first-child{width:100%}
-  .hab .ch .habit-month-nav{margin:0 auto 0 0}
-  .hab .ch .addh{margin:0 0 0 auto}
+  .hab .ch{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px 8px}
+  .hab .ch > span:first-child{grid-column:1/-1;width:auto}
+  .hab .ch .habit-month-nav{grid-column:1;grid-row:2;display:flex;justify-content:space-between;gap:1px;margin:0;width:100%;min-width:0;box-sizing:border-box}
+  .hab .ch .habit-month-label{min-width:0;flex:1;padding:0 3px;font-size:13px}
+  .hab .ch .habit-month-arrow{flex:0 0 27px;width:27px}
+  .hab .ch .habit-month-today{flex:0 0 auto;padding:5px 6px;font-size:11px}
+  .hab .ch .addh{grid-column:2;grid-row:2;justify-self:end;margin:0;padding:7px 9px;white-space:nowrap;font-size:11px}
 }
 @media(max-width:390px){
-  .hab .ch{gap:8px}
-  .hab .habit-month-label{min-width:105px;font-size:13px}
-  .hab .ch .habit-month-today{padding:5px 7px}
+  .hab .ch{gap:8px 6px}
+  .hab .ch .habit-month-arrow{flex-basis:24px;width:24px}
+  .hab .ch .habit-month-label{font-size:12px}
+  .hab .ch .habit-month-today{padding:5px 5px;font-size:10px}
+  .hab .ch .addh{padding:7px 7px;font-size:10px}
 }
 
 
