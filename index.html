@@ -3588,11 +3588,11 @@ function vProjects(){
  var f=el('div','prj'),head=el('div','prj-top'),intro=el('div','');intro.appendChild(el('h2','','Контент и календарь'));intro.appendChild(el('p','','Общий календарь задач и публикаций. Контент-план — по отдельным проектам.'));head.appendChild(intro);f.appendChild(head);
  var tabs=el('div','prj-tabs');[['calendar','Календарь'],['content','Контент-план']].forEach(function(x){tabs.appendChild(btn('prj-tab'+(H.view===x[0]?' active':''),x[1],function(){H.view=x[0];save();render()}))});f.appendChild(tabs);
  function allEvents(k){
-  var out=[];var sd=S.schedule&&S.schedule.days||{};(sd[k]||[]).forEach(function(x){out.push({title:x.text||'Задача',time:x.start||'',kind:'Задача'})});
+  var out=[];var sd=S.schedule&&S.schedule.days||{};(sd[k]||[]).forEach(function(x){out.push({title:x.text||'Задача',time:x.start||'',kind:'Задача',done:!!x.done,toggle:function(v){x.done=v;save();render()}})});
   (S.tasks&&S.tasks[k]||[]).forEach(function(x){out.push({title:x.text||'Задача',time:x.time||'',kind:'Задача'})});
   var tb=S.taskBoard&&S.taskBoard.boards||[];tb.forEach(function(board){(board.columns||[]).forEach(function(col){(col.items||[]).forEach(function(x){if(x.date===k)out.push({title:x.text||'Задача',time:x.time||'',kind:board.title||'Мои заметки'})})})});
   (H.tasks||[]).filter(function(x){return x.date===k}).forEach(function(x){out.push({title:x.title||x.text||'Задача',time:x.time||'',kind:'Проект'})});
-  H.posts.filter(function(x){return x.date===k}).forEach(function(x){var p=H.projects.filter(function(z){return z.id===x.projectId})[0];out.push({title:x.title,time:x.time||'',kind:(p?p.name+' · ':'')+(x.social||'Публикация')})});
+  H.posts.filter(function(x){return x.date===k}).forEach(function(x){var p=H.projects.filter(function(z){return z.id===x.projectId})[0];out.push({title:x.title,time:x.time||'',kind:(p?p.name+' · ':'')+(x.social||'Публикация')+' · '+(x.type||'')})});
   return out;
  }
  function monthCalendar(target,selected,onPick,withEvents){
@@ -3628,6 +3628,7 @@ function vProjects(){
   })(addD(start,di));
   cal.appendChild(grid);f.appendChild(cal);
  }
+ }else{
   var top=el('div','prj-section-head');top.appendChild(el('b','','Проекты'));top.appendChild(btn('prj-primary','＋ Добавить проект',function(){var name=prompt('Название проекта');if(!name||!name.trim())return;H.projects.push({id:uid(),name:name.trim(),created:iso(new Date())});save();render()}));f.appendChild(top);
   var cards=el('div','prj-projects');
   if(!H.projects.length)cards.appendChild(el('section','prj-empty','Создай проект, чтобы вести для него отдельный контент-план.'));
