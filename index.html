@@ -2119,6 +2119,26 @@ input[type=text],input[type=date],input[type=time],input[type=number],input[type
 :root[data-theme="dark"] .stats-ring-wrap:before{background:var(--card)}
 :root[data-theme="dark"] .stats-kpi{background:linear-gradient(135deg,color-mix(in srgb,var(--kpi-color) 13%,var(--card)),var(--card));border-color:var(--line)}
 
+
+/* Mobile navigation: compact trigger + readable section list */
+.mobile-nav{display:none}
+@media(max-width:760px){
+  nav{grid-template-columns:repeat(4,auto)!important;justify-content:end;align-items:center;gap:7px}
+  nav>.settings-gear{grid-column:2;grid-row:1;width:40px;height:40px}
+  nav>.themebtn{grid-column:1;grid-row:1;justify-self:end}
+  nav>.cloudbar{display:contents}
+  nav>.cloudbar>button:nth-of-type(1){grid-column:3;grid-row:1}
+  nav>.cloudbar>button:nth-of-type(2){grid-column:4;grid-row:1}
+  nav>.cloudbar>span{grid-column:1/-1;grid-row:3;justify-self:start}
+  nav>.mobile-nav{display:block;grid-column:1/-1;grid-row:2;position:relative;width:100%;min-width:0}
+  nav>.mobile-nav .mobile-nav-trigger{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:600;text-align:left}
+  nav>.mobile-nav .mobile-nav-menu{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:50;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.22);max-height:min(65vh,420px);overflow-y:auto}
+  nav>.mobile-nav.open .mobile-nav-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  nav>.mobile-nav .mobile-nav-item{min-width:0;padding:12px 10px;border:0;border-radius:9px;background:var(--bg);color:var(--ink);text-align:left;font-size:14px}
+  nav>.mobile-nav .mobile-nav-item[aria-current=page]{background:var(--ink);color:var(--on)}
+  nav>.tabs{display:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -3262,6 +3282,17 @@ function vSettings(){
 function render(){closePop();
   if(tab!=='settings'&&!tabList().some(function(t){return t[0]===tab}))tab=tabList()[0]?tabList()[0][0]:'settings';
   var tb=document.getElementById('tabs');tb.textContent='';themeLabel();
+  var mobileNav=document.getElementById('mobile-nav');
+  if(!mobileNav){mobileNav=el('div','mobile-nav');mobileNav.id='mobile-nav';tb.parentNode.insertBefore(mobileNav,tb)}
+  mobileNav.textContent='';
+  var currentLabel=tab==='settings'?'Настройки':(tabList().filter(function(t){return t[0]===tab})[0]||['','Разделы'])[1];
+  var menuBtn=btn('mobile-nav-trigger','☰  '+currentLabel+'  ▾',function(){
+    var opened=mobileNav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',opened?'true':'false');
+  });
+  menuBtn.setAttribute('aria-expanded','false');mobileNav.appendChild(menuBtn);
+  var menu=el('div','mobile-nav-menu');menu.setAttribute('role','menu');
+  tabList().forEach(function(t){var b=btn('mobile-nav-item',t[1],function(){mobileNav.classList.remove('open');setTab(t[0])});b.setAttribute('role','menuitem');if(t[0]===tab)b.setAttribute('aria-current','page');menu.appendChild(b)});
+  mobileNav.appendChild(menu);
   tabList().forEach(function(t){var b=btn('tab',t[1],function(){setTab(t[0])});if(t[0]===tab)b.setAttribute('aria-current','page');tb.appendChild(b)});
   var gear=document.getElementById('settingsgear');if(gear){gear.onclick=function(){setTab('settings')};if(tab==='settings')gear.setAttribute('aria-current','page');else gear.removeAttribute('aria-current')}
   view.textContent='';view.appendChild((({today:vToday,schedule:vSchedule,focus:vFocus,tasks:vTasks,mood:vMood,body:vBody,notes:vNotes,stats:vStats,settings:vSettings})[tab]||function(){return vPage(tab.slice(2))})())}
