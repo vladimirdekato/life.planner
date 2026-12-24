@@ -619,12 +619,13 @@ h2,.task-month-head h2,.kanban-head h2{
 
 
 /* Вкладка «Сегодня»: чек-лист занимает левую половину, справа резервируем пустое пространство; привычки идут ниже на всю ширину */
-.today-check-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch;margin-bottom:12px}
-.today-check-col{min-width:0}
-.today-check-col>.card{height:100%;margin-bottom:0}
-.today-empty-col{min-height:180px}
+.today-check-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin-bottom:12px}
+.today-check-col{min-width:0;align-self:start}
+.today-check-col>.card{height:auto;min-height:0;margin-bottom:0;align-self:start}
+.today-empty-col{min-height:0}
 @media(max-width:760px){
-  .today-check-grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .today-check-grid{grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+  .today-check-col,.today-check-col>.card{height:auto!important;min-height:0!important;align-self:start}
   .today-empty-col{display:none}
 }
 
