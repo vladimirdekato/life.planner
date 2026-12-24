@@ -3627,7 +3627,6 @@ function vProjects(){
    grid.appendChild(cell)
   })(addD(start,di));
   cal.appendChild(grid);f.appendChild(cal);
- }
  }else{
   var top=el('div','prj-section-head');top.appendChild(el('b','','Проекты'));top.appendChild(btn('prj-primary','＋ Добавить проект',function(){var name=prompt('Название проекта');if(!name||!name.trim())return;H.projects.push({id:uid(),name:name.trim(),created:iso(new Date())});save();render()}));f.appendChild(top);
   var cards=el('div','prj-projects');
