@@ -3742,7 +3742,9 @@ function vProjects(){
  var H=S.projectHub=S.projectHub||{};
  H.projects=H.projects||[];H.posts=H.posts||[];
  H.socials=H.socials&&H.socials.length?H.socials:['ВКонтакте','Инстаграм'];
+ ['ВКонтакте','Инстаграм'].forEach(function(v){if(H.socials.indexOf(v)<0)H.socials.push(v)});
  H.contentTypes=H.contentTypes&&H.contentTypes.length?H.contentTypes:['Пост','Сторис'];
+ ['Пост','Сторис'].forEach(function(v){if(H.contentTypes.indexOf(v)<0)H.contentTypes.push(v)});
  H.view=H.view||'calendar';H.selectedDate=H.selectedDate||iso(new Date());
  function allEvents(k){
   var out=[],sd=S.schedule&&S.schedule.days||{};
