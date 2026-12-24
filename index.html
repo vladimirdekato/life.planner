@@ -2603,6 +2603,7 @@ function ensureTaskBoards(){
     if(!board.columns.length)board.columns.push({id:uid(),title:'Мои задачи',items:[]});
     board.columns.forEach(function(c){c.items=Array.isArray(c.items)?c.items:[];c.items.forEach(function(it){it.subtasks=Array.isArray(it.subtasks)?it.subtasks:[]})});
   });
+  if(b.boards[0].columns[0]&&b.boards[0].columns[0].title==='Мои задачи')b.boards[0].columns[0].title='Мои заметки';
   if(!b.boards.some(function(x){return x.id===b.activeBoardId}))b.activeBoardId=b.boards[0].id;
   // One-time migration: existing homepage ideas become tasks in the inbox.
   if(!b.inboxMigrated){
@@ -2630,7 +2631,7 @@ function vWish(){
   ch.appendChild(el('span','','Хочу сделать'));
   ch.appendChild(miniAdd('','Новая задача',function(v){addInboxTask(v);var n=document.querySelector('.wish .ch input');if(n)n.focus()}));
   ch.appendChild(el('span','',W.filter(function(x){return x.done}).length+' из '+W.length));c.appendChild(ch);
-  if(!W.length)ul.appendChild(el('li','empty','Новые задачи со стартовой страницы попадают в первую колонку «Мои задачи».'));
+  if(!W.length)ul.appendChild(el('li','empty','Новые задачи со стартовой страницы попадают сюда — в «Мои заметки».'));
   doneLast(W,function(x){return x.done}).forEach(function(task){
     task.subtasks=Array.isArray(task.subtasks)?task.subtasks:[];
     var li=wishRow(task,W,'plan');
@@ -2650,7 +2651,7 @@ function vToday(){
   a.appendChild(el('div','big','Привет, Владимир'));
   var dateLine=el('div','greet-date');if(k===iso(now))dateLine.appendChild(el('span','today-date-label','Сегодня'));dateLine.appendChild(el('span','',DN[(now.getDay()+6)%7].toLowerCase()+', '+now.getDate()+' '+MG[now.getMonth()]+' '+now.getFullYear()+' года'));a.appendChild(dateLine);
   if(k!==iso(now))a.appendChild(el('div','sub','Ниже показан день: '+sel.getDate()+' '+MG[sel.getMonth()]));
-  var qa=el('div','add quick'),qi=document.createElement('input'),qb=btn('go','+',function(){if(!addInboxTask(qi.value)){qi.focus();return}var n=document.querySelector('.quick input');if(n)n.focus()},'Добавить задачу в «Мои задачи»');
+  var qa=el('div','add quick'),qi=document.createElement('input'),qb=btn('go','+',function(){if(!addInboxTask(qi.value)){qi.focus();return}var n=document.querySelector('.quick input');if(n)n.focus()},'Добавить заметку в «Мои заметки»');
   qi.type='text';qi.maxLength=150;qi.placeholder='Добавить задачу в «Мои задачи»';qi.setAttribute('aria-label',qi.placeholder);
   qi.addEventListener('keydown',function(e){if(e.key==='Enter')qb.click()});qa.appendChild(qi);qa.appendChild(qb);a.appendChild(qa);
   var rg=ring(all.p),c=el('div','c');c.innerHTML='<b>'+all.p+'<small>%</small></b><small>'+all.d+' из '+all.t+'</small>';rg.appendChild(c);
@@ -3422,7 +3423,7 @@ function vTasks(){
       colorInput.addEventListener('change',function(){col.color=colorInput.value;save();render()});
       colorRow.appendChild(colorInput);cs.appendChild(colorRow);
       cs.appendChild(btn('kanban-settings-action','Вернуть цвет по умолчанию',function(){delete col.color;save();render()}));
-      cs.appendChild(btn('kanban-settings-action','Переименовать',function(){col.editing=true;col.showSettings=false;render()}));cs.appendChild(btn('kanban-settings-action danger','Удалить колонку',function(){col.confirmDelete=true;render()}));if(col.confirmDelete){cs.appendChild(el('p','kanban-confirm-text','Удалить колонку вместе со всеми задачами?'));cs.appendChild(btn('kanban-inline-primary danger-bg','Да, удалить',function(){board.columns=board.columns.filter(function(x){return x!==col});save();render()}));cs.appendChild(btn('kanban-inline-cancel','Отмена',function(){col.confirmDelete=false;render()}))}section.appendChild(cs)}
+      cs.appendChild(btn('kanban-settings-action','Переименовать',function(){col.editing=true;col.showSettings=false;render()}));if(col!==inboxColumn())cs.appendChild(btn('kanban-settings-action danger','Удалить колонку',function(){col.confirmDelete=true;render()}));else cs.appendChild(el('p','kanban-confirm-text','Это основная колонка для новых заметок. Её нельзя удалить.'));if(col!==inboxColumn()&&col.confirmDelete){cs.appendChild(el('p','kanban-confirm-text','Удалить колонку вместе со всеми задачами?'));cs.appendChild(btn('kanban-inline-primary danger-bg','Да, удалить',function(){board.columns=board.columns.filter(function(x){return x!==col});save();render()}));cs.appendChild(btn('kanban-inline-cancel','Отмена',function(){col.confirmDelete=false;render()}))}section.appendChild(cs)}
     var addForm=el('form','kanban-column-add'),addInput=inlineInput('','Добавить задачу…',180),addBtn=el('button','kanban-column-add-btn','+');addBtn.type='submit';addBtn.setAttribute('aria-label','Добавить задачу');addForm.appendChild(addInput);addForm.appendChild(addBtn);addForm.addEventListener('submit',function(e){e.preventDefault();var v=addInput.value.trim();if(!v)return;col.items.push({id:uid(),text:v,done:false,subtasks:[]});save();render()});section.appendChild(addForm);
     var list=el('div','kanban-column-items');col.items.forEach(function(item){list.appendChild(taskCard(col,item))});section.appendChild(list);grid.appendChild(section);
   });
