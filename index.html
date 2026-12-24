@@ -3566,6 +3566,8 @@ function vProjects(){
  function allEvents(k){
   var out=[];var sd=S.schedule&&S.schedule.days||{};(sd[k]||[]).forEach(function(x){out.push({title:x.text||'Задача',time:x.start||'',kind:'Задача'})});
   (S.tasks&&S.tasks[k]||[]).forEach(function(x){out.push({title:x.text||'Задача',time:x.time||'',kind:'Задача'})});
+  var tb=S.taskBoard&&S.taskBoard.boards||[];tb.forEach(function(board){(board.columns||[]).forEach(function(col){(col.items||[]).forEach(function(x){if(x.date===k)out.push({title:x.text||'Задача',time:x.time||'',kind:board.title||'Мои заметки'})})})});
+  (H.tasks||[]).filter(function(x){return x.date===k}).forEach(function(x){out.push({title:x.title||x.text||'Задача',time:x.time||'',kind:'Проект'})});
   H.posts.filter(function(x){return x.date===k}).forEach(function(x){var p=H.projects.filter(function(z){return z.id===x.projectId})[0];out.push({title:x.title,time:x.time||'',kind:(p?p.name+' · ':'')+(x.social||'Публикация')})});
   return out;
  }
