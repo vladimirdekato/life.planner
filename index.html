@@ -2586,6 +2586,12 @@ input[type=text],input[type=date],input[type=time],input[type=number],input[type
 .prj-more-events{display:block;color:var(--mut);font-size:10px;padding:3px}
 @media(max-width:760px){.prj-month-toolbar{min-width:0;flex-wrap:wrap}.prj-view-modes{order:5;width:100%;justify-content:space-around}.prj-year-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.prj-year-month{padding:8px}.prj-week-grid{grid-template-columns:repeat(7,minmax(105px,1fr));overflow-x:auto}.prj-week-day{min-height:180px;padding:7px}}
 
+
+/* Внутренние разделы вкладки «Здоровье» */
+.health-tabs{display:flex;gap:4px;width:max-content;max-width:100%;padding:4px;background:var(--card);border-radius:14px;margin:0 0 16px}
+.health-tab{border:0;background:transparent;color:var(--mut);padding:8px 16px;border-radius:10px;font-weight:500;white-space:nowrap}
+.health-tab.active{background:var(--ink);color:var(--on)}
+@media(max-width:560px){.health-tabs{width:100%}.health-tab{flex:1;padding:8px 10px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -2618,7 +2624,7 @@ var DS=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
 var MG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 var MN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 var CATS=[];
-var TABS=[['today','Сегодня'],['focus','Фокусировка'],['tasks','Мои заметки'],['projects','Проекты'],['mood','Состояние'],['body','Тело'],['stats','Итоги']];
+var TABS=[['today','Сегодня'],['focus','Фокусировка'],['tasks','Мои заметки'],['projects','Проекты'],['health','Здоровье'],['stats','Итоги']];
 var KEY='life-planner-v1',DH=['Чтение','Зарядка/разминка/Осанка','30 минут на разбор контента','Привычка 4'].map(function(n,i){return{id:'h'+i,name:n}}),S={tasks:{},focus:{},money:[],habits:DH.slice(),habitsByMonth:{},hlog:{},daily:[],wish:[],dchk:{},mood:{rating:{},health:{},anx:{}},mdefs:defMood(),palettes:defPal(),palActive:'std',custom:[],plans:{weekly:[],monthly:[]},taskBoard:{days:{},someday:[],media:[],finishing:[]},schedule:{days:{}},body:{rows:[]},notes:{days:{},someday:''},pages:[],hiddenTabs:{},projectHub:{projects:[],posts:[],socials:['ВКонтакте','Telegram','Instagram'],contentTypes:['Пост','Клип / Reels','История','Видео','Статья'],selectedDate:''}};
 try{var r=localStorage.getItem(KEY);if(r){var p=JSON.parse(r);if(p)S={tasks:p.tasks||{},focus:p.focus||{},money:p.money||[],habits:migH(p),habitsByMonth:p.habitsByMonth||{},hlog:migL(p),mood:migM(p),mdefs:p.mdefs||defMood(),palettes:p.palettes||defPal(),palActive:p.palActive||'std',custom:p.custom||[],daily:p.daily||[],wish:p.wish||[],dchk:p.dchk||{},plans:p.plans||{weekly:[],monthly:[]},taskBoard:p.taskBoard||{days:{},someday:[],media:[],finishing:[]},schedule:p.schedule||{days:{}},body:p.body||{rows:[]},notes:p.notes||{days:{},someday:''},pages:p.pages||[],hiddenTabs:p.hiddenTabs||{}}}}catch(e){}
 function oldH(p){return p.habits&&p.habits.length&&typeof p.habits[0]==='string'}
@@ -3573,6 +3579,16 @@ function statsChart(per){
   b.forEach(function(x,i){var pr=x.t?x.d/x.t:0,h=Math.max(1.5,(H-T-Bt)*pr);g+='<rect class="st-bar'+(x.t?'':' e')+'" x="'+(L+i*bw+bw*.15).toFixed(1)+'" y="'+(H-Bt-h).toFixed(1)+'" width="'+(bw*.7).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="2"/>'});
   [0,m-1].forEach(function(i,j){if(j&&i===0)return;var d=b[i].k.split('-');g+='<text class="st-ax" x="'+(j?W-R:L)+'" y="'+(H-6)+'" text-anchor="'+(j?'end':'start')+'">'+d[2]+'.'+d[1]+'</text>'});
   return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Динамика выполнения по дням">'+g+'</svg>'}
+var healthSection='mood';
+function vHealth(){
+  var f=el('div','health-page'),tabs=el('div','health-tabs');
+  [['mood','Состояние'],['body','Тело']].forEach(function(x){
+    tabs.appendChild(btn('health-tab'+(healthSection===x[0]?' active':''),x[1],function(){healthSection=x[0];render()}));
+  });
+  f.appendChild(tabs);
+  f.appendChild(healthSection==='body'?vBody():vMood());
+  return f;
+}
 function vStats(){
   var f=el('div','st'),bd=statsBounds(),n0=new Date(),T0=new Date(n0.getFullYear(),n0.getMonth(),n0.getDate()),end=bd.to>T0?T0:bd.to,days=[],i,d;
   for(d=new Date(bd.from);d<=end;d=addD(d,1))days.push(iso(d));
@@ -3854,7 +3870,7 @@ function render(){closePop();
   mobileNav.appendChild(menu);
   tabList().forEach(function(t){var b=btn('tab',t[1],function(){setTab(t[0])});if(t[0]===tab)b.setAttribute('aria-current','page');tb.appendChild(b)});
   var gear=document.getElementById('settingsgear');if(gear){gear.onclick=function(){setTab('settings')};if(tab==='settings')gear.setAttribute('aria-current','page');else gear.removeAttribute('aria-current')}
-  view.textContent='';view.appendChild((({today:vToday,focus:vFocus,tasks:vTasks,projects:vProjects,mood:vMood,body:vBody,stats:vStats,settings:vSettings})[tab]||function(){return vPage(tab.slice(2))})());
+  view.textContent='';view.appendChild((({today:vToday,focus:vFocus,tasks:vTasks,projects:vProjects,health:vHealth,stats:vStats,settings:vSettings})[tab]||function(){return vPage(tab.slice(2))})());
   if(window.matchMedia&&window.matchMedia('(max-width:760px)').matches){
     var habitScroller=view.querySelector('.hab .scroll'),todayHead=habitScroller&&habitScroller.querySelector('thead th.cur, tr:first-child th.cur');
     if(habitScroller&&todayHead){
@@ -3866,7 +3882,7 @@ function render(){closePop();
     }
   }
 }
-function fromHash(){var h=(location.hash||'').slice(1);if(/^(today|focus|tasks|projects|mood|body|stats|settings|p-[a-z0-9]+)$/.test(h))tab=h;else if(h==='calendar'||h==='money')tab='today'}
+function fromHash(){var h=(location.hash||'').slice(1);if(h==='mood'||h==='body'){healthSection=h;tab='health';try{history.replaceState(null,'','#health')}catch(e){}}else if(/^(today|focus|tasks|projects|health|stats|settings|p-[a-z0-9]+)$/.test(h))tab=h;else if(h==='calendar'||h==='money')tab='today'}
 window.addEventListener('hashchange',function(){fromHash();render()});
 var TK='life-planner-theme',root=document.documentElement;
 try{var tv=localStorage.getItem(TK);if(tv==='light'||tv==='dark')root.setAttribute('data-theme',tv)}catch(e){}
