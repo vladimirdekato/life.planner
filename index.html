@@ -2343,6 +2343,62 @@ input[type=text],input[type=date],input[type=time],input[type=number],input[type
   .weekbar .week-today{height:30px!important;padding:0 12px!important;font-size:12px!important}
 }
 
+
+/* Mobile layout for the Results table controls */
+@media(max-width:760px){
+  .bdy-card:has(.bdy-tbl) .bdy-head{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    gap:10px!important;
+    min-width:0!important;
+  }
+  .bdy-card:has(.bdy-tbl) .bdy-hl{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    flex-wrap:wrap!important;
+    gap:8px!important;
+    width:100%!important;
+  }
+  .bdy-card:has(.bdy-tbl) .bdy-hl h3{
+    flex:0 0 auto!important;
+    font-size:15px!important;
+  }
+  .bdy-card:has(.bdy-tbl) .bdy-hl .month-nav,
+  .bdy-card:has(.bdy-tbl) .bdy-hl .monthnav{
+    max-width:100%!important;
+    min-width:0!important;
+  }
+  .bdy-card:has(.bdy-tbl) .bdy-ctl{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    gap:6px!important;
+    width:100%!important;
+    min-width:0!important;
+  }
+  .bdy-card:has(.bdy-tbl) .bdy-ctl>span{
+    flex:0 0 auto!important;
+  }
+  .bdy-card:has(.bdy-tbl) .bdy-ctl select{
+    flex:1 1 90px!important;
+    min-width:0!important;
+  }
+  .bdy-card:has(.bdy-tbl) .bdy-ctl button{
+    flex:1 1 auto!important;
+    min-width:0!important;
+    white-space:nowrap!important;
+  }
+  .bdy-card:has(.bdy-tbl) .bdy-scroll{
+    width:100%!important;
+    max-width:100%!important;
+    overflow-x:auto!important;
+    overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+}
+
 </style>
 </head>
 <body>
