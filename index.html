@@ -2657,9 +2657,9 @@ function vToday(){
   var m=el('div','mini');[['Привычки',hd],['Чек-лист',ts],['Фокус',fd]].forEach(function(x){var s=x[1],r=el('div','row');r.appendChild(el('span','',x[0]));r.appendChild(el('span','',s.d+'/'+s.t));r.appendChild(bar(s.p));m.appendChild(r)});
   h.appendChild(a);h.appendChild(rg);h.appendChild(m);f.appendChild(h);
   var quickNote=el('form','mobile-note-capture'),noteInput=document.createElement('input'),noteAdd=el('button','mobile-note-add','Добавить');
-  noteInput.type='text';noteInput.maxLength=1000;noteInput.placeholder='Записать мысль или заметку…';noteInput.setAttribute('aria-label','Быстрая заметка');
+  noteInput.type='text';noteInput.maxLength=150;noteInput.placeholder='Добавить в «Хочу сделать»…';noteInput.setAttribute('aria-label','Новая задача в разделе «Хочу сделать»');
   noteAdd.type='submit';quickNote.appendChild(noteInput);quickNote.appendChild(noteAdd);
-  quickNote.addEventListener('submit',function(ev){ev.preventDefault();var value=noteInput.value.trim();if(!value){noteInput.focus();return}S.notes=S.notes||{days:{},someday:''};S.notes.days=S.notes.days||{};S.notes.days[k]=S.notes.days[k]?S.notes.days[k]+'\\n'+value:value;save();noteInput.value='';noteInput.placeholder='Заметка сохранена';setTimeout(function(){noteInput.placeholder='Записать мысль или заметку…'},1400)});
+  quickNote.addEventListener('submit',function(ev){ev.preventDefault();var value=noteInput.value.trim();if(!value){noteInput.focus();return}addInboxTask(value);noteInput.value='';noteInput.placeholder='Задача добавлена';setTimeout(function(){noteInput.placeholder='Добавить в «Хочу сделать»…'},1400)});
   f.appendChild(quickNote);
   var wk=mon(sel),wb=el('div','weekbar');
   wb.appendChild(btn('arr','‹',function(){sel=addD(sel,-7);render()},'Предыдущая неделя'));
