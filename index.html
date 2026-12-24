@@ -2413,6 +2413,65 @@ input[type=text],input[type=date],input[type=time],input[type=number],input[type
   .mobile-note-capture input::placeholder{color:var(--mut);opacity:1}
   .mobile-note-add{flex:0 0 auto;border:0;border-radius:11px;background:var(--blue,#1685ef);color:#fff;font:inherit;font-size:13px;font-weight:600;padding:10px 13px}
 }
+
+/* Mobile: keep section title, progress, input and add control on one line */
+@media(max-width:760px){
+  .today-check-grid .chk .ch{
+    display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+    gap:6px!important;min-width:0;margin-bottom:8px!important;
+  }
+  .today-check-grid .chk .ch>span:first-child{
+    order:0!important;flex:0 1 auto!important;min-width:0;white-space:nowrap;
+    font-size:14px;
+  }
+  .today-check-grid .chk .ch>span:last-child{
+    order:1!important;flex:0 0 auto!important;white-space:nowrap;
+    font-size:11px!important;
+  }
+  .today-check-grid .chk .ch .add{
+    order:2!important;flex:1 1 90px!important;min-width:0!important;
+    width:auto!important;margin:0!important;max-width:none!important;
+    display:flex;gap:4px;
+  }
+  .today-check-grid .chk .ch .add input{
+    min-width:0!important;width:100%;padding:7px 8px!important;font-size:12px!important;
+  }
+  .today-check-grid .chk .ch .add .go{flex:0 0 34px;padding:0!important}
+  .today-check-grid .hab:not(.wish) .ch{
+    display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+    gap:7px!important;min-width:0;
+  }
+  .today-check-grid .hab:not(.wish) .ch>span:first-child{
+    flex:0 0 auto!important;white-space:nowrap;font-size:14px!important;
+  }
+  .today-check-grid .hab:not(.wish) .ch .habit-month-nav{
+    flex:1 1 auto!important;min-width:0!important;width:auto!important;
+    margin:0!important;display:flex;align-items:center;gap:1px;
+  }
+  .today-check-grid .hab:not(.wish) .ch .habit-month-label{
+    min-width:0!important;flex:1 1 auto;padding:0 2px!important;font-size:11px!important;
+  }
+  .today-check-grid .hab:not(.wish) .ch .habit-month-arrow{
+    flex:0 0 20px!important;width:20px!important;padding:4px 0!important;
+  }
+  .today-check-grid .hab:not(.wish) .ch .habit-month-today{
+    flex:0 0 auto!important;padding:4px 5px!important;font-size:10px!important;
+  }
+  .today-check-grid .hab:not(.wish) .ch .addh{
+    flex:0 0 auto!important;margin:0!important;padding:6px 7px!important;
+    font-size:10px!important;white-space:nowrap;
+  }
+}
+@media(max-width:390px){
+  .today-check-grid .chk .ch{gap:4px!important}
+  .today-check-grid .chk .ch>span:first-child{font-size:12px!important}
+  .today-check-grid .chk .ch>span:last-child{font-size:10px!important}
+  .today-check-grid .chk .ch .add{flex-basis:76px!important}
+  .today-check-grid .hab:not(.wish) .ch{gap:4px!important}
+  .today-check-grid .hab:not(.wish) .ch>span:first-child{font-size:12px!important}
+  .today-check-grid .hab:not(.wish) .ch .habit-month-label{font-size:10px!important}
+  .today-check-grid .hab:not(.wish) .ch .addh{font-size:9px!important;padding:5px!important}
+}
 </style>
 </head>
 <body>
