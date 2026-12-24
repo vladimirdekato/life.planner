@@ -2889,7 +2889,7 @@ function vToday(){
   var emptyCol=el('div','today-check-col');emptyCol.appendChild(vFocusDay(k));
   var wishCol=el('div','today-check-col');wishCol.appendChild(vWish());
   todayGrid.appendChild(checkCol);todayGrid.appendChild(emptyCol);todayGrid.appendChild(wishCol);f.appendChild(todayGrid);
-  var hb=vHabits(habitSel.getFullYear(),habitSel.getMonth());hb.style.marginBottom='12px';f.appendChild(hb);
+  var hb=vHabits(habitSel.getFullYear(),habitSel.getMonth());if(hb&&hb.style)hb.style.marginBottom='12px';if(hb)f.appendChild(hb);
   return f}
 
 function vSchedule(){
@@ -3992,7 +3992,7 @@ function normalizeState(p){
   p=p||{};
   return {tasks:p.tasks||{},focus:p.focus||{},money:p.money||[],habits:migH(p),habitsByMonth:p.habitsByMonth||{},hlog:migL(p),mood:migM(p),mdefs:p.mdefs||defMood(),palettes:p.palettes||defPal(),palActive:p.palActive||'std',custom:p.custom||[],daily:p.daily||[],wish:p.wish||[],dchk:p.dchk||{},plans:p.plans||{weekly:[],monthly:[]},taskBoard:p.taskBoard||{days:{},someday:[],media:[],finishing:[]},schedule:p.schedule||{days:{}},body:p.body||{rows:[]},notes:p.notes||{days:{},someday:''},pages:p.pages||[],projectHub:p.projectHub||{projects:[],posts:[],socials:['ВКонтакте','Инстаграм'],contentTypes:['Пост','Сторис'],selectedDate:''}};
 }
-function setAppVisible(on){authScreen.style.display=on?'none':'grid';plannerWrap.style.display=on?'block':'none'}
+function setAppVisible(on){if(authScreen)authScreen.style.display=on?'none':'grid';if(plannerWrap)plannerWrap.style.display=on?'block':'none'}
 function addAccountBar(){
   var nav=document.querySelector('nav');if(document.getElementById('cloudbar'))return;
   var bar=document.createElement('div');bar.className='cloudbar';bar.id='cloudbar';
@@ -4030,7 +4030,7 @@ async function loadCloudForUser(user){
       if(cloudTimer)return;
       S=normalizeState(row.data);lastCloudUpdatedAt=row.updated_at;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render();setCloudStatus('Обновлено с другого устройства');
     }).subscribe();
-  }catch(e){console.error(e);loadingUserId=null;cloudReady=false;setAppVisible(false);authMessage('Не удалось загрузить данные: '+(e.message||'ошибка подключения'),true)}
+  }catch(e){console.error('Ошибка инициализации планера:',e&&e.stack||e);loadingUserId=null;cloudReady=false;setAppVisible(false);authMessage('Не удалось открыть планер: '+(e.message||'ошибка подключения'),true)}
 }
 async function handleLogin(e){
   e.preventDefault();
