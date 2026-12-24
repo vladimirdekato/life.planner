@@ -2139,6 +2139,63 @@ input[type=text],input[type=date],input[type=time],input[type=number],input[type
   nav>.tabs{display:none!important}
 }
 
+
+/* Mobile: all navigation and account controls on one horizontal line */
+@media(max-width:760px){
+  nav{
+    display:flex!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:6px!important;
+    min-width:0;
+    width:100%;
+  }
+  nav>.mobile-nav{
+    display:block!important;
+    order:1;
+    flex:1 1 auto;
+    min-width:0;
+    width:auto;
+    position:relative;
+  }
+  nav>.mobile-nav .mobile-nav-trigger{
+    width:100%;
+    min-width:0;
+    min-height:40px;
+    padding:8px 9px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    font-size:13px;
+  }
+  nav>.settings-gear{order:2;flex:0 0 38px;width:38px;height:40px}
+  nav>.themebtn{order:3;flex:0 0 38px;width:38px;height:40px;margin:0;padding:0}
+  nav>.cloudbar{
+    display:flex!important;
+    order:4;
+    flex:0 0 auto;
+    gap:5px;
+    margin:0;
+    min-width:0;
+  }
+  nav>.cloudbar>span{display:none!important}
+  nav>.cloudbar>button{
+    padding:7px 8px!important;
+    min-height:36px;
+    font-size:11px!important;
+    white-space:nowrap;
+  }
+  nav>.tabs{display:none!important}
+}
+@media(max-width:390px){
+  nav{gap:4px!important}
+  nav>.mobile-nav .mobile-nav-trigger{font-size:12px;padding:7px 7px}
+  nav>.settings-gear,nav>.themebtn{flex-basis:34px;width:34px;height:38px}
+  nav>.cloudbar{gap:3px}
+  nav>.cloudbar>button{padding:6px!important;font-size:10px!important}
+}
+
 </style>
 </head>
 <body>
