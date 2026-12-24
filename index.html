@@ -2618,7 +2618,7 @@ var DS=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
 var MG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 var MN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 var CATS=[];
-var TABS=[['today','Сегодня'],['schedule','Расписание'],['focus','Фокусировка'],['tasks','Мои заметки'],['projects','Проекты'],['mood','Состояние'],['body','Тело'],['notes','Заметки'],['stats','Итоги']];
+var TABS=[['today','Сегодня'],['focus','Фокусировка'],['tasks','Мои заметки'],['projects','Проекты'],['mood','Состояние'],['body','Тело'],['stats','Итоги']];
 var KEY='life-planner-v1',DH=['Чтение','Зарядка/разминка/Осанка','30 минут на разбор контента','Привычка 4'].map(function(n,i){return{id:'h'+i,name:n}}),S={tasks:{},focus:{},money:[],habits:DH.slice(),habitsByMonth:{},hlog:{},daily:[],wish:[],dchk:{},mood:{rating:{},health:{},anx:{}},mdefs:defMood(),palettes:defPal(),palActive:'std',custom:[],plans:{weekly:[],monthly:[]},taskBoard:{days:{},someday:[],media:[],finishing:[]},schedule:{days:{}},body:{rows:[]},notes:{days:{},someday:''},pages:[],hiddenTabs:{},projectHub:{projects:[],posts:[],socials:['ВКонтакте','Telegram','Instagram'],contentTypes:['Пост','Клип / Reels','История','Видео','Статья'],selectedDate:''}};
 try{var r=localStorage.getItem(KEY);if(r){var p=JSON.parse(r);if(p)S={tasks:p.tasks||{},focus:p.focus||{},money:p.money||[],habits:migH(p),habitsByMonth:p.habitsByMonth||{},hlog:migL(p),mood:migM(p),mdefs:p.mdefs||defMood(),palettes:p.palettes||defPal(),palActive:p.palActive||'std',custom:p.custom||[],daily:p.daily||[],wish:p.wish||[],dchk:p.dchk||{},plans:p.plans||{weekly:[],monthly:[]},taskBoard:p.taskBoard||{days:{},someday:[],media:[],finishing:[]},schedule:p.schedule||{days:{}},body:p.body||{rows:[]},notes:p.notes||{days:{},someday:''},pages:p.pages||[],hiddenTabs:p.hiddenTabs||{}}}}catch(e){}
 function oldH(p){return p.habits&&p.habits.length&&typeof p.habits[0]==='string'}
@@ -3854,7 +3854,7 @@ function render(){closePop();
   mobileNav.appendChild(menu);
   tabList().forEach(function(t){var b=btn('tab',t[1],function(){setTab(t[0])});if(t[0]===tab)b.setAttribute('aria-current','page');tb.appendChild(b)});
   var gear=document.getElementById('settingsgear');if(gear){gear.onclick=function(){setTab('settings')};if(tab==='settings')gear.setAttribute('aria-current','page');else gear.removeAttribute('aria-current')}
-  view.textContent='';view.appendChild((({today:vToday,schedule:vSchedule,focus:vFocus,tasks:vTasks,projects:vProjects,mood:vMood,body:vBody,notes:vNotes,stats:vStats,settings:vSettings})[tab]||function(){return vPage(tab.slice(2))})());
+  view.textContent='';view.appendChild((({today:vToday,focus:vFocus,tasks:vTasks,projects:vProjects,mood:vMood,body:vBody,stats:vStats,settings:vSettings})[tab]||function(){return vPage(tab.slice(2))})());
   if(window.matchMedia&&window.matchMedia('(max-width:760px)').matches){
     var habitScroller=view.querySelector('.hab .scroll'),todayHead=habitScroller&&habitScroller.querySelector('thead th.cur, tr:first-child th.cur');
     if(habitScroller&&todayHead){
@@ -3866,7 +3866,7 @@ function render(){closePop();
     }
   }
 }
-function fromHash(){var h=(location.hash||'').slice(1);if(/^(today|schedule|focus|tasks|projects|mood|body|notes|stats|settings|p-[a-z0-9]+)$/.test(h))tab=h;else if(h==='calendar'||h==='money')tab='today'}
+function fromHash(){var h=(location.hash||'').slice(1);if(/^(today|focus|tasks|projects|mood|body|stats|settings|p-[a-z0-9]+)$/.test(h))tab=h;else if(h==='calendar'||h==='money')tab='today'}
 window.addEventListener('hashchange',function(){fromHash();render()});
 var TK='life-planner-theme',root=document.documentElement;
 try{var tv=localStorage.getItem(TK);if(tv==='light'||tv==='dark')root.setAttribute('data-theme',tv)}catch(e){}
@@ -3903,6 +3903,11 @@ async function loadCloudForUser(user){
     var result=await cloudClient.from('planner_data').select('data,updated_at').eq('user_id',user.id).maybeSingle();
     if(result.error)throw result.error;
     if(result.data&&result.data.data){S=normalizeState(result.data.data);lastCloudUpdatedAt=result.data.updated_at||'';try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+    // Разовая очистка ошибочной записи «тест» на сегодня в 09:00.
+    var todayKey=iso(new Date()),removedTest=false;
+    if(S.schedule&&S.schedule.days&&Array.isArray(S.schedule.days[todayKey])){var beforeSchedule=S.schedule.days[todayKey].length;S.schedule.days[todayKey]=S.schedule.days[todayKey].filter(function(x){return !((x.start||'')==='09:00'&&/тест/i.test(x.text||''))});if(S.schedule.days[todayKey].length!==beforeSchedule)removedTest=true}
+    if(S.tasks&&Array.isArray(S.tasks[todayKey])){var beforeTasks=S.tasks[todayKey].length;S.tasks[todayKey]=S.tasks[todayKey].filter(function(x){return !((x.time||'')==='09:00'&&/тест/i.test(x.text||''))});if(S.tasks[todayKey].length!==beforeTasks)removedTest=true}
+    if(removedTest){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
     else{
       // Первый вход: переносим локальную копию в облако, если она есть.
       S=normalizeState(S);
