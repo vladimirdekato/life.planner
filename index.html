@@ -2685,6 +2685,18 @@ input[type=text],input[type=date],input[type=time],input[type=number],input[type
  .prj-content-settings{margin-top:10px}
 }
 
+@media(max-width:760px){
+ .prj-month-view{padding:10px 8px;background:transparent;border:0}
+ .prj-month-toolbar{gap:6px;flex-wrap:wrap}
+ .prj-month-toolbar>b{font-size:20px;text-transform:lowercase}
+ .prj-month-grid{gap:4px}
+ .prj-month-day{min-height:74px;padding:5px 3px;border-radius:7px}
+ .prj-month-day-head{justify-content:center}
+ .prj-month-day-head>b{font-size:12px}
+ .prj-month-event{margin-top:2px!important;border-radius:5px;min-height:5px!important;height:5px;padding:0!important}
+ .prj-month-event-tag,.prj-month-event>b{display:none!important}
+ .prj-mobile-add{display:flex;position:fixed;z-index:80;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);align-items:center;justify-content:center;width:min(78%,420px);padding:16px 20px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);box-shadow:0 6px 24px rgba(0,0,0,.24);font-size:15px;font-weight:600}
+}
 </style>
 </head>
 <body>
@@ -3803,7 +3815,7 @@ function vProjects(){
  head.appendChild(intro);f.appendChild(head);
  var tabs=el('div','prj-tabs');
  [['calendar','Календарь'],['content','Контент-план']].forEach(function(x){tabs.appendChild(btn('prj-tab'+(H.view===x[0]?' active':''),x[1],function(){H.view=x[0];save();render()}))});
- if(H.view==='content'){
+ {
   var gear=btn('prj-settings-gear','⚙',function(){H.settingsOpen=!H.settingsOpen;save();render()},'Настройки форматов и социальных сетей');
   gear.setAttribute('aria-expanded',H.settingsOpen?'true':'false');tabs.appendChild(gear);
  }
@@ -3824,7 +3836,7 @@ function vProjects(){
    var grid=el('div','prj-month-grid'),firstDay=new Date(year,monIdx,1),offset=(firstDay.getDay()+6)%7,startDay=new Date(year,monIdx,1-offset);
    for(var di=0;di<42;di++)(function(day){var k=iso(day),inMonth=day.getMonth()===monIdx,cell=el('section','prj-month-day'+(!inMonth?' outside':'')+(k===todayKey?' today':'')+(k===H.selectedDate?' selected':'')),dayHead=el('div','prj-month-day-head');
     dayHead.appendChild(el('b','',String(day.getDate())));if(k===todayKey)dayHead.appendChild(el('small','','Сегодня'));cell.appendChild(dayHead);
-    var evs=allEvents(k);evs.slice(0,4).forEach(function(ev){var item=el('div','prj-month-event');item.appendChild(el('b','',ev.title));if(ev.kind)item.appendChild(el('span','prj-month-event-tag',ev.kind));if(ev.color)item.style.borderLeft='3px solid '+ev.color;cell.appendChild(item)});
+    var evs=allEvents(k);evs.slice(0,4).forEach(function(ev){var item=el('div','prj-month-event');item.appendChild(el('b','',ev.title));if(ev.kind)item.appendChild(el('span','prj-month-event-tag',ev.kind));if(ev.color)item.style.borderLeft='3px solid '+ev.color;if(ev.projectId){item.style.height='5px';item.style.minHeight='5px';item.style.padding='0';item.style.overflow='hidden';var eb=item.querySelector('b'),et=item.querySelector('span');if(eb)eb.style.display='none';if(et)et.style.display='none'}cell.appendChild(item)});
     if(evs.length>4)cell.appendChild(el('small','prj-more-events','+'+(evs.length-4)+' ещё'));
     cell.addEventListener('click',function(){H.selectedDate=k;save();render()});grid.appendChild(cell)
    })(addD(startDay,di));cal.appendChild(grid);
@@ -3839,7 +3851,32 @@ function vProjects(){
    var yearGrid=el('div','prj-year-grid');
    for(var mi=0;mi<12;mi++)(function(m){var monthBox=el('section','prj-year-month'),mh=btn('prj-year-month-title',MN[m],function(){H.selectedDate=iso(new Date(year,m,1));H.calendarMode='month';save();render()});monthBox.appendChild(mh);var days=el('div','prj-year-days');['П','В','С','Ч','П','С','В'].forEach(function(d){days.appendChild(el('span','prj-year-weekday',d))});var first=new Date(year,m,1),off=(first.getDay()+6)%7,total=new Date(year,m+1,0).getDate();for(var z=0;z<off;z++)days.appendChild(el('span','prj-year-blank',''));for(var n=1;n<=total;n++)(function(n){var k=iso(new Date(year,m,n)),dayBtn=btn('prj-year-day'+(k===todayKey?' today':''),String(n),function(){H.selectedDate=k;H.calendarMode='month';save();render()});if(allEvents(k).length)dayBtn.classList.add('has-events');days.appendChild(dayBtn)})(n);monthBox.appendChild(days);yearGrid.appendChild(monthBox)})(mi);cal.appendChild(yearGrid);
   }
-  f.appendChild(cal);return f;
+  f.appendChild(cal);
+  var globalDate=pdate(H.selectedDate)||new Date(),globalKey=iso(globalDate),globalPosts=H.posts.filter(function(x){return x.date===globalKey}),globalAgenda=el('section','prj-content-agenda'),globalHead=el('div','prj-content-agenda-head');
+  globalHead.appendChild(el('b','',globalDate.getDate()+' '+['вс','пн','вт','ср','чт','пт','сб'][globalDate.getDay()]));globalHead.appendChild(el('span','',globalPosts.length+' публикаций'));globalAgenda.appendChild(globalHead);
+  if(!globalPosts.length)globalAgenda.appendChild(el('div','prj-content-agenda-empty','На эту дату публикаций нет.'));
+  globalPosts.forEach(function(item){var project=H.projects.filter(function(z){return z.id===item.projectId})[0],row=el('div','prj-content-agenda-row'),mark=el('span','prj-content-agenda-mark',''),details=el('div','prj-content-agenda-details');mark.style.background=(project&&project.color)||'#9b6b5b';details.appendChild(el('b','',item.title));details.appendChild(el('small','',(project?project.name+' · ':'')+item.type+' · '+item.social));row.appendChild(mark);row.appendChild(details);globalAgenda.appendChild(row)});
+  f.appendChild(globalAgenda);
+  if(H.settingsOpen){
+   var globalSettings=el('section','prj-content-settings'),globalSh=el('div','prj-section-head');globalSh.appendChild(el('b','','Настройки проектов'));globalSh.appendChild(btn('prj-quiet','Закрыть',function(){H.settingsOpen=false;render()}));globalSettings.appendChild(globalSh);
+   function globalSettingList(label,key){var block=el('div','prj-settings-block');block.appendChild(el('b','',label));H[key].forEach(function(value,index){var row=el('div','prj-agenda-row');row.appendChild(el('span','',value));row.appendChild(btn('prj-delete','✎',function(){var v=prompt('Изменить значение',value);if(v&&v.trim()){H[key][index]=v.trim();save();render()}}));row.appendChild(btn('prj-delete','×',function(){if(confirm('Удалить «'+value+'»?')){H[key].splice(index,1);save();render()}}));block.appendChild(row)});block.appendChild(btn('prj-quiet','＋ Добавить',function(){var v=prompt('Новое значение');if(v&&v.trim()&&H[key].indexOf(v.trim())<0){H[key].push(v.trim());save();render()}}));globalSettings.appendChild(block)}
+   globalSettingList('Форматы','contentTypes');globalSettingList('Социальные сети','socials');
+   var projectColors=el('div','prj-settings-block');projectColors.appendChild(el('b','','Цвета проектов'));
+   H.projects.forEach(function(project){var row=el('div','prj-agenda-row'),swatch=document.createElement('input');swatch.type='color';swatch.value=project.color||'#9b6b5b';swatch.addEventListener('change',function(){project.color=swatch.value;save();render()});row.appendChild(el('span','',project.name));row.appendChild(swatch);projectColors.appendChild(row)});
+   globalSettings.appendChild(projectColors);f.appendChild(globalSettings);
+  }
+  if(H.projects.length){f.appendChild(btn('prj-mobile-add','＋ Добавить на '+globalDate.getDate()+' '+MG[globalDate.getMonth()],function(){H.postDate=globalKey;H.showPostForm=true;render()}))}
+  if(H.showPostForm&&H.projects.length){
+   var modal=el('div','prj-resource-overlay'),panel=el('section','prj-resource-modal'),formTitle=el('b','','Новый ресурс'),name=bi('text','','Тема','prj-input'),projectSelect=document.createElement('select'),social=document.createElement('select'),type=document.createElement('select');
+   projectSelect.className=social.className=type.className='prj-select prj-resource-select';
+   H.projects.forEach(function(x){var o=el('option','',x.name);o.value=x.id;projectSelect.appendChild(o)});
+   H.socials.forEach(function(x){var o=el('option','',x);social.appendChild(o)});H.contentTypes.forEach(function(x){var o=el('option','',x);type.appendChild(o)});
+   function globalField(label,node){var wrap=el('label','prj-resource-field');wrap.appendChild(el('span','',label));wrap.appendChild(node);panel.appendChild(wrap)}
+   panel.appendChild(formTitle);globalField('Проект',projectSelect);globalField('Тема',name);globalField('Формат',type);globalField('Соц. сеть',social);
+   panel.appendChild(btn('prj-primary','Добавить ресурс',function(){if(!name.value.trim()){name.focus();return}H.posts.push({id:uid(),projectId:projectSelect.value,title:name.value.trim(),date:H.postDate||globalKey,social:social.value||'',type:type.value||''});H.showPostForm=false;save();render()}));
+   panel.appendChild(btn('prj-quiet','Отмена',function(){H.showPostForm=false;render()}));modal.appendChild(panel);f.appendChild(modal);
+  }
+  return f;
  }
  var layout=el('div','prj-content-layout'),sidebar=el('section','prj-project-sidebar'),sideHead=el('div','prj-section-head');
  sideHead.appendChild(el('b','','Проекты'));sideHead.appendChild(btn('prj-primary','＋',function(){var name=prompt('Название проекта');if(!name||!name.trim())return;var palette=['#C46B5B','#5C8D89','#8B78B5','#C49A45','#6687B8','#9A8068','#A66C91'];var p={id:uid(),name:name.trim(),color:palette[H.projects.length%palette.length],created:iso(new Date())};H.projects.push(p);H.activeProjectId=p.id;H.projectDate=iso(new Date());save();render()},'Добавить проект'));sidebar.appendChild(sideHead);
