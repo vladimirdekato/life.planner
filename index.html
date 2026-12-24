@@ -2726,6 +2726,14 @@ input[type=text],input[type=date],input[type=time],input[type=number],input[type
  .prj-content-agenda-empty{padding:12px 8px!important;color:var(--mut)!important}
  .prj-mobile-add{position:fixed!important;z-index:80!important;left:50%!important;bottom:calc(18px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:min(78%,420px)!important;border-radius:999px!important;padding:16px 20px!important}
 }
+@media(max-width:760px){
+ .prj-month-view{width:100%!important;max-width:100%!important;min-width:0!important;overflow:visible!important;padding:8px 4px 12px!important}
+ .prj-month-toolbar{width:100%!important;min-width:0!important;display:grid!important;grid-template-columns:minmax(0,1fr) 36px 36px!important;grid-template-areas:"title prev next"!important;align-items:center!important;gap:8px!important;margin:0 4px 18px!important}
+ .prj-month-title{grid-area:title!important;grid-column:auto!important;grid-row:auto!important;justify-self:start!important;font-size:26px!important;white-space:nowrap!important}
+ .prj-cal-prev{grid-area:prev!important}.prj-cal-next{grid-area:next!important}
+ .prj-month-week,.prj-month-grid{width:100%!important;min-width:0!important;max-width:100%!important;grid-template-columns:repeat(7,minmax(0,1fr))!important}
+ .prj-month-day{width:auto!important;min-width:0!important;max-width:none!important;box-sizing:border-box!important}
+}
 </style>
 </head>
 <body>
@@ -3865,14 +3873,14 @@ function vProjects(){
  if(H.view==='calendar'){
   H.calendarMode=H.calendarMode||'month';
   var anchor=pdate(H.selectedDate)||new Date(),year=anchor.getFullYear(),monIdx=anchor.getMonth(),todayKey=iso(new Date()),mode=H.calendarMode;
-  var cal=el('section','prj-month-view'),toolbar=el('div','prj-month-toolbar'),monthTitle=el('b','','');
+  var cal=el('section','prj-month-view'),toolbar=el('div','prj-month-toolbar'),monthTitle=el('b','prj-month-title','');
   toolbar.appendChild(el('div','prj-month-caption','КАЛЕНДАРЬ'));
   var modes=el('div','prj-view-modes');
   [['year','Год'],['month','Месяц'],['week','Неделя']].forEach(function(x){modes.appendChild(btn('prj-view-mode'+(mode===x[0]?' active':''),x[1],function(){H.calendarMode=x[0];save();render()}))});
   toolbar.appendChild(modes);toolbar.appendChild(btn('prj-month-action','Сегодня',function(){H.selectedDate=iso(new Date());save();render()}));
-  toolbar.appendChild(btn('prj-cal-nav','‹',function(){var d=new Date(anchor);if(mode==='year')d.setFullYear(year-1);else if(mode==='week')d.setDate(d.getDate()-7);else d.setMonth(monIdx-1);H.selectedDate=iso(d);save();render()}));
+  toolbar.appendChild(btn('prj-cal-nav prj-cal-prev','‹',function(){var d=new Date(anchor);if(mode==='year')d.setFullYear(year-1);else if(mode==='week')d.setDate(d.getDate()-7);else d.setMonth(monIdx-1);H.selectedDate=iso(d);save();render()}));
   monthTitle.textContent=mode==='year'?String(year):mode==='week'?(fdm(iso(mon(anchor)))+' — '+fdm(iso(addD(mon(anchor),6)))+' '+year):(MN[monIdx]+' '+year);
-  toolbar.appendChild(monthTitle);toolbar.appendChild(btn('prj-cal-nav','›',function(){var d=new Date(anchor);if(mode==='year')d.setFullYear(year+1);else if(mode==='week')d.setDate(d.getDate()+7);else d.setMonth(monIdx+1);H.selectedDate=iso(d);save();render()}));cal.appendChild(toolbar);
+  toolbar.appendChild(monthTitle);toolbar.appendChild(btn('prj-cal-nav prj-cal-next','›',function(){var d=new Date(anchor);if(mode==='year')d.setFullYear(year+1);else if(mode==='week')d.setDate(d.getDate()+7);else d.setMonth(monIdx+1);H.selectedDate=iso(d);save();render()}));cal.appendChild(toolbar);
   if(mode==='month'){
    var week=el('div','prj-month-week');['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach(function(x){week.appendChild(el('div','',x))});cal.appendChild(week);
    var grid=el('div','prj-month-grid'),firstDay=new Date(year,monIdx,1),offset=(firstDay.getDay()+6)%7,startDay=new Date(year,monIdx,1-offset);
