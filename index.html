@@ -4337,7 +4337,7 @@ var authScreen=document.getElementById('authscreen'),plannerWrap=document.getEle
 function authMessage(msg,isError){authMsg.textContent=msg;authMsg.className='authmsg'+(isError?' err':'')}
 function normalizeState(p){
   p=p||{};
-  return {tasks:p.tasks||{},focus:p.focus||{},money:p.money||[],habits:migH(p),habitsByMonth:p.habitsByMonth||{},hlog:migL(p),mood:migM(p),mdefs:p.mdefs||defMood(),palettes:p.palettes||defPal(),palActive:p.palActive||'std',custom:p.custom||[],daily:p.daily||[],wish:p.wish||[],dchk:p.dchk||{},plans:p.plans||{weekly:[],monthly:[]},taskBoard:p.taskBoard||{days:{},someday:[],media:[],finishing:[]},schedule:p.schedule||{days:{}},body:p.body||{rows:[]},notes:p.notes||{days:{},someday:''},pages:p.pages||[],projectHub:p.projectHub||{projects:[],posts:[],socials:['ВКонтакте','Инстаграм'],contentTypes:['Пост','Сторис'],selectedDate:''}};
+  return {tasks:p.tasks||{},focus:p.focus||{},money:p.money||[],habits:migH(p),habitsByMonth:p.habitsByMonth||{},hlog:migL(p),mood:migM(p),mdefs:p.mdefs||defMood(),palettes:p.palettes||defPal(),palActive:p.palActive||'std',custom:p.custom||[],daily:p.daily||[],wish:p.wish||[],dchk:p.dchk||{},plans:p.plans||{weekly:[],monthly:[]},taskBoard:p.taskBoard||{days:{},someday:[],media:[],finishing:[]},schedule:p.schedule||{days:{}},body:p.body||{rows:[]},notes:p.notes||{days:{},someday:''},pages:p.pages||[],hiddenTabs:p.hiddenTabs||{},recurring:p.recurring||{items:[],checks:{}},projectHub:p.projectHub||{projects:[],posts:[],socials:['ВКонтакте','Инстаграм'],contentTypes:['Пост','Сторис'],selectedDate:''}};
 }
 function setAppVisible(on){if(authScreen)authScreen.style.display=on?'none':'grid';if(plannerWrap)plannerWrap.style.display=on?'block':'none'}
 function addAccountBar(){
