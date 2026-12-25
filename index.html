@@ -2923,6 +2923,19 @@ input:not([type=color]),select,textarea{border:1px solid var(--line)!important;b
  .prj-content-day{border-radius:9px!important}
  .prj-content-agenda{padding:12px!important}
 }
+
+/* Global projects calendar mirrors the content-plan two-panel composition */
+.prj-content-two-column:has(>.prj-month-view){display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr)!important;gap:22px!important;align-items:start!important;width:100%!important}
+.prj-content-two-column>.prj-month-view{min-width:0!important;margin:0!important;padding:18px!important;border:1px solid var(--line)!important;border-radius:22px!important;background:var(--card)!important;box-shadow:0 5px 22px rgba(20,20,20,.035)!important}
+.prj-content-two-column>.prj-content-agenda{min-width:0!important;margin:0!important;padding:18px!important;border:1px solid var(--line)!important;border-radius:22px!important;background:var(--card)!important;box-shadow:0 5px 22px rgba(20,20,20,.035)!important}
+.prj-content-two-column>.prj-content-agenda .prj-content-agenda-row{display:flex!important;gap:14px!important;padding:14px 0!important;border-bottom:1px solid var(--line)!important}
+.prj-content-two-column>.prj-content-agenda .prj-content-agenda-mark{width:5px!important;min-width:5px!important;align-self:stretch!important;border-radius:5px!important}
+.prj-content-two-column>.prj-content-agenda .prj-content-agenda-details{display:flex!important;flex-direction:column!important;gap:5px!important;min-width:0!important}
+@media(max-width:760px){
+ .prj-content-two-column:has(>.prj-month-view){grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ .prj-content-two-column>.prj-month-view,.prj-content-two-column>.prj-content-agenda{padding:10px!important;border-radius:16px!important}
+}
+
 </style>
 </head>
 <body>
@@ -4093,12 +4106,15 @@ function vProjects(){
    var yearGrid=el('div','prj-year-grid');
    for(var mi=0;mi<12;mi++)(function(m){var monthBox=el('section','prj-year-month'),mh=btn('prj-year-month-title',MN[m],function(){H.selectedDate=iso(new Date(year,m,1));H.calendarMode='month';save();render()});monthBox.appendChild(mh);var days=el('div','prj-year-days');['П','В','С','Ч','П','С','В'].forEach(function(d){days.appendChild(el('span','prj-year-weekday',d))});var first=new Date(year,m,1),off=(first.getDay()+6)%7,total=new Date(year,m+1,0).getDate();for(var z=0;z<off;z++)days.appendChild(el('span','prj-year-blank',''));for(var n=1;n<=total;n++)(function(n){var k=iso(new Date(year,m,n)),dayBtn=btn('prj-year-day'+(k===todayKey?' today':''),String(n),function(){H.selectedDate=k;H.calendarMode='month';save();render()});if(allEvents(k).length)dayBtn.classList.add('has-events');days.appendChild(dayBtn)})(n);monthBox.appendChild(days);yearGrid.appendChild(monthBox)})(mi);cal.appendChild(yearGrid);
   }
-  f.appendChild(cal);
+  var globalWorkspace=el('div','prj-content-two-column');
   var globalDate=pdate(H.selectedDate)||new Date(),globalKey=iso(globalDate),globalPosts=allEvents(globalKey),globalAgenda=el('section','prj-content-agenda'),globalHead=el('div','prj-content-agenda-head');
+  cal.classList.add('prj-content-calendar');
+  globalWorkspace.appendChild(cal);
   globalHead.appendChild(el('b','',globalDate.getDate()+' '+['вс','пн','вт','ср','чт','пт','сб'][globalDate.getDay()]));globalHead.appendChild(el('span','',globalPosts.length+' событий'));globalAgenda.appendChild(globalHead);
   if(!globalPosts.length)globalAgenda.appendChild(el('div','prj-content-agenda-empty','На эту дату событий нет.'));
   globalPosts.forEach(function(item){var row=el('div','prj-content-agenda-row'),mark=el('span','prj-content-agenda-mark',''),details=el('div','prj-content-agenda-details');mark.style.background=item.color||'#9b6b5b';if(item.time)details.appendChild(el('time','',item.time));details.appendChild(el('b','',item.title));if(item.kind)details.appendChild(el('small','',item.kind));row.appendChild(mark);row.appendChild(details);globalAgenda.appendChild(row)});
-  f.appendChild(globalAgenda);
+  globalWorkspace.appendChild(globalAgenda);
+  f.appendChild(globalWorkspace);
 
   if(H.projects.length){f.appendChild(btn('prj-mobile-add','＋ Добавить на '+globalDate.getDate()+' '+MG[globalDate.getMonth()],function(){H.postDate=globalKey;H.showPostForm=true;render()}))}
   if(H.showPostForm&&H.projects.length){
