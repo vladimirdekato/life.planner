@@ -3001,6 +3001,74 @@ input:not([type=color]),select,textarea{border:1px solid var(--line)!important;b
 .prj-idea-add-note:hover{background:var(--card);color:var(--ink)}
 @media(max-width:760px){.prj-ideas-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.prj-idea-card,.prj-idea-add-note{min-height:205px;padding:13px}.prj-idea-note-title{font-size:15px}.prj-idea-description-text{font-size:11px}}
 @media(max-width:420px){.prj-ideas-grid{grid-template-columns:1fr}}
+
+/* Unified square calendar cells across Projects */
+.prj-content-month-grid,.prj-month-grid{gap:8px!important;align-items:stretch!important}
+.prj-content-day,.prj-content-blank,.prj-month-day{
+ box-sizing:border-box!important;
+ width:100%!important;
+ aspect-ratio:1 / 1!important;
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ padding:10px!important;
+ border:1px solid var(--line)!important;
+ border-radius:14px!important;
+ background:var(--card)!important;
+}
+.prj-content-day,.prj-month-day{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:flex-start!important;
+ justify-content:flex-start!important;
+ gap:9px!important;
+ text-align:left!important;
+ color:var(--ink)!important;
+}
+.prj-content-blank{background:transparent!important;border-color:transparent!important}
+.prj-content-day>b,.prj-month-day-head>b{
+ align-self:flex-start!important;
+ font-size:14px!important;
+ font-weight:650!important;
+ line-height:1.2!important;
+}
+.prj-content-day.today,.prj-month-day.today{
+ outline:0!important;
+ border-color:var(--line)!important;
+}
+.prj-content-day.selected,.prj-month-day.selected{
+ background:#EF596D!important;
+ border-color:#EF596D!important;
+ color:#fff!important;
+ box-shadow:none!important;
+}
+.prj-content-day.selected>b,.prj-month-day.selected .prj-month-day-head>b{color:#fff!important;background:transparent!important}
+.prj-content-dots,.prj-global-dots{
+ display:flex!important;
+ flex-wrap:wrap!important;
+ justify-content:flex-start!important;
+ align-items:center!important;
+ gap:5px!important;
+ width:100%!important;
+ max-width:100%!important;
+ margin-top:3px!important;
+}
+.prj-content-dot,.prj-global-dot{width:8px!important;height:8px!important;min-width:8px!important;border-radius:50%!important}
+.prj-content-day .prj-more-events,.prj-month-day .prj-more-events{font-size:9px!important;color:inherit!important;opacity:.7!important}
+.prj-content-weekday,.prj-month-week>div{padding:5px 2px!important;text-align:left!important;font-size:11px!important;font-weight:600!important}
+.prj-content-calendar,.prj-month-view{border-radius:20px!important}
+@media(max-width:760px){
+ .prj-content-month-grid,.prj-month-grid{gap:5px!important}
+ .prj-content-day,.prj-content-blank,.prj-month-day{
+  aspect-ratio:1 / 1!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  padding:6px 5px!important;border-radius:9px!important;
+ }
+ .prj-content-day,.prj-month-day{gap:5px!important}
+ .prj-content-day>b,.prj-month-day-head>b{font-size:11px!important}
+ .prj-content-dot,.prj-global-dot{width:5px!important;height:5px!important;min-width:5px!important}
+ .prj-content-dots,.prj-global-dots{gap:3px!important;margin-top:2px!important}
+}
 </style>
 </head>
 <body>
