@@ -4143,7 +4143,7 @@ async function loadCloudForUser(user){
   loadingUserId=user.id;
   cloudUser=user;cloudReady=false;setAppVisible(false);authMessage('Загружаю данные из облака…');
   try{
-    var result=await cloudClient.from('planner_data').select('data,updated_at').eq('user_id',user.id).maybeSingle();
+    var result=await Promise.race([cloudClient.from('planner_data').select('data,updated_at').eq('user_id',user.id).maybeSingle(),new Promise(function(_,reject){setTimeout(function(){reject(new Error('Облако не ответило за 15 секунд. Проверь интернет или VPN и попробуй войти снова.'))},15000)})]);
     if(result.error)throw result.error;
     if(result.data&&result.data.data){S=normalizeState(result.data.data);lastCloudUpdatedAt=result.data.updated_at||'';try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
     // Разовая очистка ошибочной записи «тест» на сегодня в 09:00.
@@ -4155,7 +4155,7 @@ async function loadCloudForUser(user){
       // Первый вход: переносим локальную копию в облако, если она есть.
       S=normalizeState(S);
       var stamp=new Date().toISOString();
-      var put=await cloudClient.from('planner_data').upsert({user_id:user.id,data:S,updated_at:stamp},{onConflict:'user_id'});
+      var put=await Promise.race([cloudClient.from('planner_data').upsert({user_id:user.id,data:S,updated_at:stamp},{onConflict:'user_id'}),new Promise(function(_,reject){setTimeout(function(){reject(new Error('Не удалось сохранить данные в облако за 15 секунд. Проверь интернет или VPN.'))},15000)})]);
       if(put.error)throw put.error;lastCloudUpdatedAt=stamp;
     }
     cloudReady=true;loadingUserId=null;if(removedTest)save();setAppVisible(true);addAccountBar();render();setCloudStatus('Синхронизировано');
