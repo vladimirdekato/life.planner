@@ -4293,7 +4293,7 @@ function vProjects(){
   if(H.prefillPostTitle){name.value=H.prefillPostTitle;H.prefillPostTitle=''}
   panel.appendChild(formTitle);field('Проект',projectSelect);field('Тема',name);field('Формат',type);field('Соц. сеть',social);
   panel.appendChild(btn('prj-primary','Добавить ресурс',function(){if(!name.value.trim()){name.focus();return}H.posts.push({id:uid(),projectId:projectSelect.value,title:name.value.trim(),date:H.postDate||H.projectDate||iso(new Date()),social:social.value||'',type:type.value||''});if(H.ideaToScheduleId){var linkedIdea=H.ideas.filter(function(x){return x.id===H.ideaToScheduleId})[0];if(linkedIdea)linkedIdea.status='Запланирована';H.ideaToScheduleId=null}H.showPostForm=false;save();render()}));
-  panel.appendChild(btn('prj-quiet','Отмена',function(){H.showPostForm=false;render()}));modal.appendChild(panel);f.appendChild(modal);
+  panel.appendChild(btn('prj-quiet','Отмена',function(){H.showPostForm=false;H.ideaToScheduleId=null;H.prefillPostTitle='';render()}));modal.appendChild(panel);f.appendChild(modal);
  }
  }
  return f;
