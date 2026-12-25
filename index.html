@@ -4282,6 +4282,7 @@ function vProjects(){
    card.appendChild(btn('prj-idea-delete','Удалить',function(){if(!confirm('Удалить идею «'+idea.title+'»?'))return;H.ideas=H.ideas.filter(function(x){return x.id!==idea.id});save();render()}));ideasGrid.appendChild(card);
   });
   ideasGrid.appendChild(btn('prj-idea-add-note','＋\nНовая идея',function(){H.showIdeaForm=true;render()}));
+  workspace.appendChild(ideasGrid);
 
  }else{
 
