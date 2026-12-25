@@ -4138,35 +4138,46 @@ function addAccountBar(){
   });bar.appendChild(backup);
   var signout=document.createElement('button');signout.type='button';signout.textContent='Выйти';signout.addEventListener('click',async function(){await cloudClient.auth.signOut();});bar.appendChild(signout);nav.appendChild(bar);
 }
+var cloudLoadPromise=null,cloudLoadUserId=null;
 async function loadCloudForUser(user){
-  if(loadingUserId===user.id)return;
-  loadingUserId=user.id;
-  cloudUser=user;cloudReady=false;setAppVisible(false);authMessage('Загружаю данные из облака…');
-  try{
-    var result=await Promise.race([cloudClient.from('planner_data').select('data,updated_at').eq('user_id',user.id).maybeSingle(),new Promise(function(_,reject){setTimeout(function(){reject(new Error('Облако не ответило за 15 секунд. Проверь интернет или VPN и попробуй войти снова.'))},15000)})]);
-    if(result.error)throw result.error;
-    if(result.data&&result.data.data){S=normalizeState(result.data.data);lastCloudUpdatedAt=result.data.updated_at||'';try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-    // Разовая очистка ошибочной записи «тест» на сегодня в 09:00.
-    var todayKey=iso(new Date()),removedTest=false;
-    if(S.schedule&&S.schedule.days&&Array.isArray(S.schedule.days[todayKey])){var beforeSchedule=S.schedule.days[todayKey].length;S.schedule.days[todayKey]=S.schedule.days[todayKey].filter(function(x){return !((x.start||'')==='09:00'&&/тест/i.test(x.text||''))});if(S.schedule.days[todayKey].length!==beforeSchedule)removedTest=true}
-    if(S.tasks&&Array.isArray(S.tasks[todayKey])){var beforeTasks=S.tasks[todayKey].length;S.tasks[todayKey]=S.tasks[todayKey].filter(function(x){return !((x.time||'')==='09:00'&&/тест/i.test(x.text||''))});if(S.tasks[todayKey].length!==beforeTasks)removedTest=true}
-    if(removedTest){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-    else{
-      // Первый вход: переносим локальную копию в облако, если она есть.
-      S=normalizeState(S);
-      var stamp=new Date().toISOString();
-      var put=await Promise.race([cloudClient.from('planner_data').upsert({user_id:user.id,data:S,updated_at:stamp},{onConflict:'user_id'}),new Promise(function(_,reject){setTimeout(function(){reject(new Error('Не удалось сохранить данные в облако за 15 секунд. Проверь интернет или VPN.'))},15000)})]);
-      if(put.error)throw put.error;lastCloudUpdatedAt=stamp;
-    }
-    cloudReady=true;loadingUserId=null;if(removedTest)save();setAppVisible(true);addAccountBar();render();setCloudStatus('Синхронизировано');
-    if(cloudChannel){await cloudClient.removeChannel(cloudChannel);cloudChannel=null}
-    cloudChannel=cloudClient.channel('planner-sync-'+user.id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'planner_data',filter:'user_id=eq.'+user.id},function(payload){
-      var row=payload.new;if(!row||!row.data||!row.updated_at||row.updated_at===lastCloudUpdatedAt)return;
-      // Обновления с другого устройства применяем только когда нет ожидающей записи.
-      if(cloudTimer)return;
-      S=normalizeState(row.data);lastCloudUpdatedAt=row.updated_at;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render();setCloudStatus('Обновлено с другого устройства');
-    }).subscribe();
-  }catch(e){console.error('Ошибка инициализации планера:',e&&e.stack||e);loadingUserId=null;cloudReady=false;setAppVisible(false);authMessage('Не удалось открыть планер: '+(e.message||'ошибка подключения'),true)}
+  if(cloudLoadPromise&&cloudLoadUserId===user.id)return cloudLoadPromise;
+  if(cloudReady&&cloudUser&&cloudUser.id===user.id)return;
+  cloudLoadUserId=user.id;
+  cloudLoadPromise=(async function(){
+    loadingUserId=user.id;cloudUser=user;cloudReady=false;setAppVisible(false);authMessage('Загружаю данные из облака…');
+    try{
+      var result=await Promise.race([
+        cloudClient.from('planner_data').select('data,updated_at').eq('user_id',user.id).maybeSingle(),
+        new Promise(function(_,reject){setTimeout(function(){reject(new Error('Облако не ответило за 15 секунд. Проверь интернет или VPN и попробуй войти снова.'))},15000)})
+      ]);
+      if(result.error)throw result.error;
+      if(result.data&&result.data.data){S=normalizeState(result.data.data);lastCloudUpdatedAt=result.data.updated_at||'';try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+      var todayKey=iso(new Date()),removedTest=false;
+      if(S.schedule&&S.schedule.days&&Array.isArray(S.schedule.days[todayKey])){var beforeSchedule=S.schedule.days[todayKey].length;S.schedule.days[todayKey]=S.schedule.days[todayKey].filter(function(x){return !((x.start||'')==='09:00'&&/тест/i.test(x.text||''))});if(S.schedule.days[todayKey].length!==beforeSchedule)removedTest=true}
+      if(S.tasks&&Array.isArray(S.tasks[todayKey])){var beforeTasks=S.tasks[todayKey].length;S.tasks[todayKey]=S.tasks[todayKey].filter(function(x){return !((x.time||'')==='09:00'&&/тест/i.test(x.text||''))});if(S.tasks[todayKey].length!==beforeTasks)removedTest=true}
+      if(removedTest){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+      else{
+        S=normalizeState(S);
+        var stamp=new Date().toISOString();
+        var put=await Promise.race([
+          cloudClient.from('planner_data').upsert({user_id:user.id,data:S,updated_at:stamp},{onConflict:'user_id'}),
+          new Promise(function(_,reject){setTimeout(function(){reject(new Error('Не удалось сохранить данные в облако за 15 секунд. Проверь интернет или VPN.'))},15000)})
+        ]);
+        if(put.error)throw put.error;lastCloudUpdatedAt=stamp;
+      }
+      cloudReady=true;loadingUserId=null;if(removedTest)save();setAppVisible(true);addAccountBar();render();setCloudStatus('Синхронизировано');
+      if(cloudChannel){await cloudClient.removeChannel(cloudChannel);cloudChannel=null}
+      cloudChannel=cloudClient.channel('planner-sync-'+user.id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'planner_data',filter:'user_id=eq.'+user.id},function(payload){
+        var row=payload.new;if(!row||!row.data||!row.updated_at||row.updated_at===lastCloudUpdatedAt)return;
+        if(cloudTimer)return;
+        S=normalizeState(row.data);lastCloudUpdatedAt=row.updated_at;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render();setCloudStatus('Обновлено с другого устройства');
+      }).subscribe();
+    }catch(e){
+      console.error('Ошибка инициализации планера:',e&&e.stack||e);loadingUserId=null;cloudReady=false;setAppVisible(false);authMessage('Не удалось открыть планер: '+(e.message||'ошибка подключения'),true);
+      throw e;
+    }finally{cloudLoadPromise=null;cloudLoadUserId=null}
+  })();
+  return cloudLoadPromise;
 }
 async function handleLogin(e){
   e.preventDefault();
