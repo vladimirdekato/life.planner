@@ -2797,6 +2797,25 @@ input[type=text],input[type=date],input[type=time],input[type=number],input[type
   max-width:180px!important;
  }
 }
+
+/* Compact project calendar: publication markers as project-colour dots */
+.prj-content-month-grid{gap:6px!important}
+.prj-content-day{min-height:76px!important;height:76px!important;padding:7px 5px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important}
+.prj-content-blank{min-height:76px!important;height:76px!important}
+.prj-content-day> b{align-self:center!important;font-size:13px!important}
+.prj-content-dots{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;gap:4px!important;max-width:100%!important}
+.prj-content-dot{display:block!important;width:7px!important;height:7px!important;min-width:7px!important;border-radius:50%!important}
+.prj-content-day .prj-more-events{font-size:9px!important;line-height:10px!important}
+@media(min-width:761px){
+ .prj-content-day,.prj-content-blank{min-height:88px!important;height:88px!important}
+ .prj-content-day{padding:9px 6px!important}
+}
+@media(max-width:760px){
+ .prj-content-day,.prj-content-blank{min-height:58px!important;height:58px!important}
+ .prj-content-day{padding:5px 3px!important;gap:5px!important}
+ .prj-content-dot{width:6px!important;height:6px!important;min-width:6px!important}
+ .prj-content-month-grid{gap:4px!important}
+}
 </style>
 </head>
 <body>
@@ -3996,7 +4015,7 @@ function vProjects(){
   calHead.appendChild(btn('prj-cal-nav','‹',function(){var nd=new Date(yy,mm-1,1);H.projectDate=iso(nd);save();render()}));calHead.appendChild(el('b','',MN[mm]+' '+yy));calHead.appendChild(btn('prj-cal-nav','›',function(){var nd=new Date(yy,mm+1,1);H.projectDate=iso(nd);save();render()}));workspaceGrid.appendChild(calBox);calBox.appendChild(calHead);
   var grid=el('div','prj-content-month-grid');['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach(function(x){grid.appendChild(el('div','prj-content-weekday',x))});
   for(var z=0;z<offset;z++)grid.appendChild(el('div','prj-content-blank',''));
-  for(var n=1;n<=daysCount;n++)(function(n){var k=iso(new Date(yy,mm,n)),items=H.posts.filter(function(x){return x.projectId===active.id&&x.date===k}),cell=btn('prj-content-day'+(k===iso(new Date())?' today':'')+(k===date?' selected':''),'',function(){H.projectDate=k;H.postDate=k;H.showPostForm=true;render()});cell.appendChild(el('b','',String(n)));items.slice(0,4).forEach(function(x){var tag=el('span','prj-content-resource',x.title);tag.style.background=(active.color||'#9b6b5b')+'22';tag.style.borderLeft='3px solid '+(active.color||'#9b6b5b');tag.appendChild(el('small','',x.type+' · '+x.social));cell.appendChild(tag)});if(items.length>4)cell.appendChild(el('small','prj-more-events','+'+(items.length-4)));grid.appendChild(cell)})(n);
+  for(var n=1;n<=daysCount;n++)(function(n){var k=iso(new Date(yy,mm,n)),items=H.posts.filter(function(x){return x.projectId===active.id&&x.date===k}),cell=btn('prj-content-day'+(k===iso(new Date())?' today':'')+(k===date?' selected':''),'',function(){H.projectDate=k;H.postDate=k;H.showPostForm=true;render()});cell.appendChild(el('b','',String(n)));if(items.length){var dots=el('span','prj-content-dots');items.slice(0,8).forEach(function(x){var dot=el('i','prj-content-dot');dot.style.background=active.color||'#9b6b5b';dots.appendChild(dot)});cell.appendChild(dots);if(items.length>8)cell.appendChild(el('small','prj-more-events','+'+(items.length-8)));}grid.appendChild(cell)})(n);
   calBox.appendChild(grid);
   var selectedDate=pdate(date)||new Date(),selectedItems=H.posts.filter(function(x){return x.projectId===active.id&&x.date===date}),agenda=el('section','prj-content-agenda'),agendaHead=el('div','prj-content-agenda-head');
   agendaHead.appendChild(el('b','',selectedDate.getDate()+' '+['вс','пн','вт','ср','чт','пт','сб'][selectedDate.getDay()]));
