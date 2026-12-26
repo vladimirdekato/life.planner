@@ -4465,7 +4465,7 @@ function vProjects(){
  var active=H.projects.filter(function(p){return p.id===H.activeProjectId})[0]||H.projects[0];
  var layout=el('div','prj-content-layout'),sidebar=el('section','prj-project-sidebar');
  var mini=el('section','prj-mini-calendar'),miniHead=el('div','prj-mini-head'),miniDate=pdate(H.projectDate)||new Date(),miniYear=miniDate.getFullYear(),miniMonth=miniDate.getMonth();
- var miniTitle=el('b','','');miniTitle.textContent(MN[miniMonth]+' '+miniYear);
+ var miniTitle=el('b','','');miniTitle.textContent=MN[miniMonth]+' '+miniYear;
  miniHead.appendChild(miniTitle);
  miniHead.appendChild(btn('prj-mini-nav','‹',function(){H.projectDate=iso(new Date(miniYear,miniMonth-1,1));save();render()},'Предыдущий месяц'));
  miniHead.appendChild(btn('prj-mini-nav','›',function(){H.projectDate=iso(new Date(miniYear,miniMonth+1,1));save();render()},'Следующий месяц'));
