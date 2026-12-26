@@ -3189,16 +3189,23 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
 function btn(c,x,f,l){var b=el('button',c,x);b.type='button';if(l)b.setAttribute('aria-label',l);b.addEventListener('click',f);return b}
 
 function plannerDialog(title,fields,onSave){
- var overlay=el('div','planner-dialog-overlay'),panel=el('section','planner-dialog');panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label',title);
- var head=el('div','planner-dialog-head'),close=btn('planner-dialog-close','×',function(){overlay.remove()},'Закрыть');head.appendChild(el('b','',title));head.appendChild(close);panel.appendChild(head);
- var controls={};(fields||[]).forEach(function(field){var wrap=el('label','planner-dialog-field');wrap.appendChild(el('span','',field.label));var node;
- if(field.type==='textarea'){node=document.createElement('textarea');node.rows=field.rows||4;node.value=field.value||'';node.placeholder=field.placeholder||''}
- else if(field.type==='select'){node=document.createElement('select');(field.options||[]).forEach(function(v){var o=el('option','',v.label||v);o.value=v.value||v;if(o.value===(field.value||''))o.selected=true;node.appendChild(o)})}
- else{node=document.createElement('input');node.type=field.type||'text';node.value=field.value||'';node.placeholder=field.placeholder||''}
- node.className='planner-dialog-control';if(field.required)node.required=true;controls[field.name]=node;wrap.appendChild(node);panel.appendChild(wrap);
+ var overlay=el('div','planner-dialog-overlay'),panel=el('section','planner-dialog'),esc;
+ function closeDialog(){overlay.remove();if(esc)document.removeEventListener('keydown',esc)}
+ panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label',title);
+ var head=el('div','planner-dialog-head'),close=btn('planner-dialog-close','×',closeDialog,'Закрыть');head.appendChild(el('b','',title));head.appendChild(close);panel.appendChild(head);
+ var controls={};(fields||[]).forEach(function(field){
+  var wrap=el('label','planner-dialog-field');wrap.appendChild(el('span','',field.label));var node;
+  if(field.type==='textarea'){node=document.createElement('textarea');node.rows=field.rows||4;node.value=field.value||'';node.placeholder=field.placeholder||''}
+  else if(field.type==='select'){node=document.createElement('select');(field.options||[]).forEach(function(v){var o=el('option','',v.label||v);o.value=v.value||v;if(o.value===(field.value||''))o.selected=true;node.appendChild(o)})}
+  else{node=document.createElement('input');node.type=field.type||'text';node.value=field.value||'';node.placeholder=field.placeholder||''}
+  node.className='planner-dialog-control';if(field.required)node.required=true;controls[field.name]=node;wrap.appendChild(node);panel.appendChild(wrap)
  });
- var actions=el('div','planner-dialog-actions');actions.appendChild(btn('prj-quiet','Отмена',function(){overlay.remove()}));actions.appendChild(btn('prj-primary',title==='Новый проект'?'Создать':(title==='Новая идея'?'Сохранить идею':'Сохранить'),function(){var values={};Object.keys(controls).forEach(function(k){values[k]=controls[k].value});if(onSave(values)===false)return;overlay.remove()}));panel.appendChild(actions);overlay.appendChild(panel);overlay.addEventListener('click',function(e){if(e.target===overlay)overlay.remove()});var esc=function(e){if(e.key==='Escape'){overlay.remove();document.removeEventListener('keydown',esc)}};document.addEventListener('keydown',esc);view.appendChild(overlay);var first=panel.querySelector('input,textarea,select');if(first)first.focus();
+ var actions=el('div','planner-dialog-actions');actions.appendChild(btn('prj-quiet','Отмена',closeDialog));
+ actions.appendChild(btn('prj-primary',title==='Новый проект'?'Создать':(title==='Новая идея'?'Сохранить идею':'Сохранить'),function(){var values={};Object.keys(controls).forEach(function(k){values[k]=controls[k].value});if(onSave(values)===false)return;closeDialog()}));panel.appendChild(actions);
+ overlay.appendChild(panel);overlay.addEventListener('click',function(e){if(e.target===overlay)closeDialog()});
+ esc=function(e){if(e.key==='Escape')closeDialog()};document.addEventListener('keydown',esc);view.appendChild(overlay);var first=panel.querySelector('input,textarea,select');if(first)first.focus()
 }
+
 var sel=new Date(),habitSel=new Date(new Date().getFullYear(),new Date().getMonth(),1),tab='today',view=document.getElementById('view');
 var T=function(k){return S.tasks[k]||[]};
 function st(l){var d=0;l.forEach(function(t){if(t.done)d++});return{t:l.length,d:d,p:l.length?Math.round(d/l.length*100):0}}
