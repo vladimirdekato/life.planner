@@ -4592,7 +4592,13 @@ function vSettings(){
       if(r.error){var m=r.error.message||'';say(/different from the old/i.test(m)?'Новый пароль должен отличаться от старого':/at least/i.test(m)?'Пароль слишком короткий':m,1)}
       else{say('Пароль изменён');p1.value=p2i.value=''}}catch(e){say(e.message||'Не удалось сменить пароль',1)}}
   p2i.addEventListener('keydown',function(e){if(e.key==='Enter')change()});
-  pf.appendChild(p1);pf.appendChild(p2i);pf.appendChild(btn('bdy-add','Сменить пароль',change));ac.appendChild(pf);ac.appendChild(msg);f.appendChild(ac);return f}
+  pf.appendChild(p1);pf.appendChild(p2i);pf.appendChild(btn('bdy-add','Сменить пароль',change));ac.appendChild(pf);ac.appendChild(msg);f.appendChild(ac);
+  var appCard=el('section','card set-card'),standalone=!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  appCard.appendChild(el('h3','','Приложение на телефоне'));
+  appCard.appendChild(el('p','bdy-mut',standalone?'Планер уже установлен и открыт как приложение.':'Добавь планер на главный экран, чтобы открывать его отдельно от браузера.'));
+  if(!standalone&&plannerInstallEvent){appCard.appendChild(btn('bdy-add','Установить приложение',function(){var ev=plannerInstallEvent;plannerInstallEvent=null;ev.prompt();ev.userChoice.then(function(){render()})}))}
+  else if(!standalone)appCard.appendChild(el('p','bdy-mut','iPhone: открой сайт в Safari → «Поделиться» → «На экран Домой». Android: меню Chrome → «Установить приложение».'));
+  f.appendChild(appCard);return f}
 function render(){closePop();closeMobileSheet();
   if(tab!=='settings'&&!tabList().some(function(t){return t[0]===tab}))tab=tabList()[0]?tabList()[0][0]:'settings';
   var tb=document.getElementById('tabs');tb.textContent='';themeLabel();
@@ -4627,7 +4633,7 @@ window.addEventListener('hashchange',function(){fromHash();render()});
 var TK='life-planner-theme',root=document.documentElement;
 try{var tv=localStorage.getItem(TK);if(tv==='light'||tv==='dark')root.setAttribute('data-theme',tv)}catch(e){}
 function curTheme(){var t=root.getAttribute('data-theme');if(t)return t;return(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}
-function themeLabel(){var b=document.getElementById('theme'),dark=curTheme()==='dark',mobile=window.matchMedia&&window.matchMedia('(max-width: 760px)').matches;b.textContent=mobile?(dark?'☀':'☾'):(dark?'☀ Светлая тема':'☾ Тёмная тема');b.title=dark?'Светлая тема':'Тёмная тема';b.setAttribute('aria-label',b.title)}
+function themeLabel(){var b=document.getElementById('theme'),dark=curTheme()==='dark',mobile=window.matchMedia&&window.matchMedia('(max-width: 760px)').matches;b.textContent=mobile?(dark?'☀':'☾'):(dark?'☀ Светлая тема':'☾ Тёмная тема');b.title=dark?'Светлая тема':'Тёмная тема';b.setAttribute('aria-label',b.title);var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',dark?'#121212':'#ECEBE8')}
 document.getElementById('theme').addEventListener('click',function(){var t=curTheme()==='dark'?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem(TK,t)}catch(e){}themeLabel()});
 window.addEventListener('resize',themeLabel);
 fromHash();
