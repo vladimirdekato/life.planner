@@ -3124,7 +3124,38 @@ h2{font-size:28px!important}
 .prj-week-event{border-radius:9px;transition:transform 150ms ease,background 150ms ease}
 @media(max-width:600px){.planner-dialog-overlay{align-items:end;padding:10px}.planner-dialog{width:100%;max-height:88vh;border-radius:22px 22px 16px 16px;padding:19px}.planner-dialog-actions>*{flex:1}}
 @media(prefers-reduced-motion:reduce){.planner-dialog-overlay,.planner-dialog,.prj-content-day,.prj-week-day,.prj-year-month,.prj-week-event{animation:none!important;transition:none!important}}
+
+/* PWA mobile navigation */
+.mobile-tabbar{display:none}
+.mobile-sheet-overlay{position:fixed;inset:0;z-index:10030;display:flex;align-items:flex-end;background:rgba(0,0,0,.36);backdrop-filter:blur(3px);animation:mobile-sheet-fade .16s ease both}
+.mobile-sheet{width:100%;max-width:560px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;padding:9px 14px calc(14px + env(safe-area-inset-bottom));max-height:82vh;overflow:auto;animation:mobile-sheet-up .22s cubic-bezier(.2,.8,.2,1) both}
+.mobile-sheet-grab{width:36px;height:5px;border-radius:4px;background:var(--line);margin:3px auto 10px}
+.mobile-sheet-item{display:flex;align-items:center;gap:14px;width:100%;padding:13px 9px;border:0;border-radius:12px;background:none;color:var(--ink);font-size:15px;text-align:left}
+.mobile-sheet-item svg,.mobile-tab-item svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mobile-sheet-item.active{background:var(--bg)}
+.mobile-sheet-item.danger{color:var(--red)}
+.mobile-sheet-divider{height:1px;background:var(--line);margin:7px 8px}
+.mobile-sheet-note{padding:9px;color:var(--mut);font-size:12px}
+@keyframes mobile-sheet-fade{from{opacity:0}to{opacity:1}}@keyframes mobile-sheet-up{from{transform:translateY(100%)}to{transform:none}}
+@media(max-width:700px){
+ .wrap{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+ nav,.tabs,.settings-gear{display:none!important}
+ .mobile-tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:10020;gap:2px;padding:6px 5px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px)}
+ .mobile-tab-item{flex:1;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;border-radius:10px;background:none;color:var(--mut);font-size:10px;font-weight:600;padding:3px 1px}
+ .mobile-tab-item span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .mobile-tab-item[aria-current=page]{color:var(--red)}
+ input,select,textarea{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.mobile-sheet-overlay,.mobile-sheet{animation:none!important;transition:none!important}}
 </style>
+<meta name="theme-color" content="#ECEBE8" id="pwa-theme-color">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Порядок в голове">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icon-192.svg">
+<link rel="apple-touch-icon" href="./apple-touch-icon.svg">
 </head>
 <body>
 <div class="authscreen" id="authscreen">
@@ -3187,6 +3218,51 @@ function addD(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
 function uid(){return Date.now()+''+Math.floor(Math.random()*1e4)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function btn(c,x,f,l){var b=el('button',c,x);b.type='button';if(l)b.setAttribute('aria-label',l);b.addEventListener('click',f);return b}
+
+/* Mobile bottom navigation adapted to the current planner tabs */
+var mobileSheet=null,plannerInstallEvent=null;
+var mobileIcons={
+ today:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>',
+ focus:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ tasks:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/>',
+ projects:'<rect x="3" y="5" width="8" height="14" rx="2"/><rect x="13" y="5" width="8" height="14" rx="2"/>',
+ health:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ stats:'<path d="M5 20V11M12 20V4M19 20v-6"/>',
+ settings:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+ more:'<circle cx="6" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="18" cy="12" r="1.5" fill="currentColor"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
+ moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
+ download:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/>',
+ out:'<path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/>'
+};
+function mobileIcon(id){var sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('viewBox','0 0 24 24');sv.setAttribute('aria-hidden','true');sv.innerHTML=mobileIcons[id]||mobileIcons.more;return sv}
+function closeMobileSheet(){if(mobileSheet){mobileSheet.remove();mobileSheet=null}document.removeEventListener('keydown',mobileSheetEsc)}
+function mobileSheetEsc(e){if(e.key==='Escape')closeMobileSheet()}
+function openMobileSheet(){
+ closeMobileSheet();var list=tabList(),rest=list.slice(4),ov=el('div','mobile-sheet-overlay'),panel=el('div','mobile-sheet');
+ ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Ещё');
+ ov.addEventListener('click',function(e){if(e.target===ov)closeMobileSheet()});
+ panel.appendChild(el('div','mobile-sheet-grab'));
+ function item(id,label,fn,active,danger){var b=btn('mobile-sheet-item'+(active?' active':'')+(danger?' danger':''),'',fn,label);b.appendChild(mobileIcon(id));b.appendChild(el('span','',label));panel.appendChild(b)}
+ rest.forEach(function(t){item(t[0],t[1],function(){closeMobileSheet();setTab(t[0])},t[0]===tab)});
+ if(rest.length)panel.appendChild(el('div','mobile-sheet-divider'));
+ item('settings','Настройки',function(){closeMobileSheet();setTab('settings')},tab==='settings');
+ item(curTheme()==='dark'?'sun':'moon',curTheme()==='dark'?'Светлая тема':'Тёмная тема',function(){closeMobileSheet();document.getElementById('theme').click()});
+ var cloud=document.getElementById('cloudbar'),buttons=cloud?cloud.querySelectorAll('button'):[];
+ if(buttons[0])item('download','Резервная копия',function(){closeMobileSheet();buttons[0].click()});
+ if(buttons[1])item('out','Выйти из аккаунта',function(){closeMobileSheet();buttons[1].click()},false,true);
+ var status=document.getElementById('cloudstatus');if(status&&status.textContent)panel.appendChild(el('div','mobile-sheet-note',status.textContent));
+ ov.appendChild(panel);document.body.appendChild(ov);mobileSheet=ov;document.addEventListener('keydown',mobileSheetEsc)
+}
+function renderMobileBar(){
+ var bar=document.getElementById('mobile-tabbar');
+ if(!bar){bar=el('div','mobile-tabbar');bar.id='mobile-tabbar';bar.setAttribute('role','navigation');bar.setAttribute('aria-label','Основное меню');document.getElementById('plannerwrap').appendChild(bar)}
+ bar.textContent='';var list=tabList(),main=list.slice(0,4),mainActive=main.some(function(t){return t[0]===tab});
+ function add(id,label,fn,active){var b=btn('mobile-tab-item','',fn,label);b.appendChild(mobileIcon(id));b.appendChild(el('span','',label));if(active)b.setAttribute('aria-current','page');bar.appendChild(b)}
+ main.forEach(function(t){add(t[0],t[1],function(){setTab(t[0])},t[0]===tab)});
+ add('more','Ещё',openMobileSheet,!mainActive||tab==='settings')
+}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();plannerInstallEvent=e});
 
 function plannerDialog(title,fields,onSave){
  var overlay=el('div','planner-dialog-overlay'),panel=el('section','planner-dialog'),esc;
@@ -4517,7 +4593,7 @@ function vSettings(){
       else{say('Пароль изменён');p1.value=p2i.value=''}}catch(e){say(e.message||'Не удалось сменить пароль',1)}}
   p2i.addEventListener('keydown',function(e){if(e.key==='Enter')change()});
   pf.appendChild(p1);pf.appendChild(p2i);pf.appendChild(btn('bdy-add','Сменить пароль',change));ac.appendChild(pf);ac.appendChild(msg);f.appendChild(ac);return f}
-function render(){closePop();
+function render(){closePop();closeMobileSheet();
   if(tab!=='settings'&&!tabList().some(function(t){return t[0]===tab}))tab=tabList()[0]?tabList()[0][0]:'settings';
   var tb=document.getElementById('tabs');tb.textContent='';themeLabel();
   var mobileNav=document.getElementById('mobile-nav');
@@ -4544,6 +4620,7 @@ function render(){closePop();
       });
     }
   }
+  renderMobileBar();
 }
 function fromHash(){var h=(location.hash||'').slice(1);if(h==='mood'||h==='body'){healthSection=h;tab='health';try{history.replaceState(null,'','#health')}catch(e){}}else if(/^(today|focus|tasks|projects|health|stats|settings|p-[a-z0-9]+)$/.test(h))tab=h;else if(h==='calendar'||h==='money')tab='today'}
 window.addEventListener('hashchange',function(){fromHash();render()});
@@ -4662,6 +4739,9 @@ else{
   cloudClient.auth.getSession().then(function(r){if(r.data&&r.data.session)loadCloudForUser(r.data.session.user);else setAppVisible(false)}).catch(function(e){authMessage('Ошибка авторизации: '+e.message,true)});
 }
 })();
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+ window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(e){console.warn('Service Worker не зарегистрирован:',e)})});
+}
 </script>
 </body>
 </html>
