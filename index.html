@@ -3147,6 +3147,22 @@ h2{font-size:28px!important}
  input,select,textarea{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){.mobile-sheet-overlay,.mobile-sheet{animation:none!important;transition:none!important}}
+
+@media(max-width:700px){
+ .habits-week-mobile{padding:14px 13px}
+ .habits-week-mobile .ch{align-items:center;gap:8px;margin-bottom:8px}
+ .habit-week-tools{display:flex;gap:6px;margin-left:auto}
+ .habit-week-days,.habit-week-checks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));justify-items:center;gap:3px}
+ .habit-week-days{margin:4px 0 5px;color:var(--mut);font-size:10px;text-align:center}
+ .habit-week-day b{display:block;color:var(--ink);font-size:13px;font-weight:600}
+ .habit-week-day.today b{color:var(--red)}
+ .habit-week-row{padding:7px 0 9px;border-top:1px solid var(--line)}
+ .habit-week-name{width:100%;border:0;border-radius:7px;background:transparent;color:var(--ink);font:inherit;font-size:14px;padding:5px 0}
+ .habit-week-name:focus{background:var(--bg);padding-left:6px}
+ .habit-week-check{width:34px;height:34px;border:1.5px solid var(--line);border-radius:50%;background:transparent;color:#fff;font-size:15px;padding:0}
+ .habit-week-check.on{background:var(--olive);border-color:var(--olive)}
+ .habit-week-check:disabled{opacity:.3}
+}
 </style>
 <meta name="theme-color" content="#ECEBE8" id="pwa-theme-color">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3504,8 +3520,34 @@ function vCal(){
 
 
 function keep(fn){var sc=document.querySelector('.scroll'),l=sc?sc.scrollLeft:0,y=window.scrollY,t=[].map.call(document.querySelectorAll('.today-check-grid ul.cl'),function(n){return n.scrollTop});fn();[].forEach.call(document.querySelectorAll('.today-check-grid ul.cl'),function(n,i){n.scrollTop=t[i]||0});var s2=document.querySelector('.scroll');if(s2)s2.scrollLeft=l;window.scrollTo(0,y)}
+var habitWeekEdit=false;
+function vHabitsWeek(H){
+ var c=el('section','card hab habits-week-mobile'),head=el('div','ch'),tools=el('div','habit-week-tools'),week=mon(sel),today=iso(new Date());
+ head.appendChild(el('span','','Привычки'));
+ if(H.length)tools.appendChild(btn('addh',habitWeekEdit?'Готово':'Изменить',function(){habitWeekEdit=!habitWeekEdit;keep(render)}));
+ tools.appendChild(btn('addh','+ Привычка',function(){H.push({id:uid(),name:''});habitWeekEdit=true;save();keep(render);setTimeout(function(){var xs=document.querySelectorAll('.habit-week-name'),last=xs[xs.length-1];if(last)last.focus()},0)}));
+ head.appendChild(tools);c.appendChild(head);
+ var days=el('div','habit-week-days');
+ for(var d=0;d<7;d++){var date=addD(week,d),key=iso(date),day=el('div','habit-week-day'+(key===today?' today':''));day.appendChild(el('span','',DS[d]));day.appendChild(el('b','',date.getDate()));days.appendChild(day)}
+ c.appendChild(days);
+ if(!H.length)c.appendChild(el('p','empty','Добавьте первую привычку.'));
+ H.forEach(function(h){
+  var row=el('div','habit-week-row'),name=document.createElement('input');name.className='habit-week-name';name.value=h.name||'';name.placeholder='Название привычки';name.maxLength=40;name.setAttribute('aria-label','Название привычки');
+  name.addEventListener('change',function(){h.name=name.value.trim();save()});name.addEventListener('keydown',function(e){if(e.key==='Enter')name.blur()});row.appendChild(name);
+  if(habitWeekEdit){row.appendChild(btn('x','Удалить',function(){var ix=H.indexOf(h);if(ix>-1)H.splice(ix,1);save();keep(render)},'Удалить привычку: '+(h.name||'')))}
+  else{
+   var checks=el('div','habit-week-checks');
+   for(var d=0;d<7;d++)(function(date){var key=iso(date),arr=S.hlog[key]||[],on=arr.indexOf(h.id)>-1,b=btn('habit-week-check'+(on?' on':''),on?'✓':'',function(){var a=S.hlog[key]||[],ix=a.indexOf(h.id);if(ix>-1)a.splice(ix,1);else a.push(h.id);S.hlog[key]=a;save();keep(render)},h.name+', '+date.getDate()+' '+MG[date.getMonth()]);b.setAttribute('role','checkbox');b.setAttribute('aria-checked',on);if(!h.name.trim())b.disabled=true;checks.appendChild(b)})(addD(week,d));
+   row.appendChild(checks)
+  }
+  c.appendChild(row)
+ });
+ return c
+}
 function vHabits(y,mo){
-  var H=habitsFor(y,mo),n=new Date(y,mo+1,0).getDate(),pre=y+'-'+pad(mo+1)+'-',goals=hgoals(y,mo),now=new Date(),cur=(now.getFullYear()===y&&now.getMonth()===mo)?now.getDate():0;
+  var H=habitsFor(y,mo);
+  if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)return vHabitsWeek(H);
+  var n=new Date(y,mo+1,0).getDate(),pre=y+'-'+pad(mo+1)+'-',goals=hgoals(y,mo),now=new Date(),cur=(now.getFullYear()===y&&now.getMonth()===mo)?now.getDate():0;
   function on(id,d){return (S.hlog[pre+pad(d)]||[]).indexOf(id)>-1}
   function cnt(id){var c=0;for(var d=1;d<=n;d++)if(on(id,d))c++;return c}
   function toggle(id,d){var k=pre+pad(d),a=S.hlog[k]||[],x=a.indexOf(id);x>-1?a.splice(x,1):a.push(id);S.hlog[k]=a;save();keep(render)}
