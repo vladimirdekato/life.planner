@@ -3259,6 +3259,25 @@ nav:before{display:none}
   .pop .pr .ps{width:36px!important;height:36px!important;flex-basis:36px!important}
 }
 
+
+/* Task creation composer — isolated to the Tasks tab */
+.task-compose{background:#1d1d1f;border:1px solid #303034;border-radius:4px;padding:12px 14px;margin:0 0 12px;color:#f5f5f5;display:grid;gap:10px}
+.task-compose-top{display:flex;align-items:center;gap:14px;min-width:0}
+.task-compose-check{width:29px;height:29px;border:2px solid #c9c9cc;border-radius:50%;flex:none}
+.task-compose-title{flex:1;min-width:0;background:transparent!important;border:0!important;color:#f5f5f5!important;font-size:23px!important;padding:3px 0!important;outline:none}
+.task-compose-title::placeholder,.task-compose-detail::placeholder{color:#aaa}
+.task-compose-menu,.task-compose-repeat{border:0;background:transparent;color:#c9c9cc;font-size:25px;padding:2px 6px}
+.task-compose-detail{margin-left:43px;min-height:28px;resize:vertical;background:transparent;border:0;color:#eee;font:inherit;font-size:17px;padding:2px 0;outline:none}
+.task-compose-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-left:43px}
+.task-compose-quick{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.task-compose-chip,.task-compose-clock{border:1px solid #444448;border-radius:22px;background:#171719;color:#eee;padding:7px 17px;font:inherit;font-size:16px}
+.task-compose-clock{width:48px;height:40px;padding:0;font-size:24px}
+.task-compose-repeat{font-size:23px}
+.task-compose-repeat.is-active{color:#fff;background:#48404f;border-radius:8px}
+.task-compose-date,.task-compose-time{display:none;margin-left:43px;max-width:180px;background:#252528;color:#fff;border:1px solid #555;border-radius:9px;padding:8px;font:inherit;color-scheme:dark}
+.task-compose-date.is-open,.task-compose-time.is-open{display:block}
+@media(max-width:600px){.task-compose{padding:10px}.task-compose-title{font-size:20px!important}.task-compose-bottom{padding-left:0}.task-compose-detail{margin-left:42px}.task-compose-chip{padding:7px 12px;font-size:14px}}
+
 </style>
 </head>
 <body>
@@ -4254,7 +4273,23 @@ function vTasks(){
       colorRow.appendChild(colorInput);cs.appendChild(colorRow);
       cs.appendChild(btn('kanban-settings-action','Вернуть цвет по умолчанию',function(){delete col.color;save();render()}));
       cs.appendChild(btn('kanban-settings-action','Переименовать',function(){col.editing=true;col.showSettings=false;render()}));if(col!==inboxColumn())cs.appendChild(btn('kanban-settings-action danger','Удалить колонку',function(){col.confirmDelete=true;render()}));else cs.appendChild(el('p','kanban-confirm-text','Это основная колонка для новых заметок. Её нельзя удалить.'));if(col!==inboxColumn()&&col.confirmDelete){cs.appendChild(el('p','kanban-confirm-text','Удалить колонку вместе со всеми задачами?'));cs.appendChild(btn('kanban-inline-primary danger-bg','Да, удалить',function(){board.columns=board.columns.filter(function(x){return x!==col});save();render()}));cs.appendChild(btn('kanban-inline-cancel','Отмена',function(){col.confirmDelete=false;render()}))}section.appendChild(cs)}
-    var addForm=el('form','kanban-column-add'),addInput=inlineInput('','Добавить задачу…',180),addBtn=el('button','kanban-column-add-btn','+');addBtn.type='submit';addBtn.setAttribute('aria-label','Добавить задачу');addForm.appendChild(addInput);addForm.appendChild(addBtn);addForm.addEventListener('submit',function(e){e.preventDefault();var v=addInput.value.trim();if(!v)return;col.items.push({id:uid(),text:v,done:false,subtasks:[]});save();render()});section.appendChild(addForm);
+    var addForm=el('form','kanban-column-add task-compose');
+    var composeTop=el('div','task-compose-top'),composeCheck=el('span','task-compose-check','');
+    var addInput=inlineInput('','Название',180);addInput.className='task-compose-title';
+    var composeMenu=btn('task-compose-menu','⋮',function(){addForm.classList.toggle('task-compose-more')},'Дополнительные параметры');
+    composeTop.appendChild(composeCheck);composeTop.appendChild(addInput);composeTop.appendChild(composeMenu);addForm.appendChild(composeTop);
+    var detailInput=document.createElement('textarea');detailInput.className='task-compose-detail';detailInput.placeholder='Дополнительная информация';detailInput.rows=1;addForm.appendChild(detailInput);
+    var composeBottom=el('div','task-compose-bottom'),quick=el('div','task-compose-quick');
+    var dateInput=document.createElement('input');dateInput.type='date';dateInput.className='task-compose-date';dateInput.setAttribute('aria-label','Дата задачи');
+    var timeInput=document.createElement('input');timeInput.type='time';timeInput.className='task-compose-time';timeInput.setAttribute('aria-label','Время задачи');
+    function localDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+    quick.appendChild(btn('task-compose-chip','Сегодня',function(){dateInput.value=localDate(new Date())}));
+    quick.appendChild(btn('task-compose-chip','Завтра',function(){var d=new Date();d.setDate(d.getDate()+1);dateInput.value=localDate(d)}));
+    var clock=btn('task-compose-clock','◷',function(){var open=dateInput.classList.toggle('is-open');timeInput.classList.toggle('is-open',open);if(open){dateInput.focus();if(!dateInput.value)dateInput.value=localDate(new Date())}},'Выбрать дату и время');
+    quick.appendChild(clock);composeBottom.appendChild(quick);
+    var repeat=btn('task-compose-repeat','⇄',function(){repeat.classList.toggle('is-active')},'Повторять задачу');composeBottom.appendChild(repeat);
+    addForm.appendChild(composeBottom);addForm.appendChild(dateInput);addForm.appendChild(timeInput);
+    addForm.addEventListener('submit',function(e){e.preventDefault();var v=addInput.value.trim();if(!v){addInput.focus();return}col.items.push({id:uid(),text:v,description:detailInput.value.trim(),dueDate:dateInput.value||'',dueTime:timeInput.value||'',repeat:repeat.classList.contains('is-active'),done:false,subtasks:[]});save();render()});section.appendChild(addForm);
     var list=el('div','kanban-column-items');col.items.forEach(function(item){list.appendChild(taskCard(col,item))});section.appendChild(list);grid.appendChild(section);
   });
   f.appendChild(grid);return f;
