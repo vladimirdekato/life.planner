@@ -3078,6 +3078,43 @@ input,select,textarea{accent-color:#9188c7}
 :root[data-theme="dark"] .add input,:root[data-theme="dark"] .f input,:root[data-theme="dark"] .f select,
 :root[data-theme="dark"] .hn,:root[data-theme="dark"] .plan-table input[type=text]{background:#302b43;color:#f2efff}
 
+
+/* Goals tab — card grid inspired by the supplied reference */
+.goals-view{padding:10px 0 34px}
+.goals-header{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:6px 0 28px}
+.goals-intro h2{margin:0 0 7px;font-size:30px;letter-spacing:-.7px}
+.goals-intro p{margin:0;color:var(--mut);font-size:14px}
+.goals-add{border:0;border-radius:22px;padding:13px 22px;background:#416fe2;color:#fff;font-weight:650;box-shadow:0 7px 18px rgba(65,111,226,.2)}
+.goals-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.goal-card,.goal-add-card{min-width:0;min-height:250px;padding:18px;display:flex;flex-direction:column;background:var(--card);border:1px solid rgba(112,101,158,.07);border-radius:24px;box-shadow:0 8px 26px rgba(77,66,125,.055)}
+.goal-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.goal-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#e4e9fb;color:#33334a;font-size:20px}
+.tone-blue .goal-icon{background:#e2eafb}.tone-mint .goal-icon{background:#d9f5e9}.tone-yellow .goal-icon{background:#fbf0c9}.tone-pink .goal-icon{background:#f9e1e5}
+.goal-edit{width:34px;height:34px;border:0;border-radius:50%;background:#f0f2f5;color:#333;font-size:18px}
+.goal-category{font-size:11px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin-bottom:7px}
+.goal-title{font-size:21px;line-height:1.2;letter-spacing:-.35px;margin:0 0 10px;color:var(--ink);overflow-wrap:anywhere}
+.goal-description{font-size:13px;line-height:1.5;color:var(--mut);margin:0 0 16px;overflow-wrap:anywhere;white-space:pre-wrap}
+.goal-card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;font-size:11px;color:var(--mut)}
+.goal-progress-value{font-size:12px;color:var(--ink)}
+.goal-progress{height:5px;border-radius:9px;background:#edf0f3;overflow:hidden;margin:7px 0 14px}
+.goal-progress i{display:block;height:100%;border-radius:9px;background:#9c95cf}
+.tone-mint .goal-progress i{background:#8fd7b4}.tone-yellow .goal-progress i{background:#e8c66c}.tone-pink .goal-progress i{background:#e7a5b2}.tone-blue .goal-progress i{background:#83a8e8}
+.goal-more{border:0;border-radius:22px;padding:10px 12px;background:#f0f3f5;color:#343342;font-size:12px;font-weight:600}
+.goal-detail{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
+.goal-delete{border:0;background:transparent;color:#ba5262;padding:6px 0;font-size:12px}
+.goal-add-card{align-items:center;justify-content:center;gap:9px;border:1px dashed #d9d7e5;background:rgba(255,255,255,.38);color:var(--mut);font:inherit;font-size:14px;white-space:pre-line}
+.goals-form{margin:0 0 22px;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;display:grid;gap:12px}
+.goals-form-grid{display:grid;grid-template-columns:2fr 1fr 90px 140px 110px;gap:9px}
+.goals-form input,.goals-form textarea,.goals-form select{min-width:0;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
+.goals-form textarea{min-height:76px;resize:vertical}
+.goals-form-actions{display:flex;gap:8px}
+.goals-save,.goals-cancel{border:0;border-radius:11px;padding:10px 16px;font-weight:600}
+.goals-save{background:#382c52;color:#fff}.goals-cancel{background:#f0eff5;color:#49445c}
+.goals-empty{color:var(--mut);text-align:center;padding:24px}
+@media(max-width:1050px){.goals-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.goals-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.goals-header{align-items:flex-start;flex-direction:column;margin:8px 0 18px}.goals-intro h2{font-size:25px}.goals-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.goal-card,.goal-add-card{min-height:230px;padding:14px;border-radius:19px}.goal-title{font-size:17px}.goal-description{font-size:12px}.goals-form-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.goals-grid{grid-template-columns:1fr}.goal-card,.goal-add-card{min-height:200px}}
+
 </style>
 </head>
 <body>
@@ -3110,9 +3147,9 @@ var DS=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
 var MG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 var MN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 var CATS=[];
-var TABS=[['today','Сегодня'],['focus','Фокусировка'],['tasks','Мои заметки'],['health','Здоровье'],['stats','Итоги']];
-var KEY='life-planner-v1',DH=['Чтение','Зарядка/разминка/Осанка','30 минут на разбор контента','Привычка 4'].map(function(n,i){return{id:'h'+i,name:n}}),S={tasks:{},focus:{},money:[],habits:DH.slice(),habitsByMonth:{},hlog:{},daily:[],wish:[],dchk:{},mood:{rating:{},health:{},anx:{}},mdefs:defMood(),palettes:defPal(),palActive:'std',custom:[],plans:{weekly:[],monthly:[]},taskBoard:{days:{},someday:[],media:[],finishing:[]},schedule:{days:{}},body:{rows:[]},notes:{days:{},someday:''},pages:[],hiddenTabs:{}};
-try{var r=localStorage.getItem(KEY);if(r){var p=JSON.parse(r);if(p)S={tasks:p.tasks||{},focus:p.focus||{},money:p.money||[],habits:migH(p),habitsByMonth:p.habitsByMonth||{},hlog:migL(p),mood:migM(p),mdefs:p.mdefs||defMood(),palettes:p.palettes||defPal(),palActive:p.palActive||'std',custom:p.custom||[],daily:p.daily||[],wish:p.wish||[],dchk:p.dchk||{},recurring:p.recurring||{items:[],checks:{}},plans:p.plans||{weekly:[],monthly:[]},taskBoard:p.taskBoard||{days:{},someday:[],media:[],finishing:[]},schedule:p.schedule||{days:{}},body:p.body||{rows:[]},notes:p.notes||{days:{},someday:''},pages:p.pages||[],hiddenTabs:p.hiddenTabs||{}}}}catch(e){}
+var TABS=[['today','Сегодня'],['focus','Фокусировка'],['tasks','Мои заметки'],['goals','Цели'],['health','Здоровье'],['stats','Итоги']];
+var KEY='life-planner-v1',DH=['Чтение','Зарядка/разминка/Осанка','30 минут на разбор контента','Привычка 4'].map(function(n,i){return{id:'h'+i,name:n}}),S={tasks:{},focus:{},goals:[],money:[],habits:DH.slice(),habitsByMonth:{},hlog:{},daily:[],wish:[],dchk:{},mood:{rating:{},health:{},anx:{}},mdefs:defMood(),palettes:defPal(),palActive:'std',custom:[],plans:{weekly:[],monthly:[]},taskBoard:{days:{},someday:[],media:[],finishing:[]},schedule:{days:{}},body:{rows:[]},notes:{days:{},someday:''},pages:[],hiddenTabs:{}};
+try{var r=localStorage.getItem(KEY);if(r){var p=JSON.parse(r);if(p)S={tasks:p.tasks||{},focus:p.focus||{},goals:p.goals||[],money:p.money||[],habits:migH(p),habitsByMonth:p.habitsByMonth||{},hlog:migL(p),mood:migM(p),mdefs:p.mdefs||defMood(),palettes:p.palettes||defPal(),palActive:p.palActive||'std',custom:p.custom||[],daily:p.daily||[],wish:p.wish||[],dchk:p.dchk||{},recurring:p.recurring||{items:[],checks:{}},plans:p.plans||{weekly:[],monthly:[]},taskBoard:p.taskBoard||{days:{},someday:[],media:[],finishing:[]},schedule:p.schedule||{days:{}},body:p.body||{rows:[]},notes:p.notes||{days:{},someday:''},pages:p.pages||[],hiddenTabs:p.hiddenTabs||{}}}}catch(e){}
 function oldH(p){return p.habits&&p.habits.length&&typeof p.habits[0]==='string'}
 function migH(p){if(!p.habits)return DH.slice();if(oldH(p)){var o=[];p.habits.forEach(function(n,i){if(n.trim())o.push({id:'h'+i,name:n})});return o}return p.habits}
 function migL(p){var l=p.hlog||{};if(!oldH(p))return l;var r={};for(var k in l)r[k]=l[k].map(function(i){return 'h'+i});return r}
@@ -4117,6 +4154,55 @@ function vHealth(){
   f.appendChild(healthSection==='body'?vBody():vMood());
   return f;
 }
+
+function vGoals(){
+  S.goals=Array.isArray(S.goals)?S.goals:[];
+  var f=el('section','goals-view');
+  var head=el('div','goals-header'),intro=el('div','goals-intro');
+  intro.appendChild(el('h2','','Мои цели'));
+  intro.appendChild(el('p','','Большие планы начинаются с небольших шагов.'));
+  head.appendChild(intro);
+  head.appendChild(btn('goals-add','＋ Добавить цель',function(){goalEditingId=null;goalFormOpen=!goalFormOpen;render()}));
+  f.appendChild(head);
+  if(goalFormOpen){
+    var editing=S.goals.filter(function(g){return g.id===goalEditingId})[0]||{};
+    var form=el('form','goals-form'),title=document.createElement('input'),desc=document.createElement('textarea'),category=document.createElement('input'),icon=document.createElement('input'),color=document.createElement('select'),progress=document.createElement('input');
+    title.placeholder='Например: Выучить английский';title.maxLength=70;title.required=true;title.value=editing.title||'';
+    desc.placeholder='К чему стремишься и почему это важно?';desc.maxLength=260;desc.value=editing.description||'';
+    category.placeholder='Категория (например, Личное)';category.maxLength=30;category.value=editing.category||'Личное';
+    icon.placeholder='Эмодзи';icon.maxLength=4;icon.value=editing.icon||'✦';
+    [['lavender','Лавандовый'],['blue','Голубой'],['mint','Мятный'],['yellow','Жёлтый'],['pink','Розовый']].forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];color.appendChild(op)});color.value=editing.color||'lavender';
+    progress.type='number';progress.min='0';progress.max='100';progress.placeholder='Прогресс, %';progress.value=editing.progress||0;
+    var fields=el('div','goals-form-grid');fields.appendChild(title);fields.appendChild(category);fields.appendChild(icon);fields.appendChild(color);fields.appendChild(progress);
+    form.appendChild(fields);form.appendChild(desc);
+    var actions=el('div','goals-form-actions');
+    var submit=el('button','goals-save',goalEditingId?'Сохранить изменения':'Создать цель');submit.type='submit';
+    actions.appendChild(submit);actions.appendChild(btn('goals-cancel','Отмена',function(){goalFormOpen=false;goalEditingId=null;render()}));form.appendChild(actions);
+    form.addEventListener('submit',function(e){e.preventDefault();var name=title.value.trim();if(!name)return;var data={title:name,description:desc.value.trim(),category:category.value.trim()||'Личное',icon:icon.value.trim()||'✦',color:color.value,progress:Math.max(0,Math.min(100,Number(progress.value)||0))};if(goalEditingId){var g=S.goals.filter(function(x){return x.id===goalEditingId})[0];if(g)Object.assign(g,data)}else S.goals.unshift(Object.assign({id:uid(),createdAt:iso(new Date())},data));goalFormOpen=false;goalEditingId=null;save();render()});
+    f.appendChild(form);
+  }
+  var grid=el('div','goals-grid');
+  S.goals.forEach(function(g){
+    var card=el('article','goal-card tone-'+(g.color||'lavender')),top=el('div','goal-card-top');
+    top.appendChild(el('span','goal-icon',g.icon||'✦'));
+    top.appendChild(btn('goal-edit','↗',function(){goalEditingId=g.id;goalFormOpen=true;render()},'Редактировать цель'));
+    card.appendChild(top);card.appendChild(el('span','goal-category',g.category||'Личное'));
+    card.appendChild(el('h3','goal-title',g.title||'Без названия'));
+    card.appendChild(el('p','goal-description',g.description||'Добавь описание, чтобы зафиксировать, к чему ты стремишься.'));
+    var foot=el('div','goal-card-foot'),pct=Number(g.progress)||0;
+    foot.appendChild(el('span','goal-progress-label','Прогресс'));
+    foot.appendChild(el('strong','goal-progress-value',pct+'%'));card.appendChild(foot);
+    var track=el('div','goal-progress'),fill=el('i');fill.style.width=Math.max(0,Math.min(100,pct))+'%';track.appendChild(fill);card.appendChild(track);
+    card.appendChild(btn('goal-more','Подробнее',function(){g.expanded=!g.expanded;render()}));
+    if(g.expanded){var detail=el('div','goal-detail');detail.appendChild(el('p','','Цель создана: '+(g.createdAt||'—')));detail.appendChild(btn('goal-delete','Удалить цель',function(){if(confirm('Удалить эту цель?')){S.goals=S.goals.filter(function(x){return x.id!==g.id});save();render()}}));card.appendChild(detail)}
+    grid.appendChild(card);
+  });
+  var add=btn('goal-add-card','＋\nДобавить цель',function(){goalEditingId=null;goalFormOpen=true;render()});grid.appendChild(add);
+  f.appendChild(grid);
+  if(!S.goals.length)f.appendChild(el('p','goals-empty','Пока здесь нет целей. Добавь первую, чтобы начать.'));
+  return f;
+}
+var goalFormOpen=false,goalEditingId=null;
 function vStats(){
   var f=el('div','st'),bd=statsBounds(),n0=new Date(),T0=new Date(n0.getFullYear(),n0.getMonth(),n0.getDate()),end=bd.to>T0?T0:bd.to,days=[],i,d;
   for(d=new Date(bd.from);d<=end;d=addD(d,1))days.push(iso(d));
@@ -4292,7 +4378,7 @@ function render(){closePop();
   mobileNav.appendChild(menu);
   tabList().forEach(function(t){var b=btn('tab',t[1],function(){setTab(t[0])});if(t[0]===tab)b.setAttribute('aria-current','page');tb.appendChild(b)});
   var gear=document.getElementById('settingsgear');if(gear){gear.onclick=function(){setTab('settings')};if(tab==='settings')gear.setAttribute('aria-current','page');else gear.removeAttribute('aria-current')}
-  view.textContent='';view.appendChild((({today:vToday,focus:vFocus,tasks:vTasks,health:vHealth,stats:vStats,settings:vSettings})[tab]||function(){return vPage(tab.slice(2))})());
+  view.textContent='';view.appendChild((({today:vToday,focus:vFocus,tasks:vTasks,goals:vGoals,health:vHealth,stats:vStats,settings:vSettings})[tab]||function(){return vPage(tab.slice(2))})());
   if(window.matchMedia&&window.matchMedia('(max-width:760px)').matches){
     var habitScroller=view.querySelector('.hab .scroll'),todayHead=habitScroller&&habitScroller.querySelector('thead th.cur, tr:first-child th.cur');
     if(habitScroller&&todayHead){
@@ -4304,7 +4390,7 @@ function render(){closePop();
     }
   }
 }
-function fromHash(){var h=(location.hash||'').slice(1);if(h==='mood'||h==='body'){healthSection=h;tab='health';try{history.replaceState(null,'','#health')}catch(e){}}else if(/^(today|focus|tasks|health|stats|settings|p-[a-z0-9]+)$/.test(h))tab=h;else if(h==='calendar'||h==='money')tab='today'}
+function fromHash(){var h=(location.hash||'').slice(1);if(h==='mood'||h==='body'){healthSection=h;tab='health';try{history.replaceState(null,'','#health')}catch(e){}}else if(/^(today|focus|tasks|goals|health|stats|settings|p-[a-z0-9]+)$/.test(h))tab=h;else if(h==='calendar'||h==='money')tab='today'}
 window.addEventListener('hashchange',function(){fromHash();render()});
 var TK='life-planner-theme',root=document.documentElement;
 try{var tv=localStorage.getItem(TK);if(tv==='light'||tv==='dark')root.setAttribute('data-theme',tv)}catch(e){}
@@ -4321,7 +4407,7 @@ var authScreen=document.getElementById('authscreen'),plannerWrap=document.getEle
 function authMessage(msg,isError){authMsg.textContent=msg;authMsg.className='authmsg'+(isError?' err':'')}
 function normalizeState(p){
   p=p||{};
-  return {tasks:p.tasks||{},focus:p.focus||{},money:p.money||[],habits:migH(p),habitsByMonth:p.habitsByMonth||{},hlog:migL(p),mood:migM(p),mdefs:p.mdefs||defMood(),palettes:p.palettes||defPal(),palActive:p.palActive||'std',custom:p.custom||[],daily:p.daily||[],wish:p.wish||[],dchk:p.dchk||{},plans:p.plans||{weekly:[],monthly:[]},taskBoard:p.taskBoard||{days:{},someday:[],media:[],finishing:[]},schedule:p.schedule||{days:{}},body:p.body||{rows:[]},notes:p.notes||{days:{},someday:''},pages:p.pages||[],hiddenTabs:p.hiddenTabs||{},recurring:p.recurring||{items:[],checks:{}}};
+  return {tasks:p.tasks||{},focus:p.focus||{},goals:p.goals||[],money:p.money||[],habits:migH(p),habitsByMonth:p.habitsByMonth||{},hlog:migL(p),mood:migM(p),mdefs:p.mdefs||defMood(),palettes:p.palettes||defPal(),palActive:p.palActive||'std',custom:p.custom||[],daily:p.daily||[],wish:p.wish||[],dchk:p.dchk||{},plans:p.plans||{weekly:[],monthly:[]},taskBoard:p.taskBoard||{days:{},someday:[],media:[],finishing:[]},schedule:p.schedule||{days:{}},body:p.body||{rows:[]},notes:p.notes||{days:{},someday:''},pages:p.pages||[],hiddenTabs:p.hiddenTabs||{},recurring:p.recurring||{items:[],checks:{}}};
 }
 function setAppVisible(on){if(authScreen)authScreen.style.display=on?'none':'grid';if(plannerWrap)plannerWrap.style.display=on?'block':'none'}
 function addAccountBar(){
