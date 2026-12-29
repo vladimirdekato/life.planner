@@ -3278,6 +3278,9 @@ nav:before{display:none}
 .task-compose-date.is-open,.task-compose-time.is-open{display:block}
 @media(max-width:600px){.task-compose{padding:10px}.task-compose-title{font-size:20px!important}.task-compose-bottom{padding-left:0}.task-compose-detail{margin-left:42px}.task-compose-chip{padding:7px 12px;font-size:14px}}
 
+
+.task-compose~.kanban-column-items .kanban-task-description{margin:7px 0 0 30px;color:var(--mut);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.kanban-task-due{margin:7px 0 0 30px;color:var(--mut);font-size:12px}
 </style>
 </head>
 <body>
@@ -4225,6 +4228,9 @@ function vTasks(){
       document.addEventListener('pointermove',onMove);document.addEventListener('pointerup',onUp);document.addEventListener('pointercancel',onUp);
     });top.appendChild(dragHandle);
     top.appendChild(btn('kanban-task-menu','⋯',function(){item.showSettings=!item.showSettings;render()},'Настройки задачи'));card.appendChild(top);
+    if(item.description){card.appendChild(el('div','kanban-task-description',item.description))}
+    if(item.dueDate||item.dueTime){var dueText=item.dueDate?new Date(item.dueDate+'T00:00:00').toLocaleDateString('ru-RU') : '';if(item.dueTime)dueText+=(dueText?' · ':'')+item.dueTime;card.appendChild(el('div','kanban-task-due',dueText))}
+    if(item.repeat)card.appendChild(el('div','kanban-task-due','↻ Повторяется'));
     if(item.showSettings){var settings=el('div','kanban-settings');settings.appendChild(el('div','kanban-settings-title','Настройки задачи'));
       settings.appendChild(btn('kanban-settings-action','Изменить название',function(){item.editing=true;item.showSettings=false;render()}));
       var moveWrap=el('div','kanban-task-move');
