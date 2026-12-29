@@ -264,10 +264,13 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 
 /* Приветствие */
 .hero{
-  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(190px,260px);
-  gap:24px;align-items:center;padding:26px 28px;
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(185px,240px) auto;
+  grid-template-areas:"greet ring mini cal";
+  gap:20px;align-items:center;padding:24px 26px;
 }
-.greet{min-width:0;display:grid;gap:8px}
+.greet{grid-area:greet;min-width:0;display:grid;gap:8px}
+.hero>.ring{grid-area:ring}
+.hero>.mini{grid-area:mini}
 .big{font-size:30px;font-weight:700;letter-spacing:-.025em;line-height:1.15;color:var(--ink)}
 .greet-date{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--mut);font-size:13px}
 .today-date-label{
@@ -291,25 +294,47 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .mini .row span:last-child{color:var(--mut);font-variant-numeric:tabular-nums}
 .mini .bar{grid-column:1/-1}
 
+/* Компактный календарь месяца */
+.hcal{grid-area:cal;justify-self:end;width:208px;max-width:100%;padding:8px 9px 7px;border-radius:16px;background:var(--fill)}
+.hcal-head{display:flex;align-items:center;gap:2px;margin-bottom:2px}
+.hcal-arr{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:var(--ink);font-size:15px;line-height:1}
+.hcal-arr:hover{background:var(--card)}
+.hcal-title{flex:1;min-width:0;text-align:center;color:var(--ink);font-size:12px;font-weight:650;white-space:nowrap}
+.hcal-dow,.hcal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.hcal-dow{margin-bottom:2px}
+.hcal-dow span{text-align:center;color:var(--mut);font-size:10px;line-height:15px}
+.hcal-day{
+  position:relative;height:23px;padding:0;border-radius:8px;display:grid;place-items:center;
+  color:var(--ink);font-size:11.5px;font-weight:500;font-variant-numeric:tabular-nums;
+}
+.hcal-day:hover{background:var(--card)}
+.hcal-day.today{box-shadow:inset 0 0 0 1.5px var(--ring);font-weight:700}
+.hcal-day.sel{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.hcal-day.sel:hover{background:var(--accent-hover)}
+.hcal-day.today.sel{box-shadow:inset 0 0 0 1.5px var(--lime)}
+.hcal-foot{display:flex;justify-content:center;margin-top:3px}
+.hcal-today{padding:2px 10px;border-radius:8px;background:var(--card);color:var(--ink);font-size:11px;font-weight:600;line-height:1.45}
+.hcal-today:hover{background:var(--accent-soft)}
+
 /* Быстрая заметка (только мобильные) */
 .mobile-note-capture{display:none}
 
 /* Неделя */
-.weekbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:16px 0 10px;font-size:13px;color:var(--mut)}
+.weekbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 8px;font-size:13px;color:var(--mut)}
 .weekbar b{color:var(--ink);font-weight:650;font-size:14px;min-width:46px;text-align:center}
 .week-today{width:auto;height:30px;padding:0 12px;border-radius:10px;font-size:12px;font-weight:600;color:var(--ink)}
 
-.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:10px}
 .d{
-  display:flex;flex-direction:column;align-items:center;gap:6px;
-  padding:10px 6px 12px;border-radius:16px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:6px 4px 8px;border-radius:12px;
   background:var(--card);border:1px solid var(--line-soft);
-  color:var(--mut);font-size:11px;
+  color:var(--mut);font-size:10.5px;
 }
 .d:hover{background:var(--fill)}
 .d .n{
-  display:grid;place-items:center;width:30px;height:30px;border-radius:50%;
-  border:1.5px solid var(--line);color:var(--ink);font-size:13px;font-weight:600;
+  display:grid;place-items:center;width:26px;height:26px;border-radius:50%;
+  border:1.5px solid var(--line);color:var(--ink);font-size:12px;font-weight:600;
 }
 .d .n.part{border-color:var(--ring);background:var(--accent-soft)}
 .d .n.all{border-color:var(--lime);background:var(--lime);color:var(--lime-ink)}
@@ -642,8 +667,13 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .task-view{min-width:0}
 .kanban-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:0 0 14px}
 .kanban-head h2{margin:0}
-.kanban-header-actions{display:flex;flex-wrap:wrap;gap:8px}
-.kanban-add-column{padding:10px 16px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-size:13px;font-weight:650}
+.kanban-header-actions{
+  display:inline-flex;align-items:stretch;flex:none;max-width:100%;
+  border-radius:12px;background:var(--accent);overflow:hidden;
+  box-shadow:0 5px 16px color-mix(in srgb,var(--accent) 16%,transparent);
+}
+.kanban-add-column{padding:10px 16px;border-radius:0;background:transparent;color:var(--accent-ink);font-size:13px;font-weight:650;white-space:nowrap}
+.kanban-header-actions .kanban-add-column+.kanban-add-column{box-shadow:inset 1px 0 0 color-mix(in srgb,var(--accent-ink) 24%,transparent)}
 .kanban-add-column:hover{background:var(--accent-hover)}
 
 .kanban-board-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
@@ -721,6 +751,14 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .kanban-settings-action.danger{color:var(--bad)}
 .kanban-task-move{display:grid;gap:5px;margin-top:4px}
 .kanban-color-row{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--ink);font-size:12px}
+.kanban-color-palette{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.kanban-color-dot{
+  flex:none;width:24px;height:24px;padding:0;border-radius:50%;
+  display:grid;place-items:center;font-size:12px;font-weight:700;line-height:1;
+  border:1px solid rgba(127,127,127,.35);
+}
+.kanban-color-dot:hover{transform:scale(1.08)}
+.kanban-color-dot.on{outline:2px solid var(--ink);outline-offset:1px}
 .kanban-confirm-text{color:var(--mut);font-size:11.5px;line-height:1.4}
 .kanban-settings .kanban-inline-primary,.kanban-settings .kanban-inline-cancel{height:30px;padding:0 10px;font-size:12px;justify-self:start}
 
@@ -853,12 +891,6 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .bdy-mini:focus{box-shadow:inset 0 0 0 1px var(--ring)}
 .bdy-v.good,.bdy-lost.good,.bdy-d.good{color:var(--good)}
 .bdy-v.bad,.bdy-lost.bad,.bdy-d.bad{color:var(--bad)}
-.bdy-goals{grid-column:1/-1;gap:8px}
-.bdy-goals-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px 10px}
-.bdy-goal-field{display:grid;gap:4px;min-width:0;color:var(--mut);font-size:11px;line-height:1.25}
-.bdy-goal-name{overflow-wrap:anywhere}
-.bdy-goals .bdy-goal-in{max-width:none;height:28px;padding:0 9px;border:1px solid var(--line);border-radius:8px;background:var(--fill);color:var(--ink);font-size:12.5px;text-align:left}
-.bdy-goals .bdy-goal-in:hover,.bdy-goals .bdy-goal-in:focus{background:var(--fill);border-color:var(--ring)}
 
 .bdy-card{padding:16px 18px;border-radius:20px}
 .bdy-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px;min-height:26px;margin-bottom:10px}
@@ -1086,12 +1118,12 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
   .goals-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:1000px){
+  .hero{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"greet ring cal" "mini mini cal";gap:14px 18px;padding:22px 24px}
   .st-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:900px){
   .bdy-row{grid-template-columns:minmax(0,1fr)}
   .bdy-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .bdy-goals-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(max-width:850px){
   .stats-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1112,19 +1144,25 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 
   .card{border-radius:20px;padding:16px}
   h2{font-size:23px}
-  .hero{grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:18px}
+  .hero{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"greet ring" "mini mini" "cal cal";gap:14px;padding:18px}
   .big{font-size:25px}
   .hero .ring{width:84px;height:84px}
   .hero .ring .c b{font-size:19px}
-  .hero .mini{grid-column:1/-1}
+  .hero>.hcal{justify-self:stretch;width:100%;padding:9px 8px 8px}
+  .hcal-arr{width:28px;height:28px;font-size:16px}
+  .hcal-title{font-size:13px}
+  .hcal-dow span{font-size:10.5px;line-height:17px}
+  .hcal-day{height:31px;font-size:12.5px;border-radius:9px}
+  .hcal-foot{margin-top:4px}
+  .hcal-today{height:29px;padding:0 14px;font-size:12px}
   .mobile-note-capture{display:flex;gap:8px;margin:0 0 4px;padding:6px;border-radius:16px;background:var(--card)}
   .mobile-note-capture input{flex:1;min-width:0;height:38px;padding:0 12px;outline:none;border:1px solid var(--line);border-radius:11px;background:var(--fill);color:var(--ink);font-size:13px}
   .mobile-note-capture input:focus{border-color:var(--ring)}
   .mobile-note-add{height:38px;padding:0 14px;border-radius:11px;background:var(--accent);color:var(--accent-ink);font-size:12.5px;font-weight:650;white-space:nowrap}
 
-  .weekbar{margin-top:12px;font-size:12px}
-  .strip{gap:5px;margin-bottom:10px}
-  .d{padding:7px 2px 8px;gap:4px;border-radius:12px;font-size:10px}
+  .weekbar{margin-top:10px;margin-bottom:7px;font-size:12px}
+  .strip{gap:4px;margin-bottom:8px}
+  .d{padding:6px 1px 7px;gap:3px;border-radius:11px;font-size:10px}
   .d .n{width:26px;height:26px;font-size:12px}
 
   .today-check-grid{grid-template-columns:minmax(0,1fr);gap:10px}
@@ -1162,7 +1200,8 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 
   .kanban-head{margin-bottom:10px}
   .kanban-head h2{font-size:24px}
-  .kanban-add-column{padding:9px 12px;font-size:12.5px}
+  .kanban-header-actions{display:flex;width:100%}
+  .kanban-add-column{flex:1 1 0;padding:9px 6px;font-size:12.5px;text-align:center;white-space:normal}
   .kanban-grid{grid-template-columns:minmax(0,1fr);gap:12px}
   .kanban-column{padding:13px;border-radius:16px}
   .task-compose-bottom{padding-left:0}
@@ -1196,11 +1235,11 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
   .focus-period-nav{width:100%;justify-content:space-between}
   .goal-card,.goal-add-card{min-height:200px}
   .goals-form-grid{grid-template-columns:minmax(0,1fr)}
-  .bdy-goals-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:420px){
   .goals-grid{grid-template-columns:minmax(0,1fr)}
   .themebtn{padding:0 9px}
+  .kanban-add-column{font-size:12px;padding:9px 4px}
 }
 @media (hover:none) and (pointer:coarse){
   html,body,#plannerwrap,.wrap,#view{touch-action:pan-y pinch-zoom;-webkit-overflow-scrolling:touch}
@@ -1556,6 +1595,49 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
     return card;
   }
 
+  /* Единая точка выбора даты: выбранный день и месяц таблицы привычек всегда синхронны */
+  function selectDay(d) { sel = d;
+    habitSel = new Date(d.getFullYear(), d.getMonth(), 1);
+    render() }
+
+  /* Сдвиг на месяц(ы) с сохранением числа и корректным «прижатием» к концу месяца (28/29/30/31) */
+  function shiftMonth(d, delta) { var t = new Date(d.getFullYear(), d.getMonth() + delta, 1),
+      dim = new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate();
+    return new Date(t.getFullYear(), t.getMonth(), Math.min(d.getDate(), dim)) }
+
+  /* Компактный календарь месяца в блоке приветствия */
+  function todayCalendar() {
+    var cy = sel.getFullYear(), cm = sel.getMonth(),
+      now = new Date(), todayKey = iso(now), selKey = iso(sel),
+      box = el('section', 'hcal');
+    box.setAttribute('aria-label', 'Календарь на месяц');
+    var head = el('div', 'hcal-head');
+    head.appendChild(btn('hcal-arr', '‹', function() { selectDay(shiftMonth(sel, -1)) }, 'Предыдущий месяц'));
+    head.appendChild(el('span', 'hcal-title', MN[cm] + ' ' + cy));
+    head.appendChild(btn('hcal-arr', '›', function() { selectDay(shiftMonth(sel, 1)) }, 'Следующий месяц'));
+    box.appendChild(head);
+    var dow = el('div', 'hcal-dow');
+    for (var w = 0; w < 7; w++) dow.appendChild(el('span', '', DS[w]));
+    box.appendChild(dow);
+    var grid = el('div', 'hcal-grid'),
+      lead = (new Date(cy, cm, 1).getDay() + 6) % 7,
+      dim = new Date(cy, cm + 1, 0).getDate();
+    for (var p = 0; p < lead; p++) grid.appendChild(el('span', 'hcal-pad'));
+    for (var d = 1; d <= dim; d++)(function(day) {
+      var dt = new Date(cy, cm, day), kk = iso(dt),
+        b = btn('hcal-day' + (kk === todayKey ? ' today' : '') + (kk === selKey ? ' sel' : ''), String(day), function() { selectDay(dt) },
+          day + ' ' + MG[cm] + ' ' + cy + (kk === todayKey ? ', сегодня' : ''));
+      b.setAttribute('aria-pressed', String(kk === selKey));
+      if (kk === todayKey) b.setAttribute('aria-current', 'date');
+      grid.appendChild(b)
+    })(d);
+    box.appendChild(grid);
+    var foot = el('div', 'hcal-foot');
+    foot.appendChild(btn('hcal-today', 'Сегодня', function() { selectDay(new Date()) }, 'Вернуться к сегодняшней дате'));
+    box.appendChild(foot);
+    return box
+  }
+
   function vToday() {
     var k = iso(sel),
       ts = cday(k),
@@ -1603,6 +1685,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
     h.appendChild(a);
     h.appendChild(rg);
     h.appendChild(m);
+    h.appendChild(todayCalendar());
     f.appendChild(h);
     var quickNote = el('form', 'mobile-note-capture'),
       noteInput = document.createElement('input'),
@@ -1621,21 +1704,17 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
     f.appendChild(quickNote);
     var wk = mon(sel),
       wb = el('div', 'weekbar');
-    wb.appendChild(btn('arr', '‹', function() { sel = addD(sel, -7);
-      render() }, 'Предыдущая неделя'));
+    wb.appendChild(btn('arr', '‹', function() { selectDay(addD(sel, -7)) }, 'Предыдущая неделя'));
     var e = addD(wk, 6);
     wb.appendChild(el('span', '', wk.getDate() + ' ' + MG[wk.getMonth()].slice(0, 3) + ' – ' + e.getDate() + ' ' + MG[e.getMonth()].slice(0, 3)));
-    wb.appendChild(btn('arr', '›', function() { sel = addD(sel, 7);
-      render() }, 'Следующая неделя'));
-    wb.appendChild(btn('arr week-today', 'Сегодня', function() { sel = new Date();
-      render() }, 'Перейти к сегодняшнему дню'));
+    wb.appendChild(btn('arr', '›', function() { selectDay(addD(sel, 7)) }, 'Следующая неделя'));
+    wb.appendChild(btn('arr week-today', 'Сегодня', function() { selectDay(new Date()) }, 'Перейти к сегодняшнему дню'));
     f.appendChild(wb);
     var sp = el('div', 'strip');
     for (var i = 0; i < 7; i++)(function(d) {
       var kk = iso(d),
         s = dayStat(kk),
-        b = btn('d' + (kk === iso(new Date()) ? ' today' : ''), '', function() { sel = d;
-          render() });
+        b = btn('d' + (kk === iso(new Date()) ? ' today' : ''), '', function() { selectDay(d) });
       b.setAttribute('aria-pressed', kk === k);
       b.appendChild(el('span', '', DS[i]));
       b.appendChild(el('span', 'n' + (s.t && s.d === s.t ? ' all' : s.d ? ' part' : ''), d.getDate()));
@@ -1653,6 +1732,8 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
     todayGrid.appendChild(emptyCol);
     todayGrid.appendChild(wishCol);
     f.appendChild(todayGrid);
+    /* Если дату изменили в другом разделе (например, в «Фокусировке»), месяц привычек следует за выбранной датой */
+    if (habitSel.getFullYear() !== sel.getFullYear() || habitSel.getMonth() !== sel.getMonth()) habitSel = new Date(sel.getFullYear(), sel.getMonth(), 1);
     var hb = vHabits(habitSel.getFullYear(), habitSel.getMonth());
     if (hb && hb.style) hb.style.marginBottom = '12px';
     if (hb) f.appendChild(hb);
@@ -1693,14 +1774,10 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
       ch = el('div', 'ch');
     ch.appendChild(el('span', '', 'Привычки'));
     var monthNav = el('div', 'habit-month-nav');
-    monthNav.appendChild(btn('habit-month-arrow', '‹', function() { habitSel = new Date(y, mo - 1, 1);
-      render() }, 'Предыдущий месяц'));
+    monthNav.appendChild(btn('habit-month-arrow', '‹', function() { selectDay(shiftMonth(sel, -1)) }, 'Предыдущий месяц'));
     monthNav.appendChild(el('span', 'habit-month-label', MN[mo] + ' ' + y));
-    monthNav.appendChild(btn('habit-month-arrow', '›', function() { habitSel = new Date(y, mo + 1, 1);
-      render() }, 'Следующий месяц'));
-    monthNav.appendChild(btn('habit-month-today', 'Сегодня', function() { var z = new Date();
-      habitSel = new Date(z.getFullYear(), z.getMonth(), 1);
-      render() }));
+    monthNav.appendChild(btn('habit-month-arrow', '›', function() { selectDay(shiftMonth(sel, 1)) }, 'Следующий месяц'));
+    monthNav.appendChild(btn('habit-month-today', 'Сегодня', function() { selectDay(new Date()) }));
     ch.appendChild(monthNav);
     ch.appendChild(btn('addh', '+ Привычка', function() { H.push({ id: uid(), name: '' });
       save();
@@ -2465,25 +2542,6 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
     lc.appendChild(el('b', 'bdy-v' + (lostAll > 0 ? ' good' : lostAll < 0 ? ' bad' : ''), lostAll === null ? '—' : nfmt(lostAll) + ' кг'));
     lc.appendChild(lcap);
     tl.appendChild(lc);
-    /* Цели по показателям — в верхнем блоке основных показателей, а не в таблице замеров */
-    var gs = el('div', 'card bdy-tile bdy-goals');
-    gs.appendChild(el('span', 'bdy-l', 'Цели по показателям'));
-    var ggrid = el('div', 'bdy-goals-grid');
-    BCOLS.forEach(function(c) {
-      if (c[0] === 'fact' || c[0] === 'plan' || c[0] === 'lost') return;
-      var k = c[0],
-        fl = el('label', 'bdy-goal-field'),
-        gi2 = bi('text', nfmt(goals[k]), 'Цель: ' + c[1], 'bdy-in bdy-goal-in');
-      gi2.setAttribute('inputmode', 'decimal');
-      gi2.placeholder = '—';
-      gi2.addEventListener('change', function() { setGoal(k, bnum(gi2.value)) });
-      gi2.addEventListener('keydown', function(e) { if (e.key === 'Enter') gi2.blur() });
-      fl.appendChild(el('span', 'bdy-goal-name', c[1] + (c[2] ? ', ' + c[2] : '')));
-      fl.appendChild(gi2);
-      ggrid.appendChild(fl)
-    });
-    gs.appendChild(ggrid);
-    tl.appendChild(gs);
     f.appendChild(tl);
 
     function passCard() {
@@ -3099,6 +3157,15 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
     return f;
   }
 
+  var KANBAN_COLORS = [
+    { name: 'Графит', value: '#46505C' },
+    { name: 'Пыльный синий', value: '#C5D5E5' },
+    { name: 'Шалфей', value: '#C7D8C5' },
+    { name: 'Лавандовый', value: '#D5C9E8' },
+    { name: 'Пудровый', value: '#E8C9CC' },
+    { name: 'Песочный', value: '#E7D7B8' }
+  ];
+
   function vTasks() {
     var rootBoard = ensureTaskBoards(),
       board = activeTaskBoard();
@@ -3106,6 +3173,8 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
     var head = el('div', 'task-month-head kanban-head');
     head.appendChild(el('h2', '', 'Мои заметки'));
     var headerActions = el('div', 'kanban-header-actions');
+    headerActions.setAttribute('role', 'group');
+    headerActions.setAttribute('aria-label', 'Доски и колонки');
     var addBoardToggle = btn('kanban-add-column', '+ Добавить доску', function() { rootBoard.showAddBoard = !rootBoard.showAddBoard;
       rootBoard.showAddColumn = false;
       render() });
@@ -3381,8 +3450,11 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
       var section = el('section', 'kanban-column'),
         bar = el('div', 'kanban-column-head');
       section.dataset.columnId = String(col.id);
-      if (/^#[0-9a-f]{6}$/i.test(col.color || '')) { section.style.setProperty('--kanban-accent', col.color);
-        section.style.setProperty('--kanban-tint', 'color-mix(in srgb, ' + col.color + ' 16%, var(--card))') }
+      if (/^#[0-9a-f]{6}$/i.test(col.color || '')) {
+        /* Тон и цвет текста выводятся из выбранного цвета с учётом темы: текст остаётся читаемым */
+        section.style.setProperty('--kanban-accent', 'color-mix(in srgb, ' + col.color + ' 35%, var(--ink))');
+        section.style.setProperty('--kanban-tint', 'color-mix(in srgb, ' + col.color + ' 34%, var(--card))')
+      }
       section.addEventListener('dragover', function(e) { if (!draggedItem) return;
         e.preventDefault(); if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
         section.classList.add('is-drop-target') });
@@ -3411,15 +3483,21 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
         cs.appendChild(el('div', 'kanban-settings-title', 'Настройки колонки'));
         var colorRow = el('div', 'kanban-color-row');
         colorRow.appendChild(el('span', '', 'Цвет колонки'));
-        var curColumnColor = /^#[0-9a-f]{6}$/i.test(col.color || '') ? col.color : '';
-        /* Тот же выбор цвета (кружки-образцы и палитры), что и во вкладке «Состояние» */
-        var colorBtn = swBtn(curColumnColor, 'Выбрать цвет колонки', '', function(v) { if (v) col.color = v;
-          else delete col.color;
-          save();
-          render() });
-        if (!curColumnColor) { colorBtn.style.background = '#d9d9d9';
-          colorBtn.title = 'Цвет по умолчанию' }
-        colorRow.appendChild(colorBtn);
+        var palette = el('div', 'kanban-color-palette');
+        palette.setAttribute('role', 'group');
+        palette.setAttribute('aria-label', 'Цвет колонки');
+        KANBAN_COLORS.forEach(function(c) {
+          var on = (col.color || '').toUpperCase() === c.value.toUpperCase(),
+            dot = btn('kanban-color-dot' + (on ? ' on' : ''), on ? '✓' : '', function() { col.color = c.value;
+              save();
+              render() }, c.name);
+          dot.style.background = c.value;
+          dot.style.color = fgOn(c.value);
+          dot.title = c.name;
+          dot.setAttribute('aria-pressed', String(on));
+          palette.appendChild(dot)
+        });
+        colorRow.appendChild(palette);
         cs.appendChild(colorRow);
         cs.appendChild(btn('kanban-settings-action', 'Вернуть цвет по умолчанию', function() { delete col.color;
           save();
