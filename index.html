@@ -3233,6 +3233,32 @@ nav:before{display:none}
 /* Planner brand mark */
 .brand-mark{width:42px;height:42px;flex:none;object-fit:contain;display:block;border-radius:12px}
 @media(max-width:640px){.brand-mark{width:34px;height:34px}}
+
+/* Палитра цветов заметок — крупная сетка как в референсе */
+.pop{
+  width:min(488px,calc(100vw - 20px))!important;
+  max-width:calc(100vw - 20px)!important;
+  padding:20px!important;
+  border-radius:22px!important;
+  max-height:calc(100vh - 24px)!important;
+  overflow-y:auto!important;
+}
+.pop .rst{font-size:17px!important;padding:4px 0 12px!important}
+.pop .pg{grid-template-columns:repeat(10,minmax(0,1fr))!important;gap:8px!important}
+.pop .ps{width:100%;aspect-ratio:1;border-radius:50%!important}
+.pop .pg .ps{min-height:0}
+.pop .pt{font-size:16px!important;margin:22px 0 10px!important}
+.pop .pr{gap:10px!important}
+.pop .pr .ps{width:44px!important;height:44px!important;flex:0 0 44px!important}
+.pop .ps.plus{font-size:22px!important}
+.pop .hexrow{margin-top:10px}
+@media(max-width:520px){
+  .pop{width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;padding:16px!important;border-radius:18px!important}
+  .pop .pg{gap:6px!important}
+  .pop .pr{gap:8px!important}
+  .pop .pr .ps{width:36px!important;height:36px!important;flex-basis:36px!important}
+}
+
 </style>
 </head>
 <body>
