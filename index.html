@@ -3115,6 +3115,36 @@ input,select,textarea{accent-color:#9188c7}
 @media(max-width:760px){.goals-header{align-items:flex-start;flex-direction:column;margin:8px 0 18px}.goals-intro h2{font-size:25px}.goals-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.goal-card,.goal-add-card{min-height:230px;padding:14px;border-radius:19px}.goal-title{font-size:17px}.goal-description{font-size:12px}.goals-form-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.goals-grid{grid-template-columns:1fr}.goal-card,.goal-add-card{min-height:200px}}
 
+
+/* Restore the original top navigation; keep the refreshed card styling */
+.wrap{max-width:1320px;margin:0 auto;padding:18px 20px 48px}
+nav{position:relative;inset:auto;width:auto;height:auto;margin:0 0 14px;padding:0;display:flex;flex-direction:row;align-items:center;gap:12px;background:transparent;border:0;border-radius:0}
+nav:before{display:none}
+.tabs{display:flex;flex-direction:row;align-items:center;gap:2px;width:auto;min-width:0;flex:1;padding:4px;background:var(--card);border-radius:20px;overflow-x:auto}
+.tab{width:auto;min-height:0;padding:8px 16px;border-radius:16px;white-space:nowrap;color:var(--mut);font-size:14px;font-weight:500}
+.tab[aria-current=page]{background:var(--ink);color:var(--on);box-shadow:none}
+.settings-gear,.themebtn{width:42px;height:42px;min-height:42px;flex:none;border:0;border-radius:14px;background:var(--card);color:var(--ink);font-size:21px}
+.settings-gear{margin:0;display:grid;place-items:center}
+.themebtn{font-size:14px;padding:0 12px;width:auto}
+.themebtn:after{content:none}
+.cloudbar{display:flex;flex-direction:row;align-items:center;gap:7px;width:auto;margin:0}
+.cloudbar span{font-size:10px!important;color:var(--mut)!important;white-space:nowrap}
+.cloudbar button{width:auto;border:0;border-radius:10px;padding:7px 9px;background:var(--card);color:var(--ink);font-size:11px}
+@media(max-width:760px){
+ .wrap{margin:0;padding:14px 12px 36px}
+ nav{position:relative;inset:auto;width:auto;height:auto;margin:0 0 14px;padding:0;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:7px;background:transparent;border:0;border-radius:0}
+ nav:before{display:none}
+ nav>.tabs{order:1;flex:1 1 100%;width:100%;display:flex;flex-direction:row;gap:5px;padding:4px;background:var(--card);border-radius:14px;overflow-x:auto}
+ nav>.tabs .tab{flex:0 0 auto;width:auto;min-width:0;min-height:38px;padding:7px 11px;font-size:12px}
+ nav>.settings-gear{order:2;margin:0;width:38px;height:38px}
+ nav>.themebtn{order:3;margin:0;width:auto;height:38px}
+ nav>.cloudbar{order:4;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;width:auto;margin-left:auto}
+ nav>.cloudbar span{margin-right:0}
+ nav>.cloudbar button{width:auto;padding:7px 8px}
+ .hero{padding:18px;border-radius:22px}
+ .card{border-radius:20px;padding:16px}
+}
+
 </style>
 </head>
 <body>
