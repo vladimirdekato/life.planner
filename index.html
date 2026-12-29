@@ -4469,7 +4469,7 @@ function render(){closePop();
     }
   }
 }
-function fromHash(){var h=(location.hash||'').slice(1);if(h==='mood'||h==='body'){healthSection=h;tab='health';try{history.replaceState(null,'','#health')}catch(e){}}else if(/^(today|focus|tasks|goals|health|stats|settings|p-[a-z0-9]+)$/.test(h))tab=h;else if(h==='calendar'||h==='money')tab='today'}
+function fromHash(){var h=(location.hash||'').slice(1);if(h==='mood'||h==='body'){healthSection=h;tab='health';try{history.replaceState(null,'','#health')}catch(e){}}else if(h==='goals')tab='focus';else if(/^(today|focus|tasks|health|stats|settings|p-[a-z0-9]+)$/.test(h))tab=h;else if(h==='calendar'||h==='money')tab='today'}
 window.addEventListener('hashchange',function(){fromHash();render()});
 var TK='life-planner-theme',root=document.documentElement;
 try{var tv=localStorage.getItem(TK);if(tv==='light'||tv==='dark')root.setAttribute('data-theme',tv)}catch(e){}
