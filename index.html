@@ -3116,7 +3116,7 @@ input,select,textarea{accent-color:#9188c7}
 .goal-delete{border:0;background:transparent;color:#ba5262;padding:6px 0;font-size:12px}
 .goal-add-card{align-items:center;justify-content:center;gap:9px;border:1px dashed #d9d7e5;background:rgba(255,255,255,.38);color:var(--mut);font:inherit;font-size:14px;white-space:pre-line}
 .goals-form{margin:0 0 22px;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;display:grid;gap:12px}
-.goals-form-grid{display:grid;grid-template-columns:2fr 1fr 90px 140px 110px;gap:9px}
+.goals-form-grid{display:grid;grid-template-columns:2fr 1fr 110px 140px;gap:9px}
 .goals-form input,.goals-form textarea,.goals-form select{min-width:0;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
 .goals-form textarea{min-height:76px;resize:vertical}
 .goals-form-actions{display:flex;gap:8px}
@@ -4222,11 +4222,15 @@ function vGoals(){
   f.appendChild(head);
   if(goalFormOpen){
     var editing=S.goals.filter(function(g){return g.id===goalEditingId})[0]||{};
-    var form=el('form','goals-form'),title=document.createElement('input'),desc=document.createElement('textarea'),category=document.createElement('input'),icon=document.createElement('input'),color=document.createElement('select'),start=document.createElement('input'),end=document.createElement('input');
+    var form=el('form','goals-form'),title=document.createElement('input'),desc=document.createElement('textarea'),category=document.createElement('select'),icon=document.createElement('select'),color=document.createElement('select'),start=document.createElement('input'),end=document.createElement('input');
     title.placeholder='Например: Выучить английский';title.maxLength=70;title.required=true;title.value=editing.title||'';
     desc.placeholder='К чему стремишься и почему это важно?';desc.maxLength=260;desc.value=editing.description||'';
-    category.placeholder='Категория (например, Личное)';category.maxLength=30;category.value=editing.category||'Личное';
-    icon.placeholder='Эмодзи';icon.maxLength=4;icon.value=editing.icon||'✦';
+    [['Личное','Личное'],['Здоровье','Здоровье'],['Работа','Работа'],['Финансы','Финансы'],['Семья','Семья'],['Обучение','Обучение'],['Хобби','Хобби'],['Дом','Дом'],['Путешествия','Путешествия']].forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];category.appendChild(op)});
+    if(editing.category&&!Array.from(category.options).some(function(o){return o.value===editing.category})){var customCategory=document.createElement('option');customCategory.value=editing.category;customCategory.textContent=editing.category;category.appendChild(customCategory)}
+    category.value=editing.category||'Личное';
+    [['✦','Цель'],['◎','Фокус'],['♥','Здоровье'],['◆','Работа'],['₽','Финансы'],['⌂','Дом'],['★','Личное'],['✈','Путешествия'],['♫','Хобби'],['▤','Обучение'],['♟','Семья'],['⚑','Проект']].forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[0]+' '+o[1];icon.appendChild(op)});
+    if(editing.icon&&!Array.from(icon.options).some(function(o){return o.value===editing.icon})){var customIcon=document.createElement('option');customIcon.value=editing.icon;customIcon.textContent=editing.icon;icon.appendChild(customIcon)}
+    icon.value=editing.icon||'✦';
     [['lavender','Лавандовый'],['blue','Голубой'],['mint','Мятный'],['yellow','Жёлтый'],['pink','Розовый']].forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];color.appendChild(op)});color.value=editing.color||'lavender';
     start.type='date';start.value=editing.startDate||today;start.setAttribute('aria-label','Дата начала');
     end.type='date';end.value=editing.endDate||'';end.setAttribute('aria-label','Дата окончания');
