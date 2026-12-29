@@ -3170,6 +3170,19 @@ nav:before{display:none}
 .focus-goals-section .goals-header{margin-bottom:18px}
 .focus-goals-section .goals-grid{margin-top:8px}
 
+
+/* Mobile: allow vertical page scrolling from any non-control surface */
+@media (hover: none) and (pointer: coarse) {
+  html, body, #plannerwrap, .wrap, #view {
+    touch-action: pan-y pinch-zoom;
+    overscroll-behavior-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  #view, #plannerwrap {
+    min-height: 1px;
+  }
+}
+
 </style>
 </head>
 <body>
