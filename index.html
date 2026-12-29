@@ -3164,6 +3164,12 @@ nav:before{display:none}
 .hero .greet-date span:not(.today-date-label){color:var(--mut)!important}
 .hero .sub{color:var(--mut)!important}
 
+
+/* Goals are displayed as a section inside Focus */
+.focus-goals-section{margin-top:22px}
+.focus-goals-section .goals-header{margin-bottom:18px}
+.focus-goals-section .goals-grid{margin-top:8px}
+
 </style>
 </head>
 <body>
@@ -3196,7 +3202,7 @@ var DS=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
 var MG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 var MN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 var CATS=[];
-var TABS=[['today','Сегодня'],['focus','Фокусировка'],['tasks','Мои заметки'],['goals','Цели'],['health','Здоровье'],['stats','Итоги']];
+var TABS=[['today','Сегодня'],['focus','Фокусировка'],['tasks','Мои заметки'],['health','Здоровье'],['stats','Итоги']];
 var KEY='life-planner-v1',DH=['Чтение','Зарядка/разминка/Осанка','30 минут на разбор контента','Привычка 4'].map(function(n,i){return{id:'h'+i,name:n}}),S={tasks:{},focus:{},goals:[],money:[],habits:DH.slice(),habitsByMonth:{},hlog:{},daily:[],wish:[],dchk:{},mood:{rating:{},health:{},anx:{}},mdefs:defMood(),palettes:defPal(),palActive:'std',custom:[],plans:{weekly:[],monthly:[]},taskBoard:{days:{},someday:[],media:[],finishing:[]},schedule:{days:{}},body:{rows:[]},notes:{days:{},someday:''},pages:[],hiddenTabs:{}};
 try{var r=localStorage.getItem(KEY);if(r){var p=JSON.parse(r);if(p)S={tasks:p.tasks||{},focus:p.focus||{},goals:p.goals||[],money:p.money||[],habits:migH(p),habitsByMonth:p.habitsByMonth||{},hlog:migL(p),mood:migM(p),mdefs:p.mdefs||defMood(),palettes:p.palettes||defPal(),palActive:p.palActive||'std',custom:p.custom||[],daily:p.daily||[],wish:p.wish||[],dchk:p.dchk||{},recurring:p.recurring||{items:[],checks:{}},plans:p.plans||{weekly:[],monthly:[]},taskBoard:p.taskBoard||{days:{},someday:[],media:[],finishing:[]},schedule:p.schedule||{days:{}},body:p.body||{rows:[]},notes:p.notes||{days:{},someday:''},pages:p.pages||[],hiddenTabs:p.hiddenTabs||{}}}}catch(e){}
 function oldH(p){return p.habits&&p.habits.length&&typeof p.habits[0]==='string'}
@@ -4011,6 +4017,7 @@ function vFocus(){
   if(!yrData.items.length){var er2=el('tr','focus-empty-row'),ec2=el('td','','Добавьте цели на год и отмечайте месяцы, в которых они выполнены.');ec2.colSpan=14;er2.appendChild(ec2);ybody.appendChild(er2)}
   yearTable.appendChild(ybody);yearWrap.appendChild(yearTable);yearCard.appendChild(yearWrap);
   f.appendChild(yearCard);
+  var goalsBlock=vGoals();goalsBlock.classList.add('focus-goals-section');f.appendChild(goalsBlock);
   return f;
 }
 
@@ -4213,9 +4220,6 @@ function vGoals(){
   head.appendChild(intro);
   head.appendChild(btn('goals-add','＋ Добавить цель',function(){goalEditingId=null;goalFormOpen=!goalFormOpen;render()}));
   f.appendChild(head);
-  var tabs=el('div','goals-tabs');
-  [['current','Текущие'],['year','Год']].forEach(function(x){var t=btn('goals-tab',x[1],function(){goalsPeriod=x[0];render()});t.setAttribute('aria-pressed',goalsPeriod===x[0]);tabs.appendChild(t)});
-  f.appendChild(tabs);
   if(goalFormOpen){
     var editing=S.goals.filter(function(g){return g.id===goalEditingId})[0]||{};
     var form=el('form','goals-form'),title=document.createElement('input'),desc=document.createElement('textarea'),category=document.createElement('input'),icon=document.createElement('input'),color=document.createElement('select'),progress=document.createElement('input'),start=document.createElement('input'),end=document.createElement('input');
@@ -4240,10 +4244,7 @@ function vGoals(){
     form.addEventListener('submit',function(e){e.preventDefault();var name=title.value.trim();if(!name)return;if(end.value&&start.value&&end.value<start.value){alert('Дата окончания не может быть раньше даты начала.');return}var data={title:name,description:desc.value.trim(),category:category.value.trim()||'Личное',icon:icon.value.trim()||'✦',color:color.value,progress:Math.max(0,Math.min(100,Number(progress.value)||0)),startDate:start.value,endDate:end.value};if(goalEditingId){var g=S.goals.filter(function(x){return x.id===goalEditingId})[0];if(g)Object.assign(g,data)}else S.goals.unshift(Object.assign({id:uid(),createdAt:iso(new Date())},data));goalFormOpen=false;goalEditingId=null;save();render()});
     f.appendChild(form);
   }
-  var list=S.goals.filter(function(g){
-    if(goalsPeriod==='year')return (g.startDate&&g.startDate.slice(0,4)===year)||(g.endDate&&g.endDate.slice(0,4)===year)||(!g.startDate&&!g.endDate);
-    return !g.endDate||g.endDate>=today;
-  });
+  var list=S.goals.slice();
   var grid=el('div','goals-grid');
   list.forEach(function(g){
     var card=el('article','goal-card tone-'+(g.color||'lavender')),top=el('div','goal-card-top');
@@ -4269,10 +4270,10 @@ function vGoals(){
   });
   var add=btn('goal-add-card','＋\nДобавить цель',function(){goalEditingId=null;goalFormOpen=true;render()});grid.appendChild(add);
   f.appendChild(grid);
-  if(!list.length)f.appendChild(el('p','goals-empty',goalsPeriod==='year'?'На этот год целей пока нет.':'Активных целей пока нет.'));
+  if(!list.length)f.appendChild(el('p','goals-empty','Целей пока нет.'));
   return f;
 }
-var goalFormOpen=false,goalEditingId=null,goalsPeriod='current';
+var goalFormOpen=false,goalEditingId=null;
 
 function vStats(){
   var f=el('div','st'),bd=statsBounds(),n0=new Date(),T0=new Date(n0.getFullYear(),n0.getMonth(),n0.getDate()),end=bd.to>T0?T0:bd.to,days=[],i,d;
@@ -4449,7 +4450,7 @@ function render(){closePop();
   mobileNav.appendChild(menu);
   tabList().forEach(function(t){var b=btn('tab',t[1],function(){setTab(t[0])});if(t[0]===tab)b.setAttribute('aria-current','page');tb.appendChild(b)});
   var gear=document.getElementById('settingsgear');if(gear){gear.onclick=function(){setTab('settings')};if(tab==='settings')gear.setAttribute('aria-current','page');else gear.removeAttribute('aria-current')}
-  view.textContent='';view.appendChild((({today:vToday,focus:vFocus,tasks:vTasks,goals:vGoals,health:vHealth,stats:vStats,settings:vSettings})[tab]||function(){return vPage(tab.slice(2))})());
+  view.textContent='';view.appendChild((({today:vToday,focus:vFocus,tasks:vTasks,health:vHealth,stats:vStats,settings:vSettings})[tab]||function(){return vPage(tab.slice(2))})());
   if(window.matchMedia&&window.matchMedia('(max-width:760px)').matches){
     var habitScroller=view.querySelector('.hab .scroll'),todayHead=habitScroller&&habitScroller.querySelector('thead th.cur, tr:first-child th.cur');
     if(habitScroller&&todayHead){
