@@ -384,7 +384,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
   background:var(--card);color:var(--mut);font-size:11px;text-align:center;
 }
 .hab th.sk2,.hab td.sk2{
-  position:sticky;left:28px;z-index:1;width:150px;min-width:150px;
+  position:sticky;left:28px;z-index:1;width:214px;min-width:214px;
   padding-right:10px;text-align:left;background:var(--card);
 }
 .hab th.dh{min-width:29px;padding:2px 0 6px;color:var(--mut);font-size:10px;font-weight:500;line-height:1.3}
@@ -395,9 +395,10 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .hab th.th-x{width:28px}
 .hab td{padding:3px 0}
 .hab .hn{
-  width:100%;height:30px;padding:0 11px;outline:none;
+  display:block;width:100%;min-height:30px;padding:5px 11px;outline:none;
   border:1px solid var(--line);border-radius:15px;
-  background:var(--fill);color:var(--ink);font-size:12.5px;
+  background:var(--fill);color:var(--ink);font-size:12.5px;line-height:1.3;
+  resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;
 }
 .hab .hn:focus{border-color:var(--ring);background:var(--card)}
 .hab .hb{width:20px;height:20px;margin:0 auto;border-radius:50%;font-size:11px}
@@ -469,14 +470,14 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .swb{width:32px;height:28px;flex:none;padding:0;border:2px solid var(--line);border-radius:8px}
 .swb:hover{border-color:var(--ring)}
 .pop{
-  position:fixed;z-index:60;width:min(488px,calc(100vw - 20px));max-width:calc(100vw - 20px);
-  max-height:calc(100vh - 24px);overflow-y:auto;padding:20px;
+  position:fixed;z-index:60;width:min(392px,calc(100vw - 20px));max-width:calc(100vw - 20px);
+  max-height:calc(100vh - 24px);overflow-y:auto;padding:16px;
   background:var(--card);color:var(--ink);font-size:13px;
-  border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);
+  border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg);
 }
-.pop .rst{padding:4px 0 12px;border:0;background:none;color:var(--ink);font-size:16px;font-weight:600;text-align:left}
+.pop .rst{padding:2px 0 10px;border:0;background:none;color:var(--ink);font-size:15px;font-weight:600;text-align:left}
 .pop .rst:hover{color:var(--ring)}
-.pop .pg{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
+.pop .pg{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
 .pop .ps{
   width:100%;min-width:0;aspect-ratio:1;padding:0;border-radius:50%;
   border:1px solid rgba(127,127,127,.35);background:var(--fill);color:var(--ink);
@@ -485,23 +486,23 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .pop .ps:hover{transform:scale(1.08)}
 .pop .ps.on{outline:2px solid var(--ink);outline-offset:2px}
 .pop .ps.plus{font-size:22px;font-weight:500}
-.pop .pt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:20px 0 10px;font-size:15px;font-weight:700}
-.pop .pt .rst{padding:0;font-size:15px}
-.pop .pr{display:flex;flex-wrap:wrap;gap:10px}
-.pop .pr .ps{width:44px;height:44px;flex:0 0 44px}
+.pop .pt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 8px;font-size:14px;font-weight:700}
+.pop .pt .rst{padding:0;font-size:14px}
+.pop .pr{display:flex;flex-wrap:wrap;gap:7px}
+.pop .pr .ps{width:34px;height:34px;flex:0 0 34px}
 .pop .pr .ps.rm{font-size:16px;font-weight:700}
 .pop .hint{color:var(--mut);font-size:12px;align-self:center}
 .pop .pen{padding:0 6px;color:var(--ink);font-size:17px;border-radius:6px}
 .pop .pen:hover{background:var(--fill)}
-.pop .hexrow{display:flex;align-items:center;gap:8px;margin-top:12px}
-.pop .hexpv{width:30px;height:30px;flex:none;border-radius:50%;border:1px solid var(--line)}
+.pop .hexrow{display:flex;align-items:center;gap:7px;margin-top:10px}
+.pop .hexpv{width:26px;height:26px;flex:none;border-radius:50%;border:1px solid var(--line)}
 .pop .hexrow input{
-  flex:1;min-width:0;height:34px;padding:0 11px;outline:none;
+  flex:1;min-width:0;height:32px;padding:0 10px;outline:none;
   border:1px solid var(--line);border-radius:10px;background:var(--fill);color:var(--ink);font-size:13px;
 }
 .pop .hexrow input:focus{border-color:var(--ring)}
 .pop .hexrow input.bad{border-color:var(--bad)}
-.pop .hexrow .go{width:auto;height:34px;padding:0 14px;font-size:12.5px;font-weight:650}
+.pop .hexrow .go{width:auto;height:32px;padding:0 12px;font-size:12px;font-weight:650}
 .pop .prow{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .pop .prow input[type="text"]{
   flex:1;min-width:0;height:32px;padding:0 10px;outline:none;
@@ -509,7 +510,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 }
 .pop .prow input[type="text"]:focus{border-color:var(--ring)}
 .pop .prow input[type="radio"]{accent-color:var(--ring);width:16px;height:16px;flex:none}
-.pop .wide{display:block;width:100%;margin-top:8px;padding:9px 12px;border-radius:10px;background:var(--fill);color:var(--ink);font-size:12.5px;font-weight:600;text-align:left}
+.pop .wide{display:block;width:100%;margin-top:7px;padding:8px 10px;border-radius:10px;background:var(--fill);color:var(--ink);font-size:12.5px;font-weight:600;text-align:left}
 .pop .wide:hover{background:var(--fill-2)}
 
 /* ================= 7. Фокусировка и цели ================= */
@@ -720,7 +721,6 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .kanban-settings-action.danger{color:var(--bad)}
 .kanban-task-move{display:grid;gap:5px;margin-top:4px}
 .kanban-color-row{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--ink);font-size:12px}
-.kanban-color-row input[type="color"]{width:34px;height:26px;padding:0;border:1px solid var(--line);border-radius:7px;background:none}
 .kanban-confirm-text{color:var(--mut);font-size:11.5px;line-height:1.4}
 .kanban-settings .kanban-inline-primary,.kanban-settings .kanban-inline-cancel{height:30px;padding:0 10px;font-size:12px;justify-self:start}
 
@@ -853,6 +853,12 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .bdy-mini:focus{box-shadow:inset 0 0 0 1px var(--ring)}
 .bdy-v.good,.bdy-lost.good,.bdy-d.good{color:var(--good)}
 .bdy-v.bad,.bdy-lost.bad,.bdy-d.bad{color:var(--bad)}
+.bdy-goals{grid-column:1/-1;gap:8px}
+.bdy-goals-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px 10px}
+.bdy-goal-field{display:grid;gap:4px;min-width:0;color:var(--mut);font-size:11px;line-height:1.25}
+.bdy-goal-name{overflow-wrap:anywhere}
+.bdy-goals .bdy-goal-in{max-width:none;height:28px;padding:0 9px;border:1px solid var(--line);border-radius:8px;background:var(--fill);color:var(--ink);font-size:12.5px;text-align:left}
+.bdy-goals .bdy-goal-in:hover,.bdy-goals .bdy-goal-in:focus{background:var(--fill);border-color:var(--ring)}
 
 .bdy-card{padding:16px 18px;border-radius:20px}
 .bdy-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px;min-height:26px;margin-bottom:10px}
@@ -933,9 +939,6 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .bdy-date{max-width:122px;padding-left:4px;text-align:left}
 .bdy-d{display:block;height:12px;color:var(--mut);font-size:10.5px;line-height:12px;font-variant-numeric:tabular-nums}
 .bdy-lost{display:block;height:22px;font-weight:600;line-height:22px;font-variant-numeric:tabular-nums}
-.bdy-gl0{display:block;height:22px;padding-left:4px;color:var(--blue);font-weight:600;line-height:22px}
-.bdy-goal td{background:transparent}
-.bdy-goal .bdy-in{background:var(--fill)}
 .bdy-foot td{border-bottom:0}
 .bdy-tbl .bdy-x{margin:0 auto;background:none;opacity:0}
 .bdy-tbl tr:hover .bdy-x,.bdy-tbl .bdy-x:focus-visible{opacity:1}
@@ -1088,6 +1091,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 @media(max-width:900px){
   .bdy-row{grid-template-columns:minmax(0,1fr)}
   .bdy-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bdy-goals-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(max-width:850px){
   .stats-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1131,16 +1135,16 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
   .hab .ch{gap:8px}
   .habit-month-nav{padding:3px}
   .habit-month-label{min-width:92px;font-size:12px}
-  .hab th.sk2,.hab td.sk2{width:118px;min-width:118px}
+  .hab th.sk2,.hab td.sk2{width:150px;min-width:150px}
 
   .mood-grid{grid-template-columns:minmax(0,1fr);gap:10px}
   .mood-grid .card{padding:12px}
   .mgrid{gap:1.5px}
   .mc{height:17px}
-  .pop{padding:16px;border-radius:18px}
-  .pop .pg{gap:6px}
-  .pop .pr{gap:8px}
-  .pop .pr .ps{width:36px;height:36px;flex-basis:36px}
+  .pop{padding:14px;border-radius:18px}
+  .pop .pg{gap:5px}
+  .pop .pr{gap:6px}
+  .pop .pr .ps{width:32px;height:32px;flex-basis:32px}
 
   .focus-view{gap:12px}
   .focus-top-grid{grid-template-columns:minmax(0,1fr);gap:12px}
@@ -1192,6 +1196,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
   .focus-period-nav{width:100%;justify-content:space-between}
   .goal-card,.goal-add-card{min-height:200px}
   .goals-form-grid{grid-template-columns:minmax(0,1fr)}
+  .bdy-goals-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:420px){
   .goals-grid{grid-template-columns:minmax(0,1fr)}
@@ -1715,7 +1720,6 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
       th.title = d + ' ' + MG[mo];
       hr.appendChild(th)
     })(d);
-    hr.appendChild(el('th', 'dh th-st', 'Сделал'));
     hr.appendChild(el('th', 'dh th-st', '%'));
     hr.appendChild(el('th', 'th-x', ''));
     tb.appendChild(hr);
@@ -1724,9 +1728,9 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
         has = !!h.name.trim();
       tr.appendChild(el('td', 'sk', i + 1));
       var td = el('td', 'sk2'),
-        inp = document.createElement('input');
+        inp = document.createElement('textarea');
       inp.className = 'hn';
-      inp.type = 'text';
+      inp.rows = 1;
       inp.maxLength = 40;
       inp.value = h.name;
       inp.placeholder = 'Название привычки';
@@ -1734,7 +1738,10 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
       inp.addEventListener('change', function() { h.name = inp.value.trim();
         save();
         keep(render) });
-      inp.addEventListener('keydown', function(e) { if (e.key === 'Enter') inp.blur() });
+      inp.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault();
+          inp.blur() } });
+      inp.addEventListener('input', function() { inp.style.height = 'auto';
+        inp.style.height = inp.scrollHeight + 'px' });
       td.appendChild(inp);
       tr.appendChild(td);
       for (var d = 1; d <= n; d++)(function(d) {
@@ -1747,7 +1754,6 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
         tr.appendChild(t)
       })(d);
       var k = cnt(h.id);
-      tr.appendChild(el('td', 'st', has ? k + '/' + n : ''));
       tr.appendChild(el('td', 'st', has ? Math.round(k / n * 100) + '%' : ''));
       var dx = el('td', '');
       dx.appendChild(btn('x', '×', function() { var ix = H.indexOf(h); if (ix > -1) H.splice(ix, 1);
@@ -1766,12 +1772,15 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
       tot += k;
       fr.appendChild(el('td', cl(d).trim(), k)) }
     var gt = goals.length * n;
-    fr.appendChild(el('td', 'st', tot + '/' + gt));
     fr.appendChild(el('td', 'st', (gt ? Math.round(tot / gt * 100) : 0) + '%'));
     fr.appendChild(el('td', ''));
     tb.appendChild(fr);
     sc.appendChild(tb);
     c.appendChild(sc);
+    /* Высота полей с названиями привычек подстраивается под перенос строк */
+    function fitHabitNames() { [].forEach.call(tb.querySelectorAll('.hn'), function(t) { t.style.height = 'auto';
+        t.style.height = t.scrollHeight + 'px' }) }
+    requestAnimationFrame(fitHabitNames);
     return c
   }
 
@@ -2456,6 +2465,25 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
     lc.appendChild(el('b', 'bdy-v' + (lostAll > 0 ? ' good' : lostAll < 0 ? ' bad' : ''), lostAll === null ? '—' : nfmt(lostAll) + ' кг'));
     lc.appendChild(lcap);
     tl.appendChild(lc);
+    /* Цели по показателям — в верхнем блоке основных показателей, а не в таблице замеров */
+    var gs = el('div', 'card bdy-tile bdy-goals');
+    gs.appendChild(el('span', 'bdy-l', 'Цели по показателям'));
+    var ggrid = el('div', 'bdy-goals-grid');
+    BCOLS.forEach(function(c) {
+      if (c[0] === 'fact' || c[0] === 'plan' || c[0] === 'lost') return;
+      var k = c[0],
+        fl = el('label', 'bdy-goal-field'),
+        gi2 = bi('text', nfmt(goals[k]), 'Цель: ' + c[1], 'bdy-in bdy-goal-in');
+      gi2.setAttribute('inputmode', 'decimal');
+      gi2.placeholder = '—';
+      gi2.addEventListener('change', function() { setGoal(k, bnum(gi2.value)) });
+      gi2.addEventListener('keydown', function(e) { if (e.key === 'Enter') gi2.blur() });
+      fl.appendChild(el('span', 'bdy-goal-name', c[1] + (c[2] ? ', ' + c[2] : '')));
+      fl.appendChild(gi2);
+      ggrid.appendChild(fl)
+    });
+    gs.appendChild(ggrid);
+    tl.appendChild(gs);
     f.appendChild(tl);
 
     function passCard() {
@@ -2723,21 +2751,6 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
       w.appendChild(inner);
       w.appendChild(extra || el('span', 'bdy-d'));
       td.appendChild(w); return td }
-    // строка целей
-    var gr0 = el('tr', 'bdy-goal');
-    gr0.appendChild(cell(el('span', 'bdy-gl0', 'Цель')));
-    BCOLS.forEach(function(c) {
-      if (c[0] === 'plan' || c[0] === 'lost') { gr0.appendChild(cell(el('span', 'bdy-mut', c[0] === 'plan' ? 'по цели' : ''))); return }
-      var k = c[0],
-        i = bi('text', nfmt(goals[k]), 'Цель: ' + c[1], 'bdy-in');
-      i.setAttribute('inputmode', 'decimal');
-      i.placeholder = '—';
-      i.addEventListener('change', function() { setGoal(k, bnum(i.value)) });
-      i.addEventListener('keydown', function(e) { if (e.key === 'Enter') i.blur() });
-      gr0.appendChild(cell(i))
-    });
-    gr0.appendChild(el('td'));
-    bd.appendChild(gr0);
     if (!rowsM.length) { var er = el('tr'),
         ec = el('td', 'bdy-empty', 'В этом месяце записей нет. Нажмите «Добавить даты», чтобы создать строки на каждый день замеров, или «+ Запись».');
       ec.colSpan = BCOLS.length + 2;
@@ -3396,19 +3409,17 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
       if (col.showSettings) {
         var cs = el('div', 'kanban-settings');
         cs.appendChild(el('div', 'kanban-settings-title', 'Настройки колонки'));
-        var colorRow = el('label', 'kanban-color-row');
+        var colorRow = el('div', 'kanban-color-row');
         colorRow.appendChild(el('span', '', 'Цвет колонки'));
-        var colorInput = document.createElement('input');
-        colorInput.type = 'color';
-        colorInput.value = /^#[0-9a-f]{6}$/i.test(col.color || '') ? col.color : '#d9d9d9';
-        colorInput.setAttribute('aria-label', 'Выбрать цвет колонки');
-        colorInput.addEventListener('input', function() { col.color = colorInput.value;
-          section.style.setProperty('--kanban-accent', col.color);
-          section.style.setProperty('--kanban-tint', 'color-mix(in srgb, ' + col.color + ' 16%, var(--card))') });
-        colorInput.addEventListener('change', function() { col.color = colorInput.value;
+        var curColumnColor = /^#[0-9a-f]{6}$/i.test(col.color || '') ? col.color : '';
+        /* Тот же выбор цвета (кружки-образцы и палитры), что и во вкладке «Состояние» */
+        var colorBtn = swBtn(curColumnColor, 'Выбрать цвет колонки', '', function(v) { if (v) col.color = v;
+          else delete col.color;
           save();
           render() });
-        colorRow.appendChild(colorInput);
+        if (!curColumnColor) { colorBtn.style.background = '#d9d9d9';
+          colorBtn.title = 'Цвет по умолчанию' }
+        colorRow.appendChild(colorBtn);
         cs.appendChild(colorRow);
         cs.appendChild(btn('kanban-settings-action', 'Вернуть цвет по умолчанию', function() { delete col.color;
           save();
@@ -3482,7 +3493,8 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
           composeAdd.click() } });
       section.appendChild(addForm);
       var list = el('div', 'kanban-column-items');
-      col.items.forEach(function(item) { list.appendChild(taskCard(col, item)) });
+      /* Заметки хранятся в порядке добавления, поэтому выводим их в обратном порядке: новые — сверху */
+      col.items.slice().reverse().forEach(function(item) { list.appendChild(taskCard(col, item)) });
       section.appendChild(list);
       grid.appendChild(section);
     });
@@ -4211,7 +4223,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
           var first = habitScroller.querySelector('tr:first-child th.sk'),
             second = habitScroller.querySelector('tr:first-child th.sk2');
           var fixed = (first ? first.offsetWidth : 0) + (second ? second.offsetWidth : 0);
-          habitScroller.scrollLeft = Math.max(0, todayHead.offsetLeft - fixed - 6);
+          habitScroller.scrollLeft = Math.max(0, todayHead.offsetLeft - fixed);
         });
       }
     }
