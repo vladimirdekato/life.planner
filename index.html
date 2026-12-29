@@ -1423,11 +1423,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .pj-mday.is-sel{background:var(--accent);color:var(--accent-ink);font-weight:700;box-shadow:none}
 .pj-mdot{position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--pc,var(--accent))}
 .pj-mday.is-sel .pj-mdot{background:var(--lime)}
-.pj-mday-events{display:grid;gap:4px;padding:10px 12px;border-radius:14px;background:var(--fill)}
-.pj-mday-title{color:var(--mut);font-size:11px;font-weight:600}
-.pj-day-ev{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:12px;min-width:0}
-.pj-day-ev .pj-ev-title{flex:1 1 90px}
-.pj-posts-col{position:relative;display:grid;gap:10px;align-content:start;min-width:0;padding:14px 0 0 16px;border-left:1px solid var(--line)}
+.pj-posts-col{position:relative;display:grid;gap:10px;align-content:start;min-width:0;padding:16px 18px;border-radius:20px}
 .pj-posts-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .pj-posts-head h3{margin:0;font-size:15px}
 .pj-post-list{display:grid;gap:10px}
@@ -1438,7 +1434,14 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .pj-post-tt{flex:1;min-width:0;display:grid;gap:2px}
 .pj-post-title{margin:0;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.35;overflow-wrap:anywhere}
 .pj-post-note{margin:0;color:var(--mut);font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
-.pj-post-acts{display:flex;align-items:center;gap:3px;flex:none}
+.pj-post-acts{position:relative;display:flex;align-items:center;gap:3px;flex:none}
+.pj-post-menu-btn{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:var(--mut);font-size:18px;line-height:1}
+.pj-post-menu-btn:hover{background:var(--fill-2);color:var(--ink)}
+.pj-post-menu{position:absolute;right:0;top:calc(100% + 4px);z-index:30;min-width:176px;padding:5px;display:grid;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-lg)}
+.pj-menu-item{padding:8px 10px;border-radius:8px;text-align:left;color:var(--ink);font-size:12.5px;font-weight:600;white-space:nowrap}
+.pj-menu-item:hover{background:var(--fill)}
+.pj-menu-item.pj-danger{color:var(--bad)}
+.pj-menu-item.pj-danger:hover{background:color-mix(in srgb,var(--bad) 12%,transparent)}
 .pj-pl-list{display:grid;gap:5px}
 .pj-place{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-width:0;padding:6px 8px;border-radius:10px;background:var(--card);font-size:11.5px}
 .pj-net{padding:1px 7px;border-radius:6px;background:var(--fill-2);color:var(--ink);font-size:11px;font-weight:650}
@@ -1451,7 +1454,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .pj-empty-ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--fill);color:var(--mut);font-size:22px}
 .pj-empty-sm{padding:18px 14px;background:var(--card);border:1px dashed var(--line-2);justify-items:start;text-align:left}
 .pj-post-form{
-  position:absolute;top:50px;right:0;z-index:40;width:min(540px,100%);
+  position:absolute;top:53px;right:18px;z-index:40;width:min(540px,calc(100% - 36px));
   max-height:min(72vh,640px);overflow:auto;display:grid;gap:12px;padding:14px 16px;
   background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-lg);
 }
@@ -1482,7 +1485,6 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 @media(max-width:1100px){
   .pj-year{grid-template-columns:repeat(3,minmax(0,1fr))}
   .pj-proj-grid{grid-template-columns:minmax(0,1fr);align-items:start}
-  .pj-posts-col{padding:0;border-left:0}
   .pj-cal-layout{grid-template-columns:minmax(0,1fr)}
   .pj-cal-layout>.pj-details{position:static}
 }
@@ -1493,7 +1495,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 @media(max-width:760px){
   .pj-year{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .pj-cal-card{padding:12px}
-  .pj-post-form{top:38px;left:0;right:0;width:100%;padding:12px;max-height:70vh}
+  .pj-post-form{top:50px;left:14px;right:14px;width:auto;padding:12px;max-height:70vh}
   .pj-bar{gap:8px}
   .pj-nav{flex:1 1 100%;justify-content:space-between}
   .pj-period{flex:1;min-width:0;font-size:13px}
@@ -4581,6 +4583,8 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
     pjDelId = null,            // подтверждение удаления проекта
     pjPostDraft = null,        // черновик публикации
     pjPostDelId = null,        // подтверждение удаления публикации
+    pjMenuId = null,           // открытое меню «⋯» у публикации
+    pjMenuListen = false,      // подключены ли слушатели закрытия меню публикации
     pjPostListen = false;      // подключены ли слушатели закрытия выпадающей формы
 
   function pjNorm() {
@@ -4666,7 +4670,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
     bar.setAttribute('role', 'tablist');
     bar.setAttribute('aria-label', 'Разделы проектов');
     [['calendar', 'Календарь'], ['projects', 'Проекты']].forEach(function(t) {
-      var b = btn('', t[1], function() { pjTab = t[0]; pjPostDraft = null; pjFormMode = null; pjPostDelId = null; pjDelId = null; render() });
+      var b = btn('', t[1], function() { pjTab = t[0]; pjPostDraft = null; pjFormMode = null; pjPostDelId = null; pjDelId = null; pjMenuId = null; render() });
       b.setAttribute('role', 'tab');
       b.setAttribute('aria-pressed', String(pjTab === t[0]));
       bar.appendChild(b)
@@ -4725,10 +4729,12 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
     if (pjMode === 'year') card.appendChild(pjYearGrid(a, byDate, selKey, todayKey));
     else if (pjMode === 'week') card.appendChild(pjWeekGrid(a, byDate, selKey, todayKey));
     else card.appendChild(pjMonthGrid(a, byDate, selKey, todayKey));
-    var layout = el('div', 'pj-cal-layout');
-    layout.appendChild(card);
-    layout.appendChild(pjDetails(evs, byDate[selKey] || []));
-    f.appendChild(layout);
+    if (pjMode === 'month') {
+      var layout = el('div', 'pj-cal-layout');
+      layout.appendChild(card);
+      layout.appendChild(pjDetails(evs, byDate[selKey] || []));
+      f.appendChild(layout)
+    } else f.appendChild(card);
     return f
   }
 
@@ -4867,6 +4873,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
   /* ---------- Подвкладка «Проекты» ---------- */
   function pjOpenPost(pr, post) {
     pjPostDelId = null;
+    pjMenuId = null;
     pjPostDraft = {
       projectId: pr.id,
       postId: post ? post.id : null,
@@ -5074,8 +5081,32 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
     return card
   }
 
+  function pjMenuDocOff() { if (!pjMenuListen) return;
+    pjMenuListen = false;
+    document.removeEventListener('pointerdown', pjMenuOut, true);
+    document.removeEventListener('keydown', pjMenuKey) }
+
+  function pjMenuDocOn() { if (pjMenuListen) return;
+    pjMenuListen = true;
+    setTimeout(function() { if (!pjMenuListen) return;
+      document.addEventListener('pointerdown', pjMenuOut, true);
+      document.addEventListener('keydown', pjMenuKey) }, 0) }
+
+  function pjMenuOut(e) { if (!pjMenuId) { pjMenuDocOff(); return }
+    var t = e.target;
+    if (t && t.closest && t.closest('.pj-post-menu, .pj-post-menu-btn')) return;
+    pjMenuId = null;
+    pjMenuDocOff();
+    var m0 = document.querySelector('.pj-post-menu');
+    if (m0) m0.remove() }
+
+  function pjMenuKey(e) { if (e.key === 'Escape' && pjMenuId) { pjMenuId = null;
+      pjMenuDocOff();
+      var m0 = document.querySelector('.pj-post-menu');
+      if (m0) m0.remove() } }
+
   function pjProjectPosts(pr) {
-    var col = el('div', 'pj-posts-col');
+    var col = el('section', 'card pj-posts-col');
     var head = el('div', 'pj-posts-head');
     head.appendChild(el('h3', '', 'Публикации'));
     var formOpen = pjPostDraft && pjPostDraft.projectId === pr.id;
@@ -5092,23 +5123,6 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
       col.appendChild(empty);
       return col
     }
-    /* Публикации проекта на день, выбранный в календаре проекта */
-    var selD = pjCalSel || new Date(), selK = iso(selD), dayList = [];
-    pr.posts.forEach(function(po) { po.placements.forEach(function(pl) { if (pl.date === selK) dayList.push({ po: po, pl: pl }) }) });
-    dayList.sort(function(x, y2) { var ka = x.pl.time || '', kb = y2.pl.time || ''; return ka < kb ? -1 : ka > kb ? 1 : 0 });
-    var dayBox = el('div', 'pj-mday-events');
-    dayBox.appendChild(el('div', 'pj-mday-title', 'Публикации на ' + pjFmtFull(selD)));
-    if (!dayList.length) dayBox.appendChild(el('p', 'pj-mut pj-small', 'Публикаций на этот день нет.'));
-    else dayList.forEach(function(it) {
-      var row = el('div', 'pj-day-ev');
-      row.appendChild(pjDot(pr.color));
-      row.appendChild(el('span', 'pj-ev-time', it.pl.time || '—'));
-      row.appendChild(el('span', 'pj-ev-title', it.po.title || 'Без названия'));
-      row.appendChild(el('span', 'pj-ev-meta', (it.pl.network || '') + ' · ' + (it.pl.format || '')));
-      row.appendChild(pjStatusPill(it.pl.status));
-      dayBox.appendChild(row)
-    });
-    col.appendChild(dayBox);
     var list = el('div', 'pj-post-list');
     pr.posts.forEach(function(po) {
       var item = el('article', 'pj-post' + (pjPostDelId === po.id ? ' is-confirm' : ''));
@@ -5122,13 +5136,27 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
       if (pjPostDelId === po.id) {
         acts.appendChild(btn('pj-btn pj-btn-danger pj-btn-xs', 'Удалить?', function() { pr.posts = pr.posts.filter(function(x) { return x !== po });
           pjPostDelId = null;
+          pjMenuId = null;
           if (pjPostDraft && pjPostDraft.postId === po.id) pjPostDraft = null;
           save();
           render() }, 'Подтвердить удаление публикации'));
-        acts.appendChild(btn('pj-btn pj-btn-ghost pj-btn-xs', 'Отмена', function() { pjPostDelId = null; render() }));
+        acts.appendChild(btn('pj-btn pj-btn-ghost pj-btn-xs', 'Отмена', function() { pjPostDelId = null;
+          render() }));
       } else {
-        acts.appendChild(btn('pj-icon-btn', '✎', function() { pjOpenPost(pr, po); render() }, 'Изменить публикацию ' + (po.title || '')));
-        acts.appendChild(btn('pj-icon-btn pj-danger', '×', function() { pjPostDelId = po.id; render() }, 'Удалить публикацию ' + (po.title || '')))
+        acts.appendChild(btn('pj-post-menu-btn', '⋯', function() { pjMenuId = pjMenuId === po.id ? null : po.id;
+          pjPostDelId = null;
+          render() }, 'Действия с публикацией: ' + (po.title || '')));
+        if (pjMenuId === po.id) {
+          var pmenu = el('div', 'pj-post-menu');
+          pmenu.setAttribute('role', 'menu');
+          pmenu.appendChild(btn('pj-menu-item', 'Редактировать', function() { pjMenuId = null;
+            pjOpenPost(pr, po);
+            render() }));
+          pmenu.appendChild(btn('pj-menu-item pj-danger', 'Удалить', function() { pjMenuId = null;
+            pjPostDelId = po.id;
+            render() }));
+          acts.appendChild(pmenu)
+        }
       }
       top.appendChild(acts);
       item.appendChild(top);
@@ -5148,6 +5176,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
       list.appendChild(item)
     });
     col.appendChild(list);
+    if (pjMenuId) pjMenuDocOn();
     return col
   }
 
@@ -5418,6 +5447,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
     closePop();
     closeDtp();
     pjPostDocOff();
+    pjMenuDocOff();
     if (tab !== 'settings' && !tabList().some(function(t) { return t[0] === tab })) tab = tabList()[0] ? tabList()[0][0] : 'settings';
     var tb = document.getElementById('tabs');
     tb.textContent = '';
