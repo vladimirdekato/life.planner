@@ -3079,6 +3079,18 @@ input,select,textarea{accent-color:#9188c7}
 :root[data-theme="dark"] .hn,:root[data-theme="dark"] .plan-table input[type=text]{background:#302b43;color:#f2efff}
 
 
+
+/* Goals period tabs and date controls */
+.goals-tabs{display:flex;gap:5px;width:max-content;max-width:100%;padding:4px;margin:0 0 20px;background:var(--card);border-radius:16px}
+.goals-tab{border:0;border-radius:12px;padding:9px 18px;background:transparent;color:var(--mut);font-weight:600}
+.goals-tab[aria-pressed=true]{background:var(--ink);color:var(--on)}
+.goals-date-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.goals-date-label{display:grid;gap:6px;color:var(--mut);font-size:12px;font-weight:600}
+.goals-date-label input{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font:inherit}
+.goal-date-line{font-size:11px;color:var(--mut);margin:0 0 6px}
+.goal-deadline{color:var(--ink);font-weight:650;margin-bottom:12px}
+@media(max-width:760px){.goals-date-fields{grid-template-columns:1fr 1fr}.goals-tabs{margin-bottom:16px}}
+
 /* Goals tab — card grid inspired by the supplied reference */
 .goals-view{padding:10px 0 34px}
 .goals-header{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:6px 0 28px}
@@ -4187,52 +4199,74 @@ function vHealth(){
 
 function vGoals(){
   S.goals=Array.isArray(S.goals)?S.goals:[];
-  var f=el('section','goals-view');
+  var f=el('section','goals-view'),today=iso(new Date()),year=String(new Date().getFullYear());
   var head=el('div','goals-header'),intro=el('div','goals-intro');
   intro.appendChild(el('h2','','Мои цели'));
   intro.appendChild(el('p','','Большие планы начинаются с небольших шагов.'));
   head.appendChild(intro);
   head.appendChild(btn('goals-add','＋ Добавить цель',function(){goalEditingId=null;goalFormOpen=!goalFormOpen;render()}));
   f.appendChild(head);
+  var tabs=el('div','goals-tabs');
+  [['current','Текущие'],['year','Год']].forEach(function(x){var t=btn('goals-tab',x[1],function(){goalsPeriod=x[0];render()});t.setAttribute('aria-pressed',goalsPeriod===x[0]);tabs.appendChild(t)});
+  f.appendChild(tabs);
   if(goalFormOpen){
     var editing=S.goals.filter(function(g){return g.id===goalEditingId})[0]||{};
-    var form=el('form','goals-form'),title=document.createElement('input'),desc=document.createElement('textarea'),category=document.createElement('input'),icon=document.createElement('input'),color=document.createElement('select'),progress=document.createElement('input');
+    var form=el('form','goals-form'),title=document.createElement('input'),desc=document.createElement('textarea'),category=document.createElement('input'),icon=document.createElement('input'),color=document.createElement('select'),progress=document.createElement('input'),start=document.createElement('input'),end=document.createElement('input');
     title.placeholder='Например: Выучить английский';title.maxLength=70;title.required=true;title.value=editing.title||'';
     desc.placeholder='К чему стремишься и почему это важно?';desc.maxLength=260;desc.value=editing.description||'';
     category.placeholder='Категория (например, Личное)';category.maxLength=30;category.value=editing.category||'Личное';
     icon.placeholder='Эмодзи';icon.maxLength=4;icon.value=editing.icon||'✦';
     [['lavender','Лавандовый'],['blue','Голубой'],['mint','Мятный'],['yellow','Жёлтый'],['pink','Розовый']].forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];color.appendChild(op)});color.value=editing.color||'lavender';
     progress.type='number';progress.min='0';progress.max='100';progress.placeholder='Прогресс, %';progress.value=editing.progress||0;
-    var fields=el('div','goals-form-grid');fields.appendChild(title);fields.appendChild(category);fields.appendChild(icon);fields.appendChild(color);fields.appendChild(progress);
-    form.appendChild(fields);form.appendChild(desc);
+    start.type='date';start.value=editing.startDate||today;start.setAttribute('aria-label','Дата начала');
+    end.type='date';end.value=editing.endDate||'';end.setAttribute('aria-label','Дата окончания');
+    start.addEventListener('change',function(){end.min=start.value});
+    end.min=start.value;
+    var fields=el('div','goals-form-grid');
+    [title,category,icon,color,progress].forEach(function(x){fields.appendChild(x)});
+    var dates=el('div','goals-date-fields'),startWrap=el('label','goals-date-label','Дата начала'),endWrap=el('label','goals-date-label','Дата окончания');
+    startWrap.appendChild(start);endWrap.appendChild(end);dates.appendChild(startWrap);dates.appendChild(endWrap);
+    form.appendChild(fields);form.appendChild(dates);form.appendChild(desc);
     var actions=el('div','goals-form-actions');
     var submit=el('button','goals-save',goalEditingId?'Сохранить изменения':'Создать цель');submit.type='submit';
     actions.appendChild(submit);actions.appendChild(btn('goals-cancel','Отмена',function(){goalFormOpen=false;goalEditingId=null;render()}));form.appendChild(actions);
-    form.addEventListener('submit',function(e){e.preventDefault();var name=title.value.trim();if(!name)return;var data={title:name,description:desc.value.trim(),category:category.value.trim()||'Личное',icon:icon.value.trim()||'✦',color:color.value,progress:Math.max(0,Math.min(100,Number(progress.value)||0))};if(goalEditingId){var g=S.goals.filter(function(x){return x.id===goalEditingId})[0];if(g)Object.assign(g,data)}else S.goals.unshift(Object.assign({id:uid(),createdAt:iso(new Date())},data));goalFormOpen=false;goalEditingId=null;save();render()});
+    form.addEventListener('submit',function(e){e.preventDefault();var name=title.value.trim();if(!name)return;if(end.value&&start.value&&end.value<start.value){alert('Дата окончания не может быть раньше даты начала.');return}var data={title:name,description:desc.value.trim(),category:category.value.trim()||'Личное',icon:icon.value.trim()||'✦',color:color.value,progress:Math.max(0,Math.min(100,Number(progress.value)||0)),startDate:start.value,endDate:end.value};if(goalEditingId){var g=S.goals.filter(function(x){return x.id===goalEditingId})[0];if(g)Object.assign(g,data)}else S.goals.unshift(Object.assign({id:uid(),createdAt:iso(new Date())},data));goalFormOpen=false;goalEditingId=null;save();render()});
     f.appendChild(form);
   }
+  var list=S.goals.filter(function(g){
+    if(goalsPeriod==='year')return (g.startDate&&g.startDate.slice(0,4)===year)||(g.endDate&&g.endDate.slice(0,4)===year)||(!g.startDate&&!g.endDate);
+    return !g.endDate||g.endDate>=today;
+  });
   var grid=el('div','goals-grid');
-  S.goals.forEach(function(g){
+  list.forEach(function(g){
     var card=el('article','goal-card tone-'+(g.color||'lavender')),top=el('div','goal-card-top');
     top.appendChild(el('span','goal-icon',g.icon||'✦'));
     top.appendChild(btn('goal-edit','↗',function(){goalEditingId=g.id;goalFormOpen=true;render()},'Редактировать цель'));
     card.appendChild(top);card.appendChild(el('span','goal-category',g.category||'Личное'));
     card.appendChild(el('h3','goal-title',g.title||'Без названия'));
     card.appendChild(el('p','goal-description',g.description||'Добавь описание, чтобы зафиксировать, к чему ты стремишься.'));
-    var foot=el('div','goal-card-foot'),pct=Number(g.progress)||0;
-    foot.appendChild(el('span','goal-progress-label','Прогресс'));
-    foot.appendChild(el('strong','goal-progress-value',pct+'%'));card.appendChild(foot);
-    var track=el('div','goal-progress'),fill=el('i');fill.style.width=Math.max(0,Math.min(100,pct))+'%';track.appendChild(fill);card.appendChild(track);
+    var pct=Math.max(0,Math.min(100,Number(g.progress)||0)),dateInfo='Срок не задан';
+    if(g.startDate||g.endDate){
+      if(g.startDate)card.appendChild(el('div','goal-date-line','Начало: '+fdm(g.startDate)));
+      if(g.endDate){var remain=Math.ceil((new Date(g.endDate+'T00:00:00')-new Date(today+'T00:00:00'))/86400000);
+        dateInfo=remain>0?'Осталось '+remain+' '+plural(remain,'день','дня','дней'):remain===0?'Последний день':'Просрочено на '+Math.abs(remain)+' '+plural(Math.abs(remain),'день','дня','дней');
+        card.appendChild(el('div','goal-date-line goal-deadline', 'До: '+fdm(g.endDate)+' · '+dateInfo));
+      }
+    }
+    var foot=el('div','goal-card-foot'),pctLabel=el('span','goal-progress-label','Прогресс');
+    foot.appendChild(pctLabel);foot.appendChild(el('strong','goal-progress-value',pct+'%'));card.appendChild(foot);
+    var track=el('div','goal-progress'),fill=el('i');fill.style.width=pct+'%';track.appendChild(fill);card.appendChild(track);
     card.appendChild(btn('goal-more','Подробнее',function(){g.expanded=!g.expanded;render()}));
     if(g.expanded){var detail=el('div','goal-detail');detail.appendChild(el('p','','Цель создана: '+(g.createdAt||'—')));detail.appendChild(btn('goal-delete','Удалить цель',function(){if(confirm('Удалить эту цель?')){S.goals=S.goals.filter(function(x){return x.id!==g.id});save();render()}}));card.appendChild(detail)}
     grid.appendChild(card);
   });
   var add=btn('goal-add-card','＋\nДобавить цель',function(){goalEditingId=null;goalFormOpen=true;render()});grid.appendChild(add);
   f.appendChild(grid);
-  if(!S.goals.length)f.appendChild(el('p','goals-empty','Пока здесь нет целей. Добавь первую, чтобы начать.'));
+  if(!list.length)f.appendChild(el('p','goals-empty',goalsPeriod==='year'?'На этот год целей пока нет.':'Активных целей пока нет.'));
   return f;
 }
-var goalFormOpen=false,goalEditingId=null;
+var goalFormOpen=false,goalEditingId=null,goalsPeriod='current';
+
 function vStats(){
   var f=el('div','st'),bd=statsBounds(),n0=new Date(),T0=new Date(n0.getFullYear(),n0.getMonth(),n0.getDate()),end=bd.to>T0?T0:bd.to,days=[],i,d;
   for(d=new Date(bd.from);d<=end;d=addD(d,1))days.push(iso(d));
