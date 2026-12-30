@@ -44,6 +44,12 @@
   --r-lg:24px;
   --r-md:16px;
   --r-sm:11px;
+  --field-bg:#ffffff;
+  --field-bg-soft:#f7f5fc;
+  --field-line:#d3cee5;
+  --field-line-hover:#b7b0d3;
+  --field-ph:#7b7697;
+  --field-sel:rgba(145,136,199,.36);
   color-scheme:light;
 }
 
@@ -70,6 +76,12 @@
   --on:#1b1829;
   --shadow:0 8px 28px rgba(0,0,0,.22);
   --shadow-lg:0 16px 40px rgba(0,0,0,.45);
+  --field-bg:#272338;
+  --field-bg-soft:#2e2a44;
+  --field-line:#4f4869;
+  --field-line-hover:#655d84;
+  --field-ph:#b3adc9;
+  --field-sel:rgba(167,159,224,.42);
   color-scheme:dark;
 }
 
@@ -97,6 +109,12 @@
     --on:#1b1829;
     --shadow:0 8px 28px rgba(0,0,0,.22);
     --shadow-lg:0 16px 40px rgba(0,0,0,.45);
+    --field-bg:#272338;
+    --field-bg-soft:#2e2a44;
+    --field-line:#4f4869;
+    --field-line-hover:#655d84;
+    --field-ph:#b3adc9;
+    --field-sel:rgba(167,159,224,.42);
     color-scheme:dark;
   }
 }
@@ -122,8 +140,20 @@ ul{margin:0;padding:0;list-style:none}
 button{cursor:pointer;border:0;background:none;padding:0;color:inherit;font:inherit;transition:background .16s ease,color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .12s ease}
 button:active{transform:scale(.98)}
 button:disabled{cursor:default}
-input,select,textarea{font:inherit;color:inherit}
-input::placeholder,textarea::placeholder{color:var(--mut)}
+/* Единый подход к текстовым полям: контрастный текст, курсор, выделение и placeholder во всех темах */
+input,select,textarea{
+  font:inherit;color:var(--ink);caret-color:var(--ink);
+  -webkit-text-fill-color:var(--ink);
+}
+input::placeholder,textarea::placeholder{color:var(--field-ph);-webkit-text-fill-color:var(--field-ph);opacity:1}
+input::selection,textarea::selection{background:var(--field-sel);color:var(--ink);-webkit-text-fill-color:var(--ink)}
+::selection{background:var(--field-sel);color:var(--ink)}
+input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,textarea:-webkit-autofill,select:-webkit-autofill{
+  -webkit-text-fill-color:var(--ink);caret-color:var(--ink);
+  -webkit-box-shadow:0 0 0 1000px var(--field-bg) inset;
+  transition:background-color 99999s ease-out 0s;
+}
+select option{background:var(--field-bg);color:var(--ink)}
 :focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 [hidden]{display:none!important}
 
@@ -134,7 +164,7 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
   border:1px solid var(--line);border-radius:var(--r-sm);
   background:var(--fill);color:var(--ink);font-size:13px;outline:none;
 }
-.add input:focus{border-color:var(--ring);background:var(--card)}
+.add input:focus{border-color:var(--ring);background:var(--field-bg)}
 .go{
   flex:none;width:36px;height:36px;border-radius:var(--r-sm);
   background:var(--accent);color:var(--accent-ink);
@@ -193,7 +223,7 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
   width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;
   background:var(--fill);color:var(--ink);outline:none;
 }
-.authcard input:focus{border-color:var(--ring);background:var(--card)}
+.authcard input:focus{border-color:var(--ring);background:var(--field-bg)}
 .authactions{display:flex;gap:8px;margin-top:16px}
 .authactions button{flex:1;padding:12px 14px;border-radius:12px;font-weight:650;background:var(--accent);color:var(--accent-ink)}
 .authactions button:hover{background:var(--accent-hover)}
@@ -352,7 +382,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .recurring-add{padding:9px 14px;border-radius:var(--r-sm);background:var(--accent);color:var(--accent-ink);font-size:12.5px;font-weight:650}
 .recurring-add:hover{background:var(--accent-hover)}
 .recurring-form{display:grid;gap:8px;margin:0 0 8px;padding:12px;border-radius:14px;background:var(--fill)}
-.recurring-form input{width:100%;min-width:0;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:13px;outline:none}
+.recurring-form input{width:100%;min-width:0;padding:9px 11px;border:1px solid var(--field-line);border-radius:10px;background:var(--field-bg);color:var(--ink);font-size:13px;outline:none}
 .recurring-form input:focus{border-color:var(--ring)}
 .recurring-days{display:flex;flex-wrap:wrap;gap:5px}
 .recurring-day{width:36px;height:32px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--mut);font-size:12px;font-weight:600}
@@ -422,8 +452,13 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .leg{
   display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;
   height:68px;min-height:68px;max-height:68px;overflow-y:auto;overflow-x:hidden;
-  margin-bottom:10px;padding:1px 2px;scrollbar-gutter:stable;
+  margin-bottom:10px;padding:1px 2px;
+  scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 20%,transparent) transparent;
 }
+.leg::-webkit-scrollbar{width:6px;height:6px}
+.leg::-webkit-scrollbar-track{background:transparent}
+.leg::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink) 18%,transparent);border-radius:99px}
+.leg::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--ink) 32%,transparent)}
 .lg{
   flex:0 0 auto;display:flex;align-items:center;gap:6px;max-width:100%;
   padding:4px 10px 4px 5px;border-radius:9px;background:var(--fill);
@@ -446,11 +481,18 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 
 .ed{
   position:absolute;z-index:10;top:58px;left:10px;right:10px;
-  max-height:calc(100% - 72px);overflow:auto;
-  display:grid;gap:6px;padding:10px;border-radius:12px;
+  max-height:calc(100% - 72px);overflow:auto;overflow-x:hidden;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:8px 6px 10px 10px;border-radius:12px;
   background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-lg);
+  scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 20%,transparent) transparent;
+  overscroll-behavior:contain;
 }
-.er{display:flex;align-items:center;gap:6px}
+.ed::-webkit-scrollbar{width:6px;height:6px}
+.ed::-webkit-scrollbar-track{background:transparent}
+.ed::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink) 18%,transparent);border-radius:99px}
+.ed::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--ink) 32%,transparent)}
+.er{display:flex;align-items:center;gap:6px;min-width:0}
+.er>*{min-width:0}
 .er input[type="text"]{
   flex:1;min-width:0;height:30px;padding:0 9px;outline:none;
   border:1px solid var(--line);border-radius:8px;background:var(--fill);color:var(--ink);font-size:12.5px;
@@ -544,9 +586,10 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .focus-check-row.is-done .focus-day-item-input{color:var(--mut);text-decoration:line-through}
 .focus-list-label{flex:1;min-width:0;font-size:13px;overflow-wrap:anywhere}
 .focus-day-item-input{
-  flex:1;min-width:0;padding:2px 0;border:0;background:transparent;outline:none;
+  flex:1;min-width:0;padding:2px 5px;border:1px solid transparent;border-radius:7px;background:transparent;outline:none;
   color:var(--ink);font-size:13px;
 }
+.focus-day-item-input:focus{border-color:var(--ring);background:var(--field-bg)}
 .focus-remove{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;color:var(--mut);font-size:16px;line-height:1}
 .focus-remove:hover{background:var(--fill-2);color:var(--bad)}
 .focus-empty-note{padding:6px 4px;color:var(--mut);font-size:12.5px}
@@ -624,7 +667,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
   width:100%;min-width:0;padding:11px 12px;outline:none;
   border:1px solid var(--line);border-radius:var(--r-sm);background:var(--fill);color:var(--ink);font-size:13px;
 }
-.goals-form input:focus,.goals-form textarea:focus,.goals-form select:focus{border-color:var(--ring);background:var(--card)}
+.goals-form input:focus,.goals-form textarea:focus,.goals-form select:focus{border-color:var(--ring);background:var(--field-bg)}
 .goals-form textarea{min-height:76px;resize:vertical}
 .goals-date-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .goals-date-label{display:grid;gap:6px;color:var(--mut);font-size:12px;font-weight:600}
@@ -681,16 +724,13 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 
 .kanban-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start}
 .kanban-column{
-  --kanban-tint:#eee9ff;--kanban-accent:#6650a4;
+  /* единый базовый цвет для всех новых колонок; свой цвет задаётся в настройках колонки */
+  --kanban-tint:#ece8fb;--kanban-accent:#5b4b9e;
   min-width:0;min-height:180px;padding:14px;border-radius:18px;
   background:var(--kanban-tint);
-  border:1px solid color-mix(in srgb,var(--kanban-accent) 14%,transparent);
+  border:1px solid color-mix(in srgb,var(--kanban-accent) 16%,transparent);
   transition:background .18s ease,border-color .18s ease,outline-color .18s ease;
 }
-.kanban-column:nth-child(4n+2){--kanban-tint:#e5f2ff;--kanban-accent:#286b9c}
-.kanban-column:nth-child(4n+3){--kanban-tint:#fff0d9;--kanban-accent:#a96a19}
-.kanban-column:nth-child(4n+4){--kanban-tint:#ffe6e6;--kanban-accent:#ad3d42}
-.kanban-column:nth-child(4n+5){--kanban-tint:#e5f2e7;--kanban-accent:#39754b}
 .kanban-column.is-drop-target{outline:2px dashed var(--kanban-accent);outline-offset:3px}
 
 .kanban-column-head{display:flex;align-items:center;gap:8px;min-height:28px;margin-bottom:10px}
@@ -753,7 +793,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
   border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);
   font-size:13.5px;font-weight:500;
 }
-.task-compose-title::placeholder{color:color-mix(in srgb,var(--kanban-accent) 70%,var(--mut))}
+.task-compose-title::placeholder{color:var(--field-ph)}
 .task-compose-title:focus{border-color:var(--kanban-accent)}
 .task-compose-menu,.task-compose-repeat{
   flex:none;width:28px;height:28px;border-radius:8px;
@@ -772,9 +812,10 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .task-compose-submit::after{width:2px;height:14px;transform:translate(-50%,-50%)}
 .task-compose-submit:hover{filter:brightness(1.08)}
 .task-compose-detail{
-  display:none;width:calc(100% - 26px);min-height:26px;margin-left:26px;padding:3px 0;outline:none;resize:vertical;
-  border:0;background:transparent;color:var(--ink);font-size:13px;
+  display:none;width:calc(100% - 26px);min-height:26px;margin-left:26px;padding:3px 6px;outline:none;resize:vertical;
+  border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ink);font-size:13px;
 }
+.task-compose-detail:focus{border-color:var(--ring);background:var(--field-bg)}
 .task-compose-more .task-compose-detail{display:block}
 .task-compose-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-left:26px}
 .task-compose-quick{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
@@ -813,7 +854,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .dtp-day.sel:hover{background:var(--accent-hover)}
 .dtp-day.today.sel{box-shadow:inset 0 0 0 1.5px var(--lime)}
 .dtp-time{display:flex;align-items:center;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}
-.dtp-time select{height:30px;padding:0 6px;border:1px solid var(--line);border-radius:8px;background:var(--fill);color:var(--ink);font-size:12.5px;outline:none}
+.dtp-time select{height:30px;padding:0 6px;border:1px solid var(--field-line);border-radius:8px;background:var(--field-bg);color:var(--ink);font-size:12.5px;outline:none}
 .dtp-time select:focus{border-color:var(--ring)}
 .dtp-foot{display:flex;align-items:center;gap:6px;margin-top:10px}
 .dtp-today,.dtp-clear,.dtp-done{height:30px;padding:0 10px;border-radius:9px;font-size:12px;font-weight:600;white-space:nowrap}
@@ -851,7 +892,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
   flex:1;min-width:0;height:30px;padding:0 9px;outline:none;
   border:1px solid var(--line);border-radius:8px;background:var(--fill);color:var(--ink);font-size:12.5px;
 }
-.kanban-edit-row input:focus,.kanban-sub-form input:focus,.kanban-subtask input:focus{border-color:var(--ring);background:var(--card)}
+.kanban-edit-row input:focus,.kanban-sub-form input:focus,.kanban-subtask input:focus{border-color:var(--ring);background:var(--field-bg)}
 .kanban-edit-row .kanban-inline-primary,.kanban-edit-row .kanban-inline-cancel{height:30px;padding:0 10px;font-size:12px}
 .kanban-task-description{margin:7px 0 0 26px;color:var(--mut);font-size:12.5px;white-space:pre-wrap;overflow-wrap:anywhere}
 .kanban-task-due{margin:6px 0 0 26px;color:var(--mut);font-size:11.5px}
@@ -871,108 +912,86 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .kanban-sub-del:hover{background:var(--fill-2);color:var(--bad)}
 .kanban-sub-confirm{flex:none;padding:3px 8px;border-radius:7px;background:var(--bad);color:var(--on);font-size:11px;font-weight:650}
 
-/* Тёмные оттенки колонок */
-:root[data-theme="dark"] .kanban-column{--kanban-tint:#292638;--kanban-accent:#c2b3f2}
-:root[data-theme="dark"] .kanban-column:nth-child(4n+2){--kanban-tint:#202f3b;--kanban-accent:#91c9ef}
-:root[data-theme="dark"] .kanban-column:nth-child(4n+3){--kanban-tint:#3a3023;--kanban-accent:#efc17d}
-:root[data-theme="dark"] .kanban-column:nth-child(4n+4){--kanban-tint:#3b272a;--kanban-accent:#f0a0a4}
-:root[data-theme="dark"] .kanban-column:nth-child(4n+5){--kanban-tint:#25372b;--kanban-accent:#9dd3a8}
+/* Тёмный базовый оттенок колонок и пропорции для выбранного цвета */
+:root[data-theme="dark"] .kanban-column{--kanban-tint:#2a263d;--kanban-accent:#c7baf5;--kanban-tint-mix:16%;--kanban-accent-mix:46%;--kanban-accent-to:#ffffff}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .kanban-column{--kanban-tint:#292638;--kanban-accent:#c2b3f2}
-  :root:not([data-theme="light"]) .kanban-column:nth-child(4n+2){--kanban-tint:#202f3b;--kanban-accent:#91c9ef}
-  :root:not([data-theme="light"]) .kanban-column:nth-child(4n+3){--kanban-tint:#3a3023;--kanban-accent:#efc17d}
-  :root:not([data-theme="light"]) .kanban-column:nth-child(4n+4){--kanban-tint:#3b272a;--kanban-accent:#f0a0a4}
-  :root:not([data-theme="light"]) .kanban-column:nth-child(4n+5){--kanban-tint:#25372b;--kanban-accent:#9dd3a8}
+  :root:not([data-theme="light"]) .kanban-column{--kanban-tint:#2a263d;--kanban-accent:#c7baf5;--kanban-tint-mix:16%;--kanban-accent-mix:46%;--kanban-accent-to:#ffffff}
 }
 
 /* ================= 9. Тело ================= */
 
-.bdy{display:grid;gap:12px}
+/* общие классы показателей и сетки плиток (используются и в «Итогах») */
+.bdy-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bdy-tile{display:flex;flex-direction:column;gap:2px;padding:16px 18px;border-radius:20px}
+.bdy-l{min-height:17px;color:var(--mut);font-size:12px}
+.bdy-v{display:block;min-height:30px;color:var(--ink);font-size:23px;font-weight:700;line-height:30px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bdy-cap{display:flex;align-items:center;gap:6px;min-height:20px;color:var(--mut);font-size:11.5px}
+.bdy-v.good,.bdy-lost.good,.bdy-d.good{color:var(--good)}
+.bdy-v.bad,.bdy-lost.bad,.bdy-d.bad{color:var(--bad)}
+
+.bdy{display:grid;gap:14px}
 .bdy-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .bdy-top h2{margin:0}
 .bdy-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .bdy-nav{display:flex;align-items:center;gap:8px}
-.bdy-month{min-width:150px;height:30px;padding:0 14px;border-radius:10px;background:var(--fill);color:var(--ink);font-size:12.5px;font-weight:600;white-space:nowrap}
-.bdy-month:hover{background:var(--accent-soft)}
+.bdy-month{min-width:150px;height:32px;padding:0 14px;border-radius:11px;background:var(--card);color:var(--ink);font-size:12.5px;font-weight:600;white-space:nowrap}
+.bdy-month:hover{background:var(--fill)}
 .bdy-mut{color:var(--mut);font-size:12px;line-height:1.5}
-.bdy-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.bdy-tile{display:flex;flex-direction:column;gap:2px;padding:16px 18px;border-radius:20px}
-.bdy-l{min-height:17px;color:var(--mut);font-size:12px}
-.bdy-v,.bdy-big{display:block;min-height:30px;color:var(--ink);font-size:23px;font-weight:700;line-height:30px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.bdy-big{width:calc(100% + 8px);height:32px;margin:0 -4px;padding:0 4px;border:0;border-radius:8px;background:transparent;outline:none}
-.bdy-big:hover,.bdy-big:focus{background:var(--fill)}
-.bdy-cap{display:flex;align-items:center;gap:6px;min-height:20px;color:var(--mut);font-size:11.5px}
-.bdy-mini{width:62px;height:20px;padding:1px 6px;border:0;border-radius:6px;background:var(--fill);color:var(--ink);font-size:11.5px;text-align:center;outline:none}
-.bdy-mini:focus{box-shadow:inset 0 0 0 1px var(--ring)}
-.bdy-v.good,.bdy-lost.good,.bdy-d.good{color:var(--good)}
-.bdy-v.bad,.bdy-lost.bad,.bdy-d.bad{color:var(--bad)}
 
-.bdy-card{padding:16px 18px;border-radius:20px}
-.bdy-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px;min-height:26px;margin-bottom:10px}
-.bdy-head h3{margin:0;font-size:14.5px}
+/* 1. Текущий вес и цель по весу */
+.bdy-hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bdy-kpi{display:flex;align-items:center;gap:14px;min-width:0;padding:16px 18px;border-radius:20px}
+.bdy-kpi-ico{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:color-mix(in srgb,var(--ring) 17%,var(--card));color:color-mix(in srgb,var(--ring) 80%,var(--ink))}
+.bdy-kpi-b{display:grid;gap:2px;min-width:0;flex:1}
+.bdy-kpi-l{display:block;color:var(--mut);font-size:12px;font-weight:600}
+.bdy-kpi-v{display:block;color:var(--ink);font-size:26px;font-weight:700;line-height:1.25;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bdy-kpi-c{color:var(--mut);font-size:11.5px;line-height:1.4}
+.bdy-goal-row{display:flex;align-items:baseline;gap:6px;min-width:0}
+.bdy-goal-in{width:auto;flex:none;max-width:140px;height:36px;margin:0 -6px;padding:0 6px;border:1px solid transparent;border-radius:9px;background:var(--field-bg-soft);color:var(--ink);font-size:24px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;outline:none}
+.bdy-goal-in:hover{border-color:var(--field-line)}
+.bdy-goal-in:focus{border-color:var(--ring);background:var(--field-bg)}
+.bdy-goal-unit{color:var(--ink);font-size:23px;font-weight:700;letter-spacing:-.02em}
+.bdy-goal-diff.good{color:var(--good);font-weight:600}
+
+/* 2. Горизонтальный календарь активности */
+.bdy-card{padding:16px 18px;border-radius:20px;min-width:0}
+.bdy-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px;min-height:28px;margin-bottom:8px}
+.bdy-head h3{margin:0;font-size:15px}
 .bdy-hl{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;min-width:0}
 .bdy-ctl{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:12px}
 .bdy-add{height:30px;padding:0 13px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-size:12.5px;font-weight:650;white-space:nowrap}
 .bdy-add:hover{background:var(--accent-hover)}
 .bdy-ghost{height:30px;padding:0 11px;border-radius:10px;background:var(--fill);color:var(--ink);font-size:12px;font-weight:600;white-space:nowrap}
 .bdy-ghost:hover{background:var(--fill-2)}
-.bdy-ctl select{height:30px;padding:0 8px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font-size:12px}
 .bdy-x{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:none;color:var(--mut);font-size:16px;line-height:1}
 .bdy-x:hover{background:var(--fill-2);color:var(--bad)}
 
-/* Абонемент */
-.bdy-cubes{display:grid;grid-template-columns:repeat(16,minmax(0,44px));gap:8px;justify-content:start}
-.bdy-cube{position:relative;width:100%;aspect-ratio:1;padding:0;border-radius:10px;background:var(--fill);color:var(--mut);font-size:12px;font-variant-numeric:tabular-nums}
-.bdy-cube:hover{background:var(--fill-2)}
-.bdy-cube.used{background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue)}
-.bdy-cube.used::before,.bdy-cube.used::after{content:"";position:absolute;left:22%;right:22%;top:50%;height:1.5px;border-radius:1px;background:currentColor}
-.bdy-cube.used::before{transform:rotate(45deg)}
-.bdy-cube.used::after{transform:rotate(-45deg)}
-
-.bdy-row{display:grid;grid-template-columns:340px 340px minmax(0,1fr);gap:12px;align-items:stretch}
-.bdy-legend{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:11px;white-space:nowrap}
-.bdy-lg{display:inline-block;width:9px;height:9px;border-radius:3px;margin-left:6px}
-.bdy-legend .bdy-lg:first-child{margin-left:0}
-.bdy-lg.gym,.bdy-day.gym{background:var(--blue)}
-.bdy-lg.sport,.bdy-day.sport{background:var(--good)}
+.bdy-cal-card{padding-bottom:14px}
+.bdy-cal-card .bdy-head{margin-bottom:4px}
+.bdy-legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;color:var(--mut);font-size:11.5px;white-space:nowrap}
+.bdy-leg-item{display:inline-flex;align-items:center;gap:5px}
+.bdy-leg-item b{color:var(--ink);font-weight:700}
+.bdy-legend .bdy-lg{display:inline-block;width:9px;height:9px;border-radius:3px;margin:0}
+.bdy-lg.gym{background:var(--blue)}
+.bdy-lg.sport{background:var(--good)}
 .bdy-mlabel{margin:0 0 8px;font-size:12px}
-.bdy-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
-.bdy-wd{font-size:10.5px;color:var(--mut);text-align:center}
-.bdy-day{height:34px;min-width:0;padding:0;border-radius:8px;background:var(--fill);color:var(--mut);font-size:11px;font-variant-numeric:tabular-nums}
-.bdy-day:hover{background:var(--fill-2)}
-.bdy-day.gym,.bdy-day.sport{color:var(--on);font-weight:600}
-.bdy-day.today{outline:1.5px solid var(--ink);outline-offset:1px}
-.bdy-hint{margin:8px 0 0;font-size:11px;line-height:1.45}
+.bdy-strip-wrap{overflow-x:auto;overflow-y:hidden;padding:2px 2px 6px;margin:0 -2px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 22%,transparent) transparent;-webkit-overflow-scrolling:touch}
+.bdy-strip-wrap::-webkit-scrollbar{height:6px}
+.bdy-strip-wrap::-webkit-scrollbar-track{background:transparent}
+.bdy-strip-wrap::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink) 20%,transparent);border-radius:99px}
+.bdy-strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(28px,1fr);grid-template-rows:auto 30px;gap:5px 4px;min-width:100%;width:max-content}
+.bdy-snum{font-size:10.5px;color:var(--mut);text-align:center;line-height:14px;font-variant-numeric:tabular-nums}
+.bdy-snum.today{color:var(--ink);font-weight:700}
+.bdy-sday{width:100%;min-width:0;height:30px;padding:0;border-radius:8px;background:var(--fill);color:var(--mut);font-size:11px;font-weight:700;line-height:1}
+.bdy-sday:hover{box-shadow:inset 0 0 0 1.5px var(--ring)}
+.bdy-sday.gym{background:var(--blue);color:#fff}
+.bdy-sday.sport{background:var(--good);color:#fff}
+.bdy-sday.today{outline:2px solid var(--ink);outline-offset:-2px}
+.bdy-hint{margin:6px 0 0;font-size:11px;line-height:1.45}
 
-/* Замеры */
-.bdy-measure-chooser{padding:12px;margin:0 0 10px;border-radius:14px;background:var(--fill);border:1px solid var(--line);box-shadow:none}
-.bdy-measure-chooser .bdy-head{margin-bottom:2px}
-.bdy-measure-options{display:flex;flex-wrap:wrap;gap:7px 12px;margin:6px 0 8px}
-.bdy-measure-option{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-size:12px;cursor:pointer}
-.bdy-measure-option input{width:15px;height:15px;accent-color:var(--ring)}
-.bdy-measure-custom{display:flex;align-items:center;gap:7px;margin:8px 0}
-.bdy-measure-custom .bdy-in{flex:1;max-width:none;height:32px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);text-align:left}
-.bdy-measure-custom .bdy-in:focus{border-color:var(--ring)}
-.bdy-mnav{display:flex;align-items:center;gap:6px;margin-bottom:8px}
-.bdy-mdate{flex:1;min-width:0;height:28px;padding:0 8px;border:0;border-radius:8px;background:var(--fill);color:var(--ink);font-size:12px;text-align:center;outline:none}
-.bdy-mf{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;margin-bottom:10px}
-.bdy-ml{font-size:12.5px}
-.bdy-mv{display:flex;align-items:center;justify-content:flex-end;gap:6px}
-.bdy-mv .bdy-in{width:68px;height:26px;border:1px solid var(--line);border-radius:8px;background:var(--fill);font-size:12.5px}
-.bdy-mv .bdy-in:focus{border-color:var(--ring);background:var(--card)}
-.bdy-mv .bdy-d{width:34px;height:auto;line-height:1;text-align:left}
-
-/* График */
-.bdy-chart svg{display:block;width:100%;height:auto;max-width:780px;margin:0 auto}
-.bdy-gl{stroke:var(--line);stroke-width:1}
-.bdy-ax{fill:var(--mut);font-size:10.5px}
-.bdy-plan{fill:none;stroke:var(--mut);stroke-width:1.8;stroke-dasharray:4 4}
-.bdy-fact{fill:none;stroke:var(--blue);stroke-width:2.2}
-.bdy-dot{fill:var(--blue)}
-.bdy-chart-empty{display:grid;place-items:center;height:200px;color:var(--mut);font-size:12.5px;text-align:center}
-
-/* Таблица результатов */
-.bdy-scroll{overflow-x:auto}
+/* 3. Таблица замеров */
+.bdy-ctl select{height:30px;padding:0 8px;border:1px solid var(--field-line);border-radius:9px;background:var(--field-bg);color:var(--ink);font-size:12px}
+.bdy-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .bdy-tbl{width:100%;min-width:1060px;border-collapse:separate;border-spacing:0;table-layout:fixed}
 .bdy-tbl th{padding:2px 3px 8px;border-bottom:1px solid var(--line);color:var(--mut);font-size:11.5px;font-weight:600;line-height:1.25;text-align:center;vertical-align:bottom}
 .bdy-tbl th:first-child,.bdy-tbl td:first-child{position:sticky;left:0;z-index:1;background:var(--card);text-align:left}
@@ -1001,7 +1020,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .st-seg button:hover{color:var(--ink)}
 .st-seg button[aria-pressed="true"]{background:var(--ink);color:var(--on)}
 .stats-period-pick{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:var(--mut);font-size:12.5px}
-.stats-period-pick input{min-height:36px;padding:6px 10px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);font-size:12.5px;outline:none}
+.stats-period-pick input{min-height:36px;padding:6px 10px;border:1px solid var(--field-line);border-radius:11px;background:var(--field-bg);color:var(--ink);font-size:12.5px;outline:none}
 .stats-period-pick input:focus{border-color:var(--ring)}
 .st-range{color:var(--mut);font-size:12px}
 
@@ -1040,13 +1059,6 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .stats-kpi.kpi-2{--kpi-color:#8c76cf;--kpi-glow:rgba(150,125,225,.24);background:linear-gradient(135deg,rgba(155,135,230,.13),var(--card))}
 .stats-kpi.kpi-3{--kpi-color:#e18a43;--kpi-glow:rgba(240,165,90,.25);background:linear-gradient(135deg,rgba(245,180,100,.13),var(--card))}
 
-.st-chart{border-radius:20px;overflow:hidden}
-.st-chart svg{display:block;width:100%;height:auto;min-height:130px}
-.st-bar{fill:var(--blue)}
-.st-bar.e{fill:var(--fill)}
-.st-ax{fill:var(--mut);font-size:10.5px}
-.st-gl{stroke:var(--line);stroke-width:.5}
-
 .st-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
 .st-card{padding:16px 18px;border-radius:20px}
 .st-card h3{margin:0 0 10px;font-size:14.5px}
@@ -1082,7 +1094,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
   height:36px;min-width:0;padding:0 11px;outline:none;
   border:1px solid var(--line);border-radius:10px;background:var(--fill);color:var(--ink);font-size:13px;
 }
-.set-row input:focus,.set-form input:focus,.set-form select:focus{border-color:var(--ring);background:var(--card)}
+.set-row input:focus,.set-form input:focus,.set-form select:focus{border-color:var(--ring);background:var(--field-bg)}
 .set-row input{flex:1}
 .set-type{flex:none;color:var(--mut);font-size:12px}
 .set-form{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
@@ -1124,10 +1136,6 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .addb:hover{background:var(--accent-hover)}
 .weekbar>span:not(.today-date-label){flex:1 1 180px;font-size:12px;line-height:1.4}
 
-@media(max-width:1180px){
-  .bdy-row{grid-template-columns:340px minmax(0,1fr)}
-  .bdy-row>.bdy-chart{grid-column:1/-1}
-}
 @media(max-width:1050px){
   .goals-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .goals-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1136,7 +1144,6 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
   .st-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:900px){
-  .bdy-row{grid-template-columns:minmax(0,1fr)}
   .bdy-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:850px){
@@ -1163,7 +1170,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
   .hero .ring .c b{font-size:19px}
   .hero .mini{grid-column:1/-1}
   .mobile-note-capture{display:flex;gap:8px;margin:0 0 4px;padding:6px;border-radius:16px;background:var(--card)}
-  .mobile-note-capture input{flex:1;min-width:0;height:38px;padding:0 12px;outline:none;border:1px solid var(--line);border-radius:11px;background:var(--fill);color:var(--ink);font-size:13px}
+  .mobile-note-capture input{flex:1;min-width:0;height:38px;padding:0 12px;outline:none;border:1px solid var(--field-line);border-radius:11px;background:var(--field-bg);color:var(--ink);font-size:13px}
   .mobile-note-capture input:focus{border-color:var(--ring)}
   .mobile-note-add{height:38px;padding:0 14px;border-radius:11px;background:var(--accent);color:var(--accent-ink);font-size:12.5px;font-weight:650;white-space:nowrap}
 
@@ -1219,9 +1226,13 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
   .kanban-inline-form input{flex-basis:100%}
 
   .bdy-card{padding:14px}
+  .bdy-kpi{padding:13px 14px;gap:11px}
+  .bdy-kpi-ico{width:38px;height:38px;border-radius:11px}
+  .bdy-kpi-v{font-size:23px}
   .bdy-tile{padding:14px}
-  .bdy-cubes{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
   .bdy-tbl th:first-child,.bdy-tbl td:first-child{position:static}
+  .bdy-strip{grid-auto-columns:minmax(34px,1fr);gap:6px 5px}
+  .bdy-sday{height:34px}
 
   .stats-toolbar{gap:8px}
   .st-seg{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -1239,6 +1250,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
   .set-form input{flex-basis:100%}
 }
 @media(max-width:560px){
+  .bdy-hero{grid-template-columns:minmax(0,1fr)}
   .stats-ring-wrap{width:120px;height:120px}
   .stats-mini-bars{height:100px}
   .focus-period-nav{width:100%;justify-content:space-between}
@@ -2449,6 +2461,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 
       function paint(b, key) { var l = lvOf(data[key]);
         b.style.background = l ? l.c : '';
+        b.style.color = l ? fgOn(l.c) : '';
         b.textContent = l ? l.i : '' }
 
       function edit(fn) { return function() { fn();
@@ -2608,8 +2621,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 
   var BMN = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'],
     BWD = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'],
-    bodyMon = null,
-    passReset = false;
+    bodyMon = null;
   var BCOLS = [
     ['plan', 'План', 'кг', 0],
     ['fact', 'Факт', 'кг', -1],
@@ -2639,20 +2651,6 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
   function bi(type, val, label, cls) { var i = document.createElement('input');
     i.type = type;
     i.value = val == null ? '' : val; if (label) i.setAttribute('aria-label', label); if (cls) i.className = cls; return i }
-  var MFIELDS = [
-      ['neck', 'Шея'],
-      ['shoulders', 'Плечи'],
-      ['chest', 'Грудь'],
-      ['waist', 'Талия'],
-      ['belly', 'Живот'],
-      ['hips', 'Бёдра'],
-      ['biceps', 'Бицепс'],
-      ['thigh', 'Бедро'],
-      ['calf', 'Голень']
-    ],
-    measIdx = null,
-    measChooserOpen = false,
-    measChooserMode = 'new';
 
   function cmpD(a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0 }
 
@@ -2703,71 +2701,17 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
     dlCSV('rezultaty-' + iso(new Date()) + '.csv', out)
   }
 
-  function measureDefs(B) {
-    B = B || {};
-    var custom = Array.isArray(B.customMeasureFields) ? B.customMeasureFields : [];
-    return MFIELDS.concat(custom.filter(function(x) { return x && x.key && x.name }).map(function(x) { return [x.key, x.name] }));
-  }
-
-  function measureKeys(B, r) {
-    var defs = measureDefs(B),
-      keys = Array.isArray(r && r.fields) ? r.fields.slice() : MFIELDS.map(function(x) { return x[0] });
-    return defs.filter(function(x) { return keys.indexOf(x[0]) >= 0 })
-  }
-
-  function exportMeas() {
-    var B = S.body || {},
-      L = (B.meas || []).slice().sort(cmpD),
-      defs = measureDefs(B),
-      used = {};
-    L.forEach(function(r) { measureKeys(B, r).forEach(function(m) { used[m[0]] = true }) });
-    var cols = defs.filter(function(m) { return used[m[0]] }),
-      out = [
-        ['Дата'].concat(cols.map(function(m) { return m[1] + ', см' }))
-      ];
-    L.forEach(function(r) { out.push([fdm(r.date)].concat(cols.map(function(m) { return nfmt(r.v && r.v[m[0]]) }))); });
-    dlCSV('zamery-' + iso(new Date()) + '.csv', out)
-  }
-
-  function bodyChart(pts) {
-    pts = pts.filter(function(r) { return typeof r.fact === 'number' || typeof r.plan === 'number' });
-    if (pts.length < 2) return '';
-    var W = 600,
-      H = 290,
-      L = 40,
-      R = 12,
-      T = 10,
-      B = 24,
-      vals = [],
-      n = pts.length,
-      g = '',
-      i;
-    pts.forEach(function(r) {
-      ['plan', 'fact'].forEach(function(k) { if (typeof r[k] === 'number') vals.push(r[k]) }) });
-    var lo = Math.floor(Math.min.apply(null, vals) - 1),
-      hi = Math.ceil(Math.max.apply(null, vals) + 1),
-      stp = Math.max(1, Math.ceil((hi - lo) / 4));
-    hi = lo + stp * 4;
-
-    function X(i) { return L + (W - L - R) * i / (n - 1) }
-
-    function Y(v) { return T + (H - T - B) * (1 - (v - lo) / (hi - lo)) }
-    for (i = 0; i <= 4; i++) { var v = lo + (hi - lo) * i / 4;
-      g += '<line class="bdy-gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '"/><text class="bdy-ax" x="' + (L - 6) + '" y="' + (Y(v) + 3.5).toFixed(1) + '" text-anchor="end">' + nfmt(Math.round(v * 10) / 10) + '</text>' }
-    pts.forEach(function(r, i) { var d = r.date.split('-');
-      g += '<text class="bdy-ax" x="' + X(i).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle') + '">' + d[2] + '.' + d[1] + '</text>' });
-    ['plan', 'fact'].forEach(function(k) {
-      var p = [];
-      pts.forEach(function(r, i) { if (typeof r[k] === 'number') p.push(X(i).toFixed(1) + ',' + Y(r[k]).toFixed(1)) });
-      g += '<polyline class="bdy-' + k + '" points="' + p.join(' ') + '"/>';
-      if (k === 'fact') p.forEach(function(q) { var c = q.split(',');
-        g += '<circle class="bdy-dot" cx="' + c[0] + '" cy="' + c[1] + '" r="3"/>' })
-    });
-    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="План и факт веса за месяц">' + g + '</svg>'
+  function bdyIco(kind) {
+    var d = {
+      weight: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 8.5c1 .8 4 .8 6 0M12 8v3"/>',
+      target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>'
+    }[kind] || '';
+    return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'
   }
 
   function vBody() {
     var B = S.body = S.body || {};
+    /* данные прежних версий не удаляем: записи веса, история замеров тела, активность и абонемент остаются в состоянии */
     B.rows = B.rows || [];
     B.meas = B.meas || [];
     B.months = B.months || {};
@@ -2791,19 +2735,15 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
       rowsM = all.filter(function(r) { return r.date >= mS && r.date <= mE }),
       first = null,
       startM = null,
-      cur = null,
-      lastM = null;
-    all.forEach(function(r) { if (typeof r.fact === 'number') { if (first === null) first = r.fact; if (r.date < mS) startM = r.fact; if (r.date <= mE) cur = r } });
-    rowsM.forEach(function(r) { if (typeof r.fact === 'number') { if (startM === null) startM = r.fact;
-        lastM = r } });
+      last = null;
+    all.forEach(function(r) { if (typeof r.fact === 'number') { if (first === null) first = r.fact; if (r.date < mS) startM = r.fact; last = r } });
+    rowsM.forEach(function(r) { if (typeof r.fact === 'number' && startM === null) startM = r.fact });
     var base = typeof B.start === 'number' ? B.start : first,
       goal = goals.fact;
 
     function auto(date) { if (typeof goal !== 'number' || startM === null) return null; return Math.round((startM + (goal - startM) * parseInt(date.slice(8), 10) / dim) * 10) / 10 }
 
     function planOf(r) { return typeof r.plan === 'number' ? r.plan : auto(r.date) }
-    var dev = null;
-    if (lastM) { var pl = planOf(lastM); if (pl !== null) dev = r2(lastM.fact - pl) }
 
     function setGoal(k, v) { if (v === null) delete goals[k];
       else goals[k] = v;
@@ -2826,265 +2766,115 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
     var top = el('div', 'bdy-top'),
       tools = el('div', 'bdy-tools');
     top.appendChild(el('h2', '', 'Тело'));
-    if (!B.pass) tools.appendChild(btn('bdy-ghost', '+ Абонемент', function() { B.pass = { used: [] };
-      save();
-      render() }, 'Добавить блок «Абонемент»'));
     tools.appendChild(monthNav());
     top.appendChild(tools);
     f.appendChild(top);
 
-    var tl = el('div', 'bdy-tiles');
+    /* ---------- 1. Текущий вес и цель по весу ---------- */
+    var hero = el('div', 'bdy-hero');
 
-    function tile(label, v, cls, cap) { var c = el('div', 'card bdy-tile');
-      c.appendChild(el('span', 'bdy-l', label));
-      c.appendChild(el('b', 'bdy-v' + (cls ? ' ' + cls : ''), v));
-      c.appendChild(el('span', 'bdy-cap', cap));
-      tl.appendChild(c) }
-    tile('Вес сейчас', cur ? nfmt(cur.fact) + ' кг' : '—', '', cur ? 'замер ' + fdm(cur.date) : 'нет замеров');
-    var gc = el('div', 'card bdy-tile'),
-      gi = bi('text', nfmt(goal), 'Цель на месяц, кг', 'bdy-big'),
-      gcap = 'Укажите цель на месяц';
+    var wCard = el('section', 'card bdy-kpi bdy-kpi-w'),
+      wIco = el('span', 'bdy-kpi-ico'),
+      wB = el('div', 'bdy-kpi-b');
+    wCard.dataset.kpi = 'weight';
+    wIco.innerHTML = bdyIco('weight');
+    wB.appendChild(el('span', 'bdy-kpi-l', 'Текущий вес'));
+    wB.appendChild(el('b', 'bdy-kpi-v', last ? nfmt(last.fact) + ' кг' : '—'));
+    wB.appendChild(el('span', 'bdy-kpi-c', last ? 'замер ' + fdm(last.date) : 'нет замеров'));
+    wCard.appendChild(wIco);
+    wCard.appendChild(wB);
+    hero.appendChild(wCard);
+
+    var gCard = el('section', 'card bdy-kpi bdy-kpi-g'),
+      gIco = el('span', 'bdy-kpi-ico'),
+      gB = el('div', 'bdy-kpi-b');
+    gCard.dataset.kpi = 'goal';
+    gIco.innerHTML = bdyIco('target');
+    gB.appendChild(el('label', 'bdy-kpi-l', 'Цель по весу на ' + BMN[mo].toLowerCase() + ' ' + y));
+    var gRow = el('div', 'bdy-goal-row'),
+      gi = bi('text', nfmt(goal), 'Цель по весу на месяц, кг', 'bdy-goal-in');
+    gi.id = 'bdyGoal';
     gi.setAttribute('inputmode', 'decimal');
     gi.placeholder = '—';
+    gi.style.width = Math.max(56, Math.round(15.5 * nfmt(goal).length) + 24) + 'px';
     gi.addEventListener('change', function() { setGoal('fact', bnum(gi.value)) });
     gi.addEventListener('keydown', function(e) { if (e.key === 'Enter') gi.blur() });
-    if (typeof goal === 'number' && cur) { var loss = startM === null || goal <= startM;
-      gcap = (loss ? cur.fact <= goal : cur.fact >= goal) ? 'Цель достигнута' : (loss ? 'Осталось сбросить ' + nfmt(r2(cur.fact - goal)) : 'Осталось набрать ' + nfmt(r2(goal - cur.fact))) + ' кг' }
-    gc.appendChild(el('span', 'bdy-l', 'Цель в этом месяце, кг'));
-    gc.appendChild(gi);
-    gc.appendChild(el('span', 'bdy-cap', gcap));
-    tl.appendChild(gc);
-    tile('Отклонение от плана', dev === null ? '—' : (dev > 0 ? '+' : '') + nfmt(dev) + ' кг', dev > 0 ? 'bad' : dev < 0 ? 'good' : '', dev === null ? 'нужны цель и замер' : dev > 0 ? 'выше плана' : dev < 0 ? 'ниже плана' : 'точно по плану');
-    var lostAll = base !== null && cur ? r2(base - cur.fact) : null,
-      lc = el('div', 'card bdy-tile'),
-      lcap = el('span', 'bdy-cap'),
-      si = bi('text', nfmt(B.start), 'Стартовый вес, кг', 'bdy-mini');
-    si.setAttribute('inputmode', 'decimal');
-    si.placeholder = first === null ? '—' : nfmt(first);
-    si.addEventListener('change', function() { var n = bnum(si.value); if (n === null) delete B.start;
-      else B.start = n;
-      save();
-      render() });
-    si.addEventListener('keydown', function(e) { if (e.key === 'Enter') si.blur() });
-    lcap.appendChild(document.createTextNode('со старта '));
-    lcap.appendChild(si);
-    lc.appendChild(el('span', 'bdy-l', 'Потеряно всего'));
-    lc.appendChild(el('b', 'bdy-v' + (lostAll > 0 ? ' good' : lostAll < 0 ? ' bad' : ''), lostAll === null ? '—' : nfmt(lostAll) + ' кг'));
-    lc.appendChild(lcap);
-    tl.appendChild(lc);
-    f.appendChild(tl);
+    gRow.appendChild(gi);
+    gRow.appendChild(el('span', 'bdy-goal-unit', 'кг'));
+    gB.appendChild(gRow);
+    var gDiffTxt = 'Укажите цель на месяц',
+      gDiffCls = '';
+    if (typeof goal === 'number' && last) {
+      var rem = r2(goal - last.fact);
+      if (rem === 0) { gDiffTxt = 'Цель достигнута'; gDiffCls = ' good' }
+      else if (rem < 0) gDiffTxt = 'Осталось сбросить ' + nfmt(Math.abs(rem)) + ' кг';
+      else gDiffTxt = 'Осталось набрать ' + nfmt(rem) + ' кг'
+    } else if (typeof goal === 'number') gDiffTxt = 'Цель: ' + nfmt(goal) + ' кг';
+    gB.appendChild(el('span', 'bdy-kpi-c bdy-goal-diff' + gDiffCls, gDiffTxt));
+    gCard.appendChild(gIco);
+    gCard.appendChild(gB);
+    hero.appendChild(gCard);
+    f.appendChild(hero);
 
-    function passCard() {
-      var c = el('section', 'card bdy-card bdy-pass'),
-        hd = el('div', 'bdy-head'),
-        hl = el('div', 'bdy-hl'),
-        ct = el('div', 'bdy-ctl'),
-        u = B.pass.used || [],
-        n = 0,
-        i;
-      for (i = 0; i < 16; i++)
-        if (u[i]) n++;
-      hl.appendChild(el('h3', '', 'Абонемент'));
-      hl.appendChild(el('span', 'bdy-mut', n >= 16 ? 'использован полностью' : 'осталось ' + (16 - n) + ' из 16'));
-      hd.appendChild(hl);
-      ct.appendChild(btn('bdy-ghost', passReset ? 'Точно сбросить?' : 'Новый абонемент', function() { if (passReset) { B.pass = { used: [] };
-          passReset = false;
-          save();
-          render() } else { passReset = true;
-          render() } }, 'Начать новый абонемент: снять все зачёркивания'));
-      ct.appendChild(btn('bdy-ghost', 'Убрать', function() { B.pass = null;
-        passReset = false;
-        save();
-        render() }, 'Убрать блок «Абонемент»'));
-      hd.appendChild(ct);
-      c.appendChild(hd);
-      var cb = el('div', 'bdy-cubes');
-      for (i = 0; i < 16; i++)(function(i) { cb.appendChild(btn('bdy-cube' + (u[i] ? ' used' : ''), String(i + 1), function() { var a = B.pass.used || [];
-          a[i] = a[i] ? '' : today;
-          B.pass.used = a;
-          save();
-          keep(render) }, 'Тренировка ' + (i + 1) + (u[i] ? ', зачёркнута' : ''))) })(i);
-      c.appendChild(cb);
-      return c
-    }
-
-    function measCard() {
-      var c = el('section', 'card bdy-card bdy-meas'),
-        hd = el('div', 'bdy-head'),
-        ct = el('div', 'bdy-ctl'),
-        L = B.meas.slice().sort(cmpD),
-        n = L.length,
-        i = n ? (measIdx === null ? n - 1 : Math.max(0, Math.min(measIdx, n - 1))) : -1,
-        cur = i >= 0 ? L[i] : null,
-        prev = i > 0 ? L[i - 1] : null,
-        defs = measureDefs(B),
-        showAdd = measChooserOpen,
-        chooserMode = measChooserMode;
-      hd.appendChild(el('h3', '', 'Замеры'));
-      if (n) ct.appendChild(btn('bdy-ghost', 'Выгрузить', exportMeas, 'Выгрузить замеры в CSV'));
-      ct.appendChild(btn('bdy-add', '+ Замер', function() { measChooserOpen = true;
-        measChooserMode = 'new';
-        render() }, 'Добавить замер'));
-      hd.appendChild(ct);
-      c.appendChild(hd);
-
-      if (showAdd) {
-        var chooser = el('div', 'bdy-measure-chooser card'),
-          title = el('div', 'bdy-head');
-        title.appendChild(el('b', '', 'Что будем измерять?'));
-        chooser.appendChild(title);
-        var selected = Array.isArray(B.measureSelection) ? B.measureSelection.slice() : MFIELDS.map(function(x) { return x[0] }),
-          checks = el('div', 'bdy-measure-options');
-        defs.forEach(function(m) {
-          var lab = el('label', 'bdy-measure-option'),
-            cb = el('input');
-          cb.type = 'checkbox';
-          cb.checked = selected.indexOf(m[0]) >= 0;
-          cb.addEventListener('change', function() { if (cb.checked) { if (selected.indexOf(m[0]) < 0) selected.push(m[0]) } else selected = selected.filter(function(k) { return k !== m[0] });
-            B.measureSelection = selected.slice();
-            save() });
-          lab.appendChild(cb);
-          lab.appendChild(document.createTextNode(m[1]));
-          checks.appendChild(lab)
-        });
-        chooser.appendChild(checks);
-        var customRow = el('div', 'bdy-measure-custom'),
-          customInput = bi('text', '', 'Своя часть тела', 'bdy-in');
-        customInput.placeholder = 'Добавить свой замер';
-        customInput.maxLength = 32;
-        var addCustom = btn('bdy-ghost', 'Добавить', function() {
-          var name = customInput.value.trim();
-          if (!name) return;
-          var key = 'custom_' + name.toLowerCase().replace(/[^a-zа-яё0-9]+/gi, '_') + '_' + Date.now().toString(36);
-          B.customMeasureFields = B.customMeasureFields || [];
-          B.customMeasureFields.push({ key: key, name: name });
-          if (selected.indexOf(key) < 0) selected.push(key);
-          B.measureSelection = selected.slice();
-          measChooserOpen = true;
-          save();
-          render();
-        });
-        customInput.addEventListener('keydown', function(e) { if (e.key === 'Enter') addCustom.click() });
-        customRow.appendChild(customInput);
-        customRow.appendChild(addCustom);
-        chooser.appendChild(customRow);
-        var actions = el('div', 'bdy-ctl');
-        actions.appendChild(btn('bdy-add', chooserMode === 'edit' ? 'Сохранить выбор' : 'Создать замер', function() {
-          if (!selected.length) { alert('Выберите хотя бы один параметр для замера.'); return }
-          B.measureSelection = selected.slice();
-          if (chooserMode === 'new') { B.meas.push({ id: uid(), date: today, v: {}, fields: selected.slice() });
-            measIdx = null }
-          measChooserOpen = false;
-          save();
-          render();
-        }));
-        actions.appendChild(btn('bdy-ghost', 'Отмена', function() { measChooserOpen = false;
-          render() }));
-        chooser.appendChild(actions);
-        c.appendChild(chooser);
-      }
-      if (!cur) { c.appendChild(el('p', 'bdy-mut', 'Нажмите «+ Замер», выберите части тела и внесите размеры в сантиметрах. Выбор сохранится для следующих замеров; его можно изменить или дополнить.')); return c }
-      var nv = el('div', 'bdy-mnav'),
-        a1 = btn('arr', '‹', function() { measIdx = i - 1;
-          render() }, 'Более ранний замер'),
-        a2 = btn('arr', '›', function() { measIdx = i + 1;
-          render() }, 'Более поздний замер'),
-        di = bi('date', cur.date, 'Дата замера', 'bdy-mdate');
-      a1.disabled = i === 0;
-      a2.disabled = i === n - 1;
-      di.addEventListener('change', function() { cur.date = di.value || today;
-        save();
-        measIdx = B.meas.slice().sort(cmpD).indexOf(cur);
-        render() });
-      nv.appendChild(a1);
-      nv.appendChild(di);
-      nv.appendChild(a2);
-      nv.appendChild(btn('bdy-x', '×', function() { B.meas = B.meas.filter(function(z) { return z !== cur });
-        measIdx = null;
-        save();
-        render() }, 'Удалить замер от ' + fdm(cur.date)));
-      c.appendChild(nv);
-      c.appendChild(el('div', 'bdy-mut bdy-mlabel', 'Размеры, см · замер ' + (i + 1) + ' из ' + n));
-      var gr = el('div', 'bdy-mf');
-      measureKeys(B, cur).forEach(function(m) {
-        var k = m[0],
-          w = el('div', 'bdy-mv'),
-          inp0 = bi('text', nfmt(cur.v[k]), m[1] + ', см', 'bdy-in'),
-          dl = el('span', 'bdy-d');
-        inp0.setAttribute('inputmode', 'decimal');
-        inp0.addEventListener('change', function() { var t = inp0.value.trim(); if (!t) delete cur.v[k];
-          else { var x = bnum(t); if (x === null) { inp0.value = nfmt(cur.v[k]); return } cur.v[k] = x } save();
-          render() });
-        inp0.addEventListener('keydown', function(e) { if (e.key === 'Enter') inp0.blur() });
-        if (prev && prev.v && typeof prev.v[k] === 'number' && typeof cur.v[k] === 'number') { var d = r2(cur.v[k] - prev.v[k]); if (d !== 0) dl.textContent = (d > 0 ? '+' : '−') + nfmt(Math.abs(d)) }
-        w.appendChild(inp0);
-        w.appendChild(dl);
-        gr.appendChild(el('span', 'bdy-ml', m[1]));
-        gr.appendChild(w)
-      });
-      var edit = btn('bdy-ghost', 'Изменить набор для следующих замеров', function() { measChooserOpen = true;
-        measChooserMode = 'edit';
-        render() }, 'Изменить сохранённый набор параметров для следующих замеров');
-      c.appendChild(gr);
-      c.appendChild(edit);
-      return c
-    }
-
+    /* ---------- 2. Горизонтальный календарь активности ---------- */
     function calCard() {
-      var c = el('section', 'card bdy-card'),
-        hd = el('div', 'bdy-head'),
-        g = 0,
+      var g = 0,
         o = 0,
         d;
       for (d = 1; d <= dim; d++) { var v = B.train[key + '-' + p2(d)]; if (v === 'gym') g++;
         else if (v === 'sport') o++ }
+      var c = el('section', 'card bdy-card bdy-cal-card'),
+        hd = el('div', 'bdy-head'),
+        lg = el('div', 'bdy-legend');
       hd.appendChild(el('h3', '', 'Календарь активности'));
-      var lg = el('div', 'bdy-legend');
-      lg.innerHTML = '<i class="bdy-lg gym"></i>Зал ' + g + '<i class="bdy-lg sport"></i>Другое ' + o;
+      var lgGym = el('span', 'bdy-leg-item'),
+        lgSport = el('span', 'bdy-leg-item');
+      function legHtml() { lgGym.innerHTML = '<i class="bdy-lg gym"></i>Зал <b>' + g + '</b>';
+        lgSport.innerHTML = '<i class="bdy-lg sport"></i>Другое <b>' + o + '</b>' }
+      legHtml();
+      lg.appendChild(lgGym);
+      lg.appendChild(lgSport);
       hd.appendChild(lg);
       c.appendChild(hd);
       c.appendChild(el('div', 'bdy-mut bdy-mlabel', BMN[mo] + ' ' + y));
-      var gr = el('div', 'bdy-cal');
-      ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].forEach(function(w) { gr.appendChild(el('span', 'bdy-wd', w)) });
-      for (d = (new Date(y, mo, 1).getDay() + 6) % 7; d > 0; d--) gr.appendChild(el('span'));
+      var wrap = el('div', 'bdy-strip-wrap'),
+        grid = el('div', 'bdy-strip');
       for (d = 1; d <= dim; d++)(function(d) {
         var k = key + '-' + p2(d),
           v = B.train[k];
-        var b = btn('bdy-day' + (v ? ' ' + v : '') + (k === today ? ' today' : ''), String(d), function() { var c0 = B.train[k]; if (!c0) B.train[k] = 'gym';
-          else if (c0 === 'gym') B.train[k] = 'sport';
+        grid.appendChild(el('span', 'bdy-snum' + (k === today ? ' today' : ''), String(d)));
+        var lbl = d + ' ' + MG[mo] + (v === 'gym' ? ', зал' : v === 'sport' ? ', другое занятие' : ', без отметки');
+        var b = btn('bdy-sday' + (v ? ' ' + v : '') + (k === today ? ' today' : ''), '', function() {
+          var c0 = B.train[k],
+            nv;
+          if (!c0) { nv = 'gym'; g++ }
+          else if (c0 === 'gym') { nv = 'sport'; g--; o++ }
+          else { nv = ''; o-- }
+          if (nv) B.train[k] = nv;
           else delete B.train[k];
           save();
-          keep(render) }, d + ' ' + MG[mo] + (v === 'gym' ? ', зал' : v === 'sport' ? ', другое занятие' : ''));
-        gr.appendChild(b)
+          b.className = 'bdy-sday' + (nv ? ' ' + nv : '') + (k === today ? ' today' : '');
+          b.setAttribute('aria-pressed', nv ? 'true' : 'false');
+          b.setAttribute('aria-label', d + ' ' + MG[mo] + (nv === 'gym' ? ', зал' : nv === 'sport' ? ', другое занятие' : ', без отметки'));
+          legHtml()
+        }, lbl);
+        b.setAttribute('aria-pressed', v ? 'true' : 'false');
+        grid.appendChild(b)
       })(d);
-      c.appendChild(gr);
+      wrap.appendChild(grid);
+      c.appendChild(wrap);
       c.appendChild(el('p', 'bdy-mut bdy-hint', 'Нажмите на день: зал, ещё раз: другое занятие, ещё раз: снять отметку.'));
       return c
     }
-    if (B.pass) f.appendChild(passCard());
-    var chs = bodyChart(rowsM.map(function(r) { return { date: r.date, plan: planOf(r), fact: r.fact } })),
-      cc = el('section', 'card bdy-card bdy-chart'),
-      h0 = el('div', 'bdy-head');
-    h0.appendChild(el('h3', '', 'План и факт'));
-    if (chs) { var lg2 = el('div', 'bdy-legend');
-      lg2.innerHTML = '<span>— — План</span><span style="color:var(--blue)">● Факт</span>';
-      h0.appendChild(lg2);
-      cc.appendChild(h0); var cw = el('div');
-      cw.innerHTML = chs;
-      cc.appendChild(cw) } else { cc.appendChild(h0);
-      cc.appendChild(el('div', 'bdy-chart-empty', 'График появится, когда в месяце будет минимум два замера веса.')) }
-    var rw = el('div', 'bdy-row');
-    rw.appendChild(calCard());
-    rw.appendChild(measCard());
-    rw.appendChild(cc);
-    f.appendChild(rw);
+    f.appendChild(calCard());
 
-    var tc = el('section', 'card bdy-card'),
+    /* ---------- 3. Таблица замеров ---------- */
+    var tc = el('section', 'card bdy-card bdy-results'),
       hd = el('div', 'bdy-head'),
       ctl = el('div', 'bdy-ctl'),
       ws = document.createElement('select');
     var hl = el('div', 'bdy-hl');
-    hl.appendChild(el('h3', '', 'Результаты'));
+    hl.appendChild(el('h3', '', 'Таблица замеров'));
     hl.appendChild(monthNav());
     hd.appendChild(hl);
     ws.setAttribute('aria-label', 'День замеров');
@@ -3938,9 +3728,10 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
         bar = el('div', 'kanban-column-head');
       section.dataset.columnId = String(col.id);
       if (/^#[0-9a-f]{6}$/i.test(col.color || '')) {
-        /* Тон и цвет текста выводятся из выбранного цвета с учётом темы: текст остаётся читаемым */
-        section.style.setProperty('--kanban-accent', 'color-mix(in srgb, ' + col.color + ' 35%, var(--ink))');
-        section.style.setProperty('--kanban-tint', 'color-mix(in srgb, ' + col.color + ' 34%, var(--card))')
+        /* Тон и цвет текста выводятся из выбранного цвета; пропорции смешивания зависят от темы (см. CSS) */
+        section.style.setProperty('--kanban-pick', col.color);
+        section.style.setProperty('--kanban-accent', 'color-mix(in srgb, var(--kanban-pick) var(--kanban-accent-mix, 30%), var(--kanban-accent-to, var(--ink)))');
+        section.style.setProperty('--kanban-tint', 'color-mix(in srgb, var(--kanban-pick) var(--kanban-tint-mix, 24%), var(--card))')
       }
       section.addEventListener('dragover', function(e) { if (!draggedItem) return;
         e.preventDefault(); if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
@@ -4129,37 +3920,6 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
       d = 0;
     hs.forEach(function(h) { if (h.name && h.name.trim()) { t++; if (a.indexOf(h.id) > -1) d++ } });
     return { t: t, d: d }
-  }
-
-  function statsChart(per) {
-    var n = per.length;
-    if (!n) return '';
-    var step = n <= 62 ? 1 : n <= 400 ? 7 : 30,
-      b = [],
-      i;
-    for (i = 0; i < n; i += step) { var sl = per.slice(i, i + step),
-        d = 0,
-        t = 0;
-      sl.forEach(function(x) { d += x.d;
-        t += x.t });
-      b.push({ k: sl[0].k, d: d, t: t }) }
-    var W = 900,
-      H = 170,
-      L = 44,
-      R = 8,
-      T = 8,
-      Bt = 22,
-      m = b.length,
-      bw = (W - L - R) / m,
-      g = '';
-    [0, 50, 100].forEach(function(v) { var y = T + (H - T - Bt) * (1 - v / 100);
-      g += '<line class="st-gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '"/><text class="st-ax" x="' + (L - 6) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end">' + v + '%</text>' });
-    b.forEach(function(x, i) { var pr = x.t ? x.d / x.t : 0,
-        h = Math.max(1.5, (H - T - Bt) * pr);
-      g += '<rect class="st-bar' + (x.t ? '' : ' e') + '" x="' + (L + i * bw + bw * .15).toFixed(1) + '" y="' + (H - Bt - h).toFixed(1) + '" width="' + (bw * .7).toFixed(1) + '" height="' + h.toFixed(1) + '" rx="2"/>' });
-    [0, m - 1].forEach(function(i, j) { if (j && i === 0) return; var d = b[i].k.split('-');
-      g += '<text class="st-ax" x="' + (j ? W - R : L) + '" y="' + (H - 6) + '" text-anchor="' + (j ? 'end' : 'start') + '">' + d[2] + '.' + d[1] + '</text>' });
-    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Динамика выполнения по дням">' + g + '</svg>'
   }
 
   function vGoals() {
@@ -4448,22 +4208,6 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
       c.appendChild(el('span', 'bdy-cap', x[1].t ? x[1].d + ' из ' + x[1].t : 'нет данных'));
       tl.appendChild(c) });
     f.appendChild(tl);
-    var act = per.filter(function(x) { return x.d > 0 }).length,
-      best = null;
-    per.forEach(function(x) { if (x.d > 0 && (!best || x.d > best.d)) best = x });
-    var cc = el('section', 'card bdy-card st-chart'),
-      h0 = el('div', 'bdy-head'),
-      lg = el('div', 'bdy-legend');
-    h0.appendChild(el('h3', '', 'Динамика выполнения'));
-    lg.textContent = 'активных дней: ' + act + (best ? ' · лучший день: ' + fdm(best.k).slice(0, 5) + ' (' + best.d + ')' : '');
-    h0.appendChild(lg);
-    cc.appendChild(h0);
-    var cw = el('div');
-    cw.innerHTML = statsChart(per) || '';
-    if (!days.length) cw.textContent = 'В выбранном диапазоне ещё нет дней.';
-    cc.appendChild(cw);
-    f.appendChild(cc);
-
     function kv(card, label, val, cls) { var r = el('div', 'st-kv');
       r.appendChild(el('span', '', label));
       r.appendChild(el('b', cls || '', val));
