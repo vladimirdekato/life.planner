@@ -2278,69 +2278,222 @@ body.tr-dragging .tr-card{cursor:grabbing}
 }
 
 /* ================= Сегодня: «Регулярные дела» как на макете ================= */
-.recurring-card .rec-head{flex-wrap:nowrap;align-items:center;gap:8px;margin-bottom:12px}
-.rec-head-title{flex:1;min-width:0;font-size:15px;font-weight:750;letter-spacing:-.01em;color:var(--ink);line-height:1.25}
+.recurring-card{min-height:522px}
+.recurring-card .rec-head{flex-wrap:nowrap;align-items:center;gap:10px;margin-bottom:12px}
+.rec-head-title{flex:1;min-width:0;font-size:17px;font-weight:750;letter-spacing:-.02em;color:var(--ink);line-height:1.2}
 .rec-head-tools{display:flex;align-items:center;gap:10px;flex:none}
-.recurring-count{font-size:11px;font-weight:600;color:var(--mut);white-space:nowrap}
-.recurring-add{width:34px;height:34px;padding:0;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:23px;font-weight:400;line-height:1;display:grid;place-items:center;box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 24%,transparent)}
+.recurring-count{font-size:12px;font-weight:600;color:var(--mut);white-space:nowrap}
+.recurring-add{width:34px;height:34px;padding:0;border-radius:11px;background:var(--accent);color:var(--accent-ink);font-size:22px;font-weight:300;line-height:1;display:grid;place-items:center;transition:background .15s ease,transform .1s ease}
 .recurring-add:hover{background:var(--accent-hover)}
+.recurring-add:active{transform:scale(.96)}
 .recurring-controls{display:none}
 .recurring-form{margin:0 0 12px}
-.rec-cal{padding:0 0 12px;margin:0 0 12px;border-bottom:1px solid var(--line-soft)}
-.rec-cal-top{min-height:24px;margin-bottom:4px}
-.rec-cal-month{font-size:12px;font-weight:750;letter-spacing:.06em;color:var(--ink)}
+.rec-cal{padding:0 0 12px;margin:0 0 12px;border-bottom:1px solid var(--line)}
+.rec-cal-top{min-height:26px;margin-bottom:6px}
+.rec-cal-month{font-size:13px;font-weight:750;letter-spacing:.035em;color:var(--ink)}
 .rec-cal-nav{gap:2px}
-.rec-cal-arr{width:24px;height:24px;border-radius:7px;background:transparent;color:var(--mut);font-size:17px}
-.rec-cal-arr:hover{background:var(--fill);color:var(--ink)}
-.rec-cal-dows,.rec-cal-grid{gap:1px 2px}
-.rec-cal-dows{margin-bottom:2px}
-.rec-cal-dows span{font-size:10px;font-weight:600;color:var(--mut);line-height:16px}
-.rec-cal-day{height:33px;border-radius:9px;gap:1px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.rec-cal-arr{width:26px;height:26px;border-radius:8px;background:transparent;color:var(--accent);font-size:19px}
+.rec-cal-arr:hover{background:var(--fill);color:var(--accent)}
+.rec-cal-dows,.rec-cal-grid{gap:2px 0}
+.rec-cal-dows{margin-bottom:0}
+.rec-cal-dows span{font-size:11px;font-weight:600;color:var(--mut);line-height:22px}
+.rec-cal-day{width:48px;height:31px;margin:0 auto;padding:0;border-radius:11px;gap:2px;font-size:13px;font-weight:650;color:var(--ink)}
 .rec-cal-day:hover{background:var(--fill)}
-.rec-cal-day.today:not(.sel){box-shadow:inset 0 0 0 1.5px var(--ring)}
+.rec-cal-day.today:not(.sel){background:var(--card);box-shadow:inset 0 0 0 1.6px color-mix(in srgb,var(--accent) 82%,transparent)}
 .rec-cal-day.sel{background:var(--accent);color:var(--accent-ink);font-weight:750}
 .rec-cal-day.sel:hover{background:var(--accent-hover)}
-.rec-cal-dots{height:4px;gap:2px}
-.rec-cal-dots i{width:3.5px;height:3.5px;background:var(--ring)}
+.rec-cal-dots{height:4px;gap:3px}
+.rec-cal-dots i{width:4px;height:4px;background:var(--ring)}
 .rec-cal-day.sel .rec-cal-dots i{background:var(--accent-ink)}
-.rec-cal-b{height:33px}
-.rec-agenda{display:grid;gap:8px}
+.rec-cal-b{height:31px}
+.rec-agenda{display:grid;gap:10px}
 .rec-list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:22px}
-.rec-list-title{font-size:13px;font-weight:750;letter-spacing:-.01em;color:var(--ink);line-height:1.25}
-.rec-caret{flex:none;display:grid;place-items:center;color:var(--mut)}
-.rec-day-items,.rec-list{display:grid;gap:6px;min-width:0;align-content:start}
+.rec-list-title{font-size:14px;font-weight:750;letter-spacing:-.015em;color:var(--ink);line-height:1.25}
+.rec-caret{flex:none;display:grid;place-items:center;color:var(--ink);opacity:.9}
+.rec-day-items,.rec-list{display:grid;gap:9px;min-width:0;align-content:start}
 .rec-list-wrap{position:relative;min-width:0}
 .rec-list{max-height:120px;overflow-y:auto;overscroll-behavior:contain;padding-right:0;scrollbar-width:none;-ms-overflow-style:none}
 .rec-list::-webkit-scrollbar{display:none;width:0;height:0}
-.rec-list-wrap.has-overflow .rec-list{padding-right:10px}
-.rec-sbar{display:none;position:absolute;top:0;right:0;bottom:0;width:6px;border-radius:99px;background:var(--fill);cursor:pointer;touch-action:none}
+.rec-list-wrap.has-overflow .rec-list{padding-right:11px}
+.rec-sbar{display:none;position:absolute;top:0;right:0;bottom:0;width:5px;border-radius:99px;background:var(--fill);cursor:pointer;touch-action:none;opacity:0;transition:opacity .15s ease}
 .rec-list-wrap.has-overflow .rec-sbar{display:block}
-.rec-sthumb{position:absolute;left:0;right:0;top:0;height:0;border-radius:99px;background:color-mix(in srgb,var(--accent) 46%,transparent);cursor:grab;transition:background .12s ease}
-.rec-sbar:hover .rec-sthumb,body.rec-scrubbing .rec-sthumb{background:color-mix(in srgb,var(--accent) 72%,transparent);cursor:grabbing}
+.rec-list-wrap.has-overflow:hover .rec-sbar,.rec-list-wrap.has-overflow.is-scrolling .rec-sbar{opacity:1}
+.rec-sthumb{position:absolute;left:0;right:0;top:0;height:0;border-radius:99px;background:color-mix(in srgb,var(--accent) 42%,transparent);cursor:grab;transition:background .12s ease}
+.rec-sbar:hover .rec-sthumb,body.rec-scrubbing .rec-sthumb{background:color-mix(in srgb,var(--accent) 68%,transparent);cursor:grabbing}
 .rec-day-empty{margin:2px 0 0}
-.recurring-row{display:flex;align-items:center;gap:8px;min-width:0;padding:0;border-radius:0;background:none}
+.recurring-row{display:flex;align-items:center;gap:10px;min-width:0;padding:0;border-radius:0;background:none}
 .recurring-row:hover{background:none}
-.recurring-check.hb{flex:none;width:17px;height:17px;padding:0;margin-left:1px;border-radius:5px;border:1.5px solid var(--line-2);background:var(--card);color:var(--accent-ink);font-size:11px;font-weight:800;line-height:1;display:grid;place-items:center;box-shadow:none}
+.recurring-check.hb{flex:none;width:18px;height:18px;padding:0;margin-left:0;border-radius:5px;border:1.5px solid var(--line-2);background:var(--card);color:var(--accent-ink);font-size:11px;font-weight:800;line-height:1;display:grid;place-items:center;box-shadow:none}
 .recurring-check.hb::before{content:none}
 .recurring-check.hb:hover{border-color:var(--ring)}
 .recurring-check.hb[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.recurring-pill{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:36px;padding:6px 10px 6px 12px;border-radius:10px;background:var(--fill);transition:background .15s ease}
+.recurring-pill{flex:1;min-width:0;height:34px;display:flex;align-items:center;gap:8px;padding:0 10px 0 12px;border-radius:10px;background:var(--fill);transition:background .15s ease}
 .recurring-row:hover .recurring-pill{background:var(--fill-2)}
 .recurring-row.done .recurring-pill{background:color-mix(in srgb,var(--fill) 55%,var(--card))}
-.recurring-dot{flex:none;width:10px;height:10px;border-radius:50%}
-.recurring-name{flex:1;min-width:0;font-size:12.5px;font-weight:650;line-height:1.3;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recurring-name{flex:1;min-width:0;font-size:13px;font-weight:650;line-height:1.25;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .recurring-row.done .recurring-name{color:var(--mut);text-decoration:line-through}
 .recurring-time{flex:none;margin-left:auto;font-size:11.5px;font-weight:500;line-height:1.3;color:var(--mut);font-variant-numeric:tabular-nums}
 .recurring-row.done .recurring-time{text-decoration:line-through}
 .recurring-row .recurring-remove.x{flex:none;width:0;height:22px;padding:0;margin-left:0;border-radius:7px;opacity:0;overflow:hidden;font-size:14px;line-height:1;color:var(--mut);background:none;transition:width .12s ease,opacity .12s ease,margin .12s ease}
-.recurring-row:hover .recurring-remove.x,.recurring-row .recurring-remove.x:focus-visible{width:22px;margin-left:2px;opacity:.75}
+.recurring-row:hover .recurring-remove.x,.recurring-row .recurring-remove.x:focus-visible{width:22px;margin-left:2px;opacity:.7}
 .recurring-row .recurring-remove.x:hover{opacity:1;background:var(--fill-2);color:var(--bad)}
 @media(max-width:760px){
-  .rec-cal-day{height:34px}
-  .rec-cal-b{height:34px}
+  .recurring-card{min-height:0}
+  .rec-cal-day{width:44px;height:31px}
+  .rec-cal-b{height:31px}
   .recurring-row .recurring-check.hb{width:19px;height:19px}
-  .recurring-pill{min-height:38px}
+  .recurring-pill{height:36px}
   .rec-list{max-height:126px}
+}
+
+/* ================= Итоги: аналитический дашборд ================= */
+.st-nav-btn{width:32px;height:32px;flex:none;border:0;border-radius:9px;background:var(--card);color:var(--ink);font-size:18px;line-height:1;display:grid;place-items:center;padding:0}
+.st-nav-btn:hover:not(:disabled){background:var(--fill)}
+.st-nav-btn:disabled{opacity:.35;cursor:default}
+.st-muted{margin:0;font-size:12px;color:var(--mut)}
+
+.st-overview{display:grid;grid-template-columns:minmax(200px,250px) minmax(0,1.6fr) minmax(190px,240px);align-items:stretch;margin:0 0 14px;padding:22px 24px;border-radius:22px;border:1px solid var(--line-soft);background:linear-gradient(120deg,color-mix(in srgb,var(--card) 92%,#d9f3e8) 0%,var(--card) 46%,color-mix(in srgb,var(--card) 94%,#e7e3fa) 100%)}
+.st-ov-col{min-width:0;padding:0 22px}
+.st-ov-left{padding-left:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.st-ov-mid{padding:0 22px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.st-ov-right{padding-right:0;border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.st-ov-title{font-size:13px;font-weight:700;letter-spacing:-.01em;color:var(--ink);line-height:1.25}
+.st-ring{width:146px;height:146px;margin:2px auto 0}
+.st-ring b{font-size:31px}
+.st-ring span{font-size:12px}
+.st-ov-cap{font-size:11.5px;line-height:1.4;color:var(--mut)}
+.st-ov-mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin-top:2px}
+.st-ov-m{background:var(--fill);border-radius:12px;padding:8px 6px;display:grid;gap:1px;min-width:0}
+.st-ov-m b{font-size:16px;font-weight:750;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums}
+.st-ov-m span{font-size:10.5px;line-height:1.25;color:var(--mut)}
+.st-cmp{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:2px 4px;width:100%;padding:6px 9px;border-radius:10px;background:var(--fill);color:var(--mut);font-size:10.5px;line-height:1.35}
+.st-cmp b{font-size:11px;font-weight:750;white-space:nowrap}
+.st-cmp.good{background:color-mix(in srgb,var(--good) 12%,var(--card));color:var(--good)}
+.st-cmp.bad{background:color-mix(in srgb,var(--bad) 11%,var(--card));color:var(--bad)}
+.st-days-chart{display:flex;align-items:flex-end;gap:3px;height:134px;padding:6px 0 0;border-bottom:1px solid var(--line);min-width:0}
+.st-day{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;gap:4px}
+.st-day-bar{flex:1;width:100%;min-height:0;display:flex;align-items:flex-end;justify-content:center}
+.st-day-fill{display:block;width:min(100%,16px);min-height:3px;border-radius:5px 5px 3px 3px;background:linear-gradient(180deg,#68dfab,#1fb89b)}
+.st-day-fill.empty{background:color-mix(in srgb,var(--mut) 20%,transparent);border-radius:3px}
+.st-day-l{height:10px;font-size:9.5px;line-height:1;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.st-days-note{margin:0;font-size:10.5px;line-height:1.35;color:var(--mut)}
+.st-ov-ico{flex:none;width:38px;height:38px;border-radius:11px;background:color-mix(in srgb,var(--ring) 16%,var(--card));color:var(--accent);display:grid;place-items:center}
+.st-ov-days{font-size:14px;font-weight:750;line-height:1.3;letter-spacing:-.01em;color:var(--ink)}
+.st-sum{width:100%;margin-top:2px;padding-top:10px;border-top:1px solid var(--line-soft)}
+.st-sum-l{display:block;margin-bottom:4px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.st-sum p{margin:0;font-size:11px;line-height:1.45;color:var(--mut)}
+
+.st-metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.st-metric{display:flex;align-items:center;gap:10px;min-height:84px;padding:13px 14px;border-radius:18px;border:1px solid transparent}
+.st-metric.kpi-0{--kpi-color:#25a66e;--kpi-glow:rgba(56,201,133,.22);background:linear-gradient(135deg,rgba(95,215,155,.13),var(--card))}
+.st-metric.kpi-1{--kpi-color:#229dcc;--kpi-glow:rgba(55,180,225,.22);background:linear-gradient(135deg,rgba(80,190,230,.13),var(--card))}
+.st-metric.kpi-2{--kpi-color:#8c76cf;--kpi-glow:rgba(150,125,225,.22);background:linear-gradient(135deg,rgba(155,135,230,.13),var(--card))}
+.st-metric.kpi-3{--kpi-color:#e18a43;--kpi-glow:rgba(240,165,90,.22);background:linear-gradient(135deg,rgba(245,180,100,.13),var(--card))}
+.st-metric.kpi-4{--kpi-color:#1f9f95;--kpi-glow:rgba(50,190,175,.2);background:linear-gradient(135deg,rgba(75,205,192,.13),var(--card))}
+.st-metric.kpi-5{--kpi-color:#c65f8a;--kpi-glow:rgba(220,120,165,.2);background:linear-gradient(135deg,rgba(230,140,180,.13),var(--card))}
+.st-m-ico{flex:none;width:36px;height:36px;border-radius:11px;background:color-mix(in srgb,var(--kpi-color) 16%,var(--card));color:var(--kpi-color);display:grid;place-items:center}
+.st-m-body{min-width:0;display:grid;gap:2px;flex:1}
+.st-m-l{font-size:12px;font-weight:650;line-height:1.25;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-m-v{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 5px;min-width:0}
+.st-m-v b{font-size:24px;font-weight:750;line-height:1.1;letter-spacing:-.02em;color:var(--kpi-color);font-variant-numeric:tabular-nums}
+.st-m-v span{font-size:11px;font-weight:550;line-height:1.25;color:var(--mut);overflow-wrap:anywhere}
+
+.st-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch;margin-bottom:14px}
+.st-card{padding:17px 19px;border-radius:20px;min-width:0}
+.st-card h3,.st-bottom h3,.st-conclusion h3{margin:0 0 10px;font-size:15px;font-weight:750;letter-spacing:-.01em;color:var(--ink)}
+.st-kv{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:12.5px;min-width:0}
+.st-kv:last-of-type{border-bottom:0}
+.st-kv-ico{flex:none;width:18px;height:18px;display:grid;place-items:center;color:var(--mut)}
+.st-kv-l{flex:1;min-width:0;color:var(--ink);font-weight:500;line-height:1.3}
+.st-kv-v{flex:none;max-width:62%;text-align:right;font-weight:650;color:var(--ink);line-height:1.3;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.st-kv-v.good{color:var(--good)}
+.st-kv-v.bad{color:var(--bad)}
+.st-proj-list{display:grid;gap:6px;margin-top:8px;padding-top:9px;border-top:1px solid var(--line-soft);max-height:142px;overflow-y:auto;scrollbar-width:thin}
+.st-proj{display:flex;align-items:center;gap:7px;min-width:0;font-size:11.5px;line-height:1.35}
+.st-proj-dot{flex:none;width:8px;height:8px;border-radius:50%}
+.st-proj-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:550;color:var(--ink)}
+.st-proj-val{flex:none;color:var(--mut);font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.st-bottom{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0;margin:0 0 14px;padding:20px 22px;border-radius:20px}
+.st-week-panel{min-width:0;padding-right:24px}
+.st-ach-panel{min-width:0;padding-left:24px;border-left:1px solid var(--line)}
+.st-week-chart{display:flex;gap:10px;min-width:0}
+.st-week-y{flex:none;display:flex;flex-direction:column;justify-content:space-between;height:143px;padding:0 0 19px;font-size:10px;line-height:1;color:var(--mut);text-align:right}
+.st-week-scroll{flex:1;min-width:0;overflow-x:auto;padding:1px 0 4px;scrollbar-width:thin}
+.st-weeks{display:grid;grid-template-columns:repeat(var(--wc,1),minmax(52px,1fr));gap:10px;min-width:100%;align-items:end}
+.st-wk{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;max-width:120px;justify-self:center;min-width:0;padding:0;border:0;background:none;color:inherit}
+.st-wk-track{position:relative;width:100%;height:124px;border-radius:11px;background:color-mix(in srgb,var(--ring) 11%,var(--card));transition:box-shadow .15s ease}
+.st-wk:hover .st-wk-track{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ring) 60%,transparent)}
+.st-wk.is-sel .st-wk-track{box-shadow:inset 0 0 0 1.6px var(--ring)}
+.st-wk-fill{position:absolute;left:0;right:0;bottom:0;border-radius:10px;background:linear-gradient(180deg,#6fe0ae,#21b89a);transition:height .2s ease}
+.st-wk-val{position:absolute;left:0;right:0;text-align:center;font-size:11.5px;font-weight:700;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.st-wk-l{font-size:10.5px;font-weight:550;line-height:1.2;color:var(--mut);white-space:nowrap}
+.st-week-detail{display:grid;gap:7px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line-soft)}
+.st-week-detail b{font-size:12.5px;font-weight:700;color:var(--ink)}
+.st-wd-meta{display:flex;flex-wrap:wrap;gap:6px}
+.st-wd-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:8px;background:var(--fill);font-size:10.5px;color:var(--mut);line-height:1.3}
+.st-wd-chip b{font-size:10.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.st-ach{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.st-ach-item{display:flex;align-items:flex-start;gap:9px;font-size:12.5px;line-height:1.4;color:var(--ink)}
+.st-ach-ico{flex:none;display:grid;place-items:center;margin-top:1px;color:var(--good)}
+.st-ach-item:not(.done) .st-ach-ico{color:color-mix(in srgb,var(--mut) 55%,transparent)}
+.st-ach-item:not(.done){color:var(--mut)}
+.st-ach-empty{list-style:none;font-size:12px;color:var(--mut)}
+.st-conclusion{padding:18px 22px;border-radius:20px}
+.st-concl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.st-concl-item{padding:12px 14px;border-radius:14px;background:var(--fill);min-width:0}
+.st-concl-item.good{background:color-mix(in srgb,var(--good) 10%,var(--card))}
+.st-concl-item.warn{background:color-mix(in srgb,var(--bad) 8%,var(--card))}
+.st-concl-l{display:block;margin-bottom:4px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.st-concl-item p{margin:0;font-size:12.5px;line-height:1.45;color:var(--ink)}
+.st-concl-cmp{margin:10px 0 0;font-size:11.5px;line-height:1.45;color:var(--mut)}
+
+:root[data-theme="dark"] .st-metric.kpi-4{--kpi-color:#62d8cf}
+:root[data-theme="dark"] .st-metric.kpi-5{--kpi-color:#f09abc}
+:root[data-theme="dark"] .st-metric.kpi-4,:root[data-theme="dark"] .st-metric.kpi-5{border-color:var(--line)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .st-metric.kpi-4{--kpi-color:#62d8cf}
+  :root:not([data-theme="light"]) .st-metric.kpi-5{--kpi-color:#f09abc}
+}
+
+@media(max-width:1180px){
+  .st-overview{grid-template-columns:minmax(190px,230px) minmax(0,1fr)}
+  .st-ov-right{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:14px 0 0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 18px}
+  .st-sum{flex:1;min-width:240px;margin-top:0;padding-top:0;border-top:0}
+  .st-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:1000px){
+  .st-grid{grid-template-columns:minmax(0,1fr)}
+  .st-bottom{grid-template-columns:minmax(0,1fr)}
+  .st-week-panel{padding-right:0}
+  .st-ach-panel{margin-top:16px;padding:16px 0 0;border-left:0;border-top:1px solid var(--line)}
+}
+@media(max-width:820px){
+  .st-overview{grid-template-columns:minmax(0,1fr);padding:16px;gap:14px}
+  .st-ov-col{padding:0!important;border-left:0!important}
+  .st-ov-mid,.st-ov-right{border-top:1px solid var(--line);padding-top:14px!important}
+  .st-ov-right{flex-direction:column;align-items:flex-start}
+  .st-sum{flex:none;width:100%}
+  .st-concl-grid{grid-template-columns:minmax(0,1fr)}
+  .st-week-y{display:none}
+}
+@media(max-width:760px){
+  .stats-period-pick{width:100%;gap:6px}
+  .stats-period-pick input{flex:1;min-width:0}
+  .st-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .st-metric{min-height:76px;padding:11px 12px;gap:9px}
+  .st-m-ico{width:32px;height:32px;border-radius:10px}
+  .st-m-l{font-size:11.5px}
+  .st-m-v b{font-size:21px}
+  .st-m-v span{font-size:10px}
+  .st-card{padding:14px}
+  .st-bottom{padding:16px 14px}
+  .st-conclusion{padding:16px 14px}
+  .st-day:nth-child(even) .st-day-l{visibility:hidden}
+  .st-ov-days{font-size:13px}
+  .st-weeks{grid-template-columns:repeat(var(--wc,1),minmax(46px,1fr));gap:8px}
+  .st-kv{font-size:12px}
+  .st-kv-v{max-width:58%}
 }
 </style>
 </head>
@@ -2713,8 +2866,6 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     return S.recurring
   }
 
-  var REC_COLORS = ['#F2B705', '#8E7CF0', '#A9714B', '#3BA7E8', '#3DB37A', '#E86A92', '#E08A2C'];
-
   function recUpdateBar(w) {
     var l = w.querySelector('.rec-list'),
       s = w.querySelector('.rec-sbar'),
@@ -2778,12 +2929,6 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var activeItems = data.items.filter(function(x) { return x.active !== false });
 
     function isDone(it) { return (data.checks[key] || []).indexOf(it.id) > -1 }
-    function recColor(it, idx) {
-      if (it.color && /^#[0-9a-f]{6}$/i.test(it.color)) return it.color;
-      var pos = data.items.indexOf(it);
-      if (pos < 0) pos = idx || 0;
-      return REC_COLORS[pos % REC_COLORS.length]
-    }
 
     function openForm() { form.hidden = !form.hidden;
       if (!form.hidden) nameInput.focus() }
@@ -2887,7 +3032,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var list = el('div', 'rec-day-items rec-list');
     if (!activeItems.length) list.appendChild(el('p', 'empty recurring-empty rec-day-empty', 'Добавь дела, которые повторяются каждую неделю. Например, уборка по вторникам и пятницам.'));
     else if (!due.length) list.appendChild(el('p', 'empty recurring-empty rec-day-empty', 'На этот день регулярных дел нет.'));
-    else due.forEach(function(item, idx) {
+    else due.forEach(function(item) {
       var done = isDone(item),
         row = el('div', 'recurring-row' + (done ? ' done' : '')),
         check = btn('hb recurring-check', done ? '✓' : '', function() { var l = data.checks[key] = data.checks[key] || [],
@@ -2898,11 +3043,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       check.setAttribute('role', 'checkbox');
       check.setAttribute('aria-checked', done ? 'true' : 'false');
       check.dataset.rec = item.id;
-      var pill = el('div', 'recurring-pill'),
-        dot = el('span', 'recurring-dot');
-      dot.setAttribute('aria-hidden', 'true');
-      dot.style.background = recColor(item, idx);
-      pill.appendChild(dot);
+      var pill = el('div', 'recurring-pill');
       pill.appendChild(el('span', 'recurring-name', item.title));
       if (item.time) pill.appendChild(el('span', 'recurring-time', item.time));
       pill.appendChild(btn('x recurring-remove', '×', function() { if (confirm('Удалить регулярное дело «' + item.title + '»?')) { data.items = data.items.filter(function(x) { return x.id !== item.id });
@@ -2916,7 +3057,12 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       sbar = el('div', 'rec-sbar'),
       sthumb = el('div', 'rec-sthumb');
     sbar.setAttribute('aria-hidden', 'true');
-    list.addEventListener('scroll', function() { recUpdateBar(lw) });
+    list.addEventListener('scroll', function() {
+      recUpdateBar(lw);
+      lw.classList.add('is-scrolling');
+      clearTimeout(lw._scT);
+      lw._scT = setTimeout(function() { lw.classList.remove('is-scrolling') }, 700)
+    });
     sbar.addEventListener('pointerdown', function(e) { recBarDown(e, lw) });
     sbar.appendChild(sthumb);
     lw.appendChild(list);
@@ -5400,6 +5546,34 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     return { from: from, to: to }
   }
 
+  function statsTodayD() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()) }
+  function statsCanShift(dir) {
+    var today = statsTodayD(), cur = statsBounds();
+    if (dir < 0) return true;
+    if (statsR.p === 'day') return iso(cur.from) < iso(today);
+    if (statsR.p === 'month') return new Date(cur.from.getFullYear(), cur.from.getMonth(), 1) < new Date(today.getFullYear(), today.getMonth(), 1);
+    if (statsR.p === 'year') return cur.from.getFullYear() < today.getFullYear();
+    if (statsR.p === 'custom') return cur.to < today;
+    return iso(cur.to) < iso(today)
+  }
+  function statsShift(dir) {
+    if (dir > 0 && !statsCanShift(1)) return;
+    var today = statsTodayD(), cur = statsBounds();
+    if (statsR.p === 'day') { var dd = addD(pdate(statsR.day) || today, dir); if (dd > today) dd = today; statsR.day = iso(dd) }
+    else if (statsR.p === 'month') {
+      var m = /^(\d{4})-(\d{2})$/.exec(statsR.month || ''), y0 = m ? +m[1] : cur.from.getFullYear(), mo0 = m ? +m[2] - 1 : cur.from.getMonth(), nm = new Date(y0, mo0 + dir, 1);
+      if (nm > new Date(today.getFullYear(), today.getMonth(), 1)) return;
+      statsR.month = nm.getFullYear() + '-' + pad(nm.getMonth() + 1)
+    } else if (statsR.p === 'year') { var yr0 = parseInt(statsR.year, 10) || cur.from.getFullYear(); if (yr0 + dir > today.getFullYear()) return; statsR.year = String(yr0 + dir) }
+    else if (statsR.p === 'custom') {
+      var f0 = pdate(statsR.from) || cur.from, t0 = pdate(statsR.to) || cur.to, len = Math.round((t0 - f0) / 86400000) + 1, nf = addD(f0, dir * len), nt = addD(t0, dir * len);
+      if (nt > today) { nt = today; nf = addD(nt, -(len - 1)) }
+      if (nf > today) return;
+      statsR.from = iso(nf); statsR.to = iso(nt)
+    }
+    render()
+  }
+
   function hdaySafe(k) {
     var pt = k.split('-'),
       hs = (S.habitsByMonth && S.habitsByMonth[pt[0] + '-' + pt[1]]) || [],
@@ -6155,15 +6329,48 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
 
   function vStats() {
+    var SHM = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'],
+      WD = ['понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота', 'воскресенье'];
+    function shM(m) { return SHM[m] }
+    function dShort(dt) { return dt.getDate() + ' ' + shM(dt.getMonth()) }
+    function fdShort(dt) { return dShort(dt) + (dt.getFullYear() !== T0.getFullYear() ? ' ' + dt.getFullYear() : '') }
+    function pctOf(dn, tn) { return tn > 0 ? Math.round(dn / tn * 100) : null }
+    function pctText(dn, tn) { var p = pctOf(dn, tn); return p === null ? '—' : p + '%' }
+    function icoS(kind, size) {
+      var d = {
+        habits: '<path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/>',
+        check: '<rect x="3" y="3" width="18" height="18" rx="5"/><path d="m8 12 2.7 2.7L16 9"/>',
+        focus: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22"/>',
+        tasks: '<path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
+        train: '<path d="M6.5 7v10M17.5 7v10M3 10h3.5M17.5 10H21M3 14h3.5M17.5 14H21M6.5 12h11"/>',
+        content: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 14 2.5-3 2.2 2 2-2.5L18 14"/><circle cx="9" cy="8.5" r="1"/>',
+        star: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3Z"/>',
+        heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
+        leaf: '<path d="M5 19c8 0 14-4 14-14-8 0-14 4-14 14Z"/><path d="M5 19c2-5 5-8 9-10"/>',
+        scale: '<rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 9h6M8 13h8"/>',
+        trend: '<path d="m4 16 5-5 4 3 7-8"/><path d="M15 6h5v5"/>',
+        ruler: '<path d="m4 16 12-12 4 4L8 20l-4-4Z"/><path d="m8 12 2 2M11 9l2 2M14 6l2 2"/>',
+        notes: '<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+        calendar: '<rect x="3" y="5" width="18" height="16" rx="4"/><path d="M8 3v4M16 3v4M3 10h18"/>',
+        folder: '<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/>',
+        pages: '<path d="M6 3h9l4 4v14H6V3Z"/><path d="M15 3v4h4M9 12h6M9 16h6"/>',
+        checkCircle: '<circle cx="12" cy="12" r="9"/><path d="m8 12.4 2.7 2.7L16 9.6"/>',
+        circle: '<circle cx="12" cy="12" r="9"/>'
+      }[kind] || '';
+      return '<svg viewBox="0 0 24 24" width="' + (size || 18) + '" height="' + (size || 18) + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'
+    }
+
     var f = el('div', 'st'),
       bd = statsBounds(),
-      n0 = new Date(),
-      T0 = new Date(n0.getFullYear(), n0.getMonth(), n0.getDate()),
+      T0 = statsTodayD(),
       end = bd.to > T0 ? T0 : bd.to,
       days = [],
       i, d;
     for (d = new Date(bd.from); d <= end; d = addD(d, 1)) days.push(iso(d));
+    var fromKey = iso(bd.from), endKey = days.length ? days[days.length - 1] : fromKey;
     f.appendChild(el('h2', '', 'Итоги'));
+
+    /* ---------- переключатель периода ---------- */
     var ct = el('div', 'st-ctl stats-toolbar'),
       sg = el('div', 'st-seg');
     [
@@ -6180,6 +6387,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     });
     ct.appendChild(sg);
     var pick = el('div', 'stats-period-pick');
+    var prevBtn = btn('st-nav-btn st-prev', '‹', function() { statsShift(-1) }, 'Предыдущий период'),
+      nextBtn = btn('st-nav-btn st-next', '›', function() { statsShift(1) }, 'Следующий период');
+    nextBtn.disabled = !statsCanShift(1);
+    pick.appendChild(prevBtn);
     if (statsR.p === 'day') { var da = bi('date', statsR.day, 'Выбрать день');
       da.addEventListener('change', function() { statsR.day = da.value;
         render() });
@@ -6204,162 +6415,434 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       pick.appendChild(el('span', '', 'по'));
       pick.appendChild(z)
     }
+    pick.appendChild(nextBtn);
     ct.appendChild(pick);
     ct.appendChild(el('span', 'st-range', fdm(iso(bd.from)) + ' – ' + fdm(iso(bd.to)) + ' · ' + days.length + ' ' + plural(days.length, 'день', 'дня', 'дней')));
     f.appendChild(ct);
-    var H = { d: 0, t: 0 },
-      C = { d: 0, t: 0 },
-      F = { d: 0, t: 0 },
-      per = [];
-    days.forEach(function(k) { var h = hdaySafe(k),
-        c = cday(k),
-        fo = fday(k);
-      H.d += h.d;
-      H.t += h.t;
-      C.d += c.d;
-      C.t += c.t;
-      F.d += fo.d;
-      F.t += fo.t;
-      per.push({ k: k, d: h.d + c.d + fo.d, t: h.t + c.t + fo.t }) });
-    var O = { d: H.d + C.d + F.d, t: H.t + C.t + F.t };
 
-    function pc(o) { return o.t ? Math.round(o.d / o.t * 100) + '%' : '—' }
-    var overall = pc(O),
-      percent = O.t ? Math.round(O.d / O.t * 100) : 0;
-    var hero = el('section', 'stats-hero card'),
-      heroLeft = el('div', 'stats-hero-left'),
-      heroRight = el('div', 'stats-hero-right');
-    heroLeft.appendChild(el('span', 'stats-eyebrow', 'ТВОЯ АКТИВНОСТЬ'));
-    heroLeft.appendChild(el('div', 'stats-ring-wrap'));
-    var ring = heroLeft.lastChild;
-    ring.style.setProperty('--progress', percent + '%');
-    ring.appendChild(el('b', '', overall));
-    ring.appendChild(el('span', '', 'выполнено'));
-    heroLeft.appendChild(el('p', 'stats-muted', O.t ? O.d + ' выполнено из ' + O.t + ' запланированных действий' : 'За выбранный период пока нет отметок'));
-    heroRight.appendChild(el('span', 'stats-eyebrow', 'ДИНАМИКА ПО ДНЯМ'));
-    var mini = el('div', 'stats-mini-bars'),
-      maxv = 1;
-    per.forEach(function(x) { if (x.d > maxv) maxv = x.d });
-    var sampled = per.length > 18 ? per.filter(function(x, i) { return i % Math.ceil(per.length / 18) === 0 }) : per;
-    sampled.forEach(function(x) { var bar = el('div', 'stats-mini-bar'),
-        v = el('i');
-      v.style.height = Math.max(5, Math.round(x.d / maxv * 100)) + '%'; if (x.d === 0) v.className = 'empty';
-      bar.appendChild(v);
-      bar.title = fdm(x.k) + ': ' + x.d + ' из ' + x.t;
-      mini.appendChild(bar) });
-    heroRight.appendChild(mini);
-    heroRight.appendChild(el('p', 'stats-muted', per.filter(function(x) { return x.d > 0 }).length + ' активных ' + plural(per.filter(function(x) { return x.d > 0 }).length, 'день', 'дня', 'дней')));
-    hero.appendChild(heroLeft);
-    hero.appendChild(heroRight);
-    f.appendChild(hero);
-    var tl = el('div', 'bdy-tiles stats-kpi-grid');
-    [
-      ['Привычки', H],
-      ['Чек-лист', C],
-      ['Фокус дня', F],
-      ['Всего', O]
-    ].forEach(function(x, ix) { var c = el('div', 'card bdy-tile stats-kpi kpi-' + ix);
-      c.appendChild(el('span', 'bdy-l', x[0]));
-      c.appendChild(el('b', 'bdy-v', pc(x[1])));
-      c.appendChild(el('span', 'bdy-cap', x[1].t ? x[1].d + ' из ' + x[1].t : 'нет данных'));
-      tl.appendChild(c) });
-    f.appendChild(tl);
-    function kv(card, label, val, cls) { var r = el('div', 'st-kv');
-      r.appendChild(el('span', '', label));
-      r.appendChild(el('b', cls || '', val));
-      card.appendChild(r) }
+    /* ---------- сбор данных за период ---------- */
+    var H = { d: 0, t: 0 }, C = { d: 0, t: 0 }, F = { d: 0, t: 0 }, per = [];
+    days.forEach(function(k) { var h = hdaySafe(k), c = cday(k), fo = fday(k),
+        dt = pdate(k);
+      H.d += h.d; H.t += h.t; C.d += c.d; C.t += c.t; F.d += fo.d; F.t += fo.t;
+      per.push({ k: k, date: dt, h: h, c: c, f: fo, d: h.d + c.d + fo.d, t: h.t + c.t + fo.t }) });
+    var O = { d: H.d + C.d + F.d, t: H.t + C.t + F.t },
+      curPct = pctOf(O.d, O.t),
+      activeDays = per.filter(function(x) { return x.d > 0 }).length,
+      avgAct = days.length ? r2(O.d / days.length) : 0,
+      bestDay = null;
+    per.forEach(function(x) { if (x.d > 0 && (!bestDay || x.d > bestDay.d)) bestDay = x });
+    /* предыдущий период той же длительности */
+    var prevFrom = null, prevTo = null, prevDone = 0, prevPlan = 0, prevActive = 0;
+    if (days.length) {
+      prevFrom = addD(bd.from, -days.length);
+      prevTo = addD(bd.from, -1);
+      for (i = 0; i < days.length; i++) { var pk = iso(addD(prevFrom, i)), ph = hdaySafe(pk), pc = cday(pk), pf = fday(pk),
+          pdn = ph.d + pc.d + pf.d, ppt = ph.t + pc.t + pf.t;
+        prevDone += pdn; prevPlan += ppt; if (pdn > 0) prevActive++ }
+    }
+    var prevPct = pctOf(prevDone, prevPlan),
+      deltaPP = (curPct !== null && prevPct !== null) ? curPct - prevPct : null;
+    /* активность по дням недели */
+    var wdSum = [0, 0, 0, 0, 0, 0, 0], wdCnt = [0, 0, 0, 0, 0, 0, 0];
+    per.forEach(function(x) { var w = (x.date.getDay() + 6) % 7; wdSum[w] += x.d; if (x.d > 0) wdCnt[w]++ });
+    var topWd = [0, 1, 2, 3, 4, 5, 6].filter(function(w) { return wdSum[w] > 0 }).sort(function(a, b) { return wdSum[b] - wdSum[a] || a - b }).slice(0, 2);
+    var bestWdText = !topWd.length ? 'Самые активные дни — нет данных' : topWd.length === 1 ? ('Самый активный день — ' + WD[topWd[0]]) : ('Самые активные дни — ' + WD[topWd[0]] + ' и ' + WD[topWd[1]]);
 
-    function delta(a, b, unit, lowGood) { if (a === null || b === null) return ['—', '']; var x = r2(b - a); return [(x > 0 ? '+' : x < 0 ? '−' : '') + nfmt(Math.abs(x)) + (unit || ''), (x === 0 || lowGood === null) ? '' : ((x < 0) === !!lowGood ? 'good' : 'bad')] }
-    var grid = el('div', 'st-grid');
-    // состояние
-    var mc = el('section', 'card st-card');
-    mc.appendChild(el('h3', '', 'Состояние'));
-    if (!(S.mdefs || []).length) mc.appendChild(el('p', 'bdy-mut', 'Блоков нет.'));
-    (S.mdefs || []).forEach(function(blk) {
-      var data = S.mood[blk.id] || {},
-        cnt = {},
-        tot = 0,
-        row = el('div', 'st-row'),
-        h = el('div', 'st-rh'),
-        info = el('span', 'bdy-mut'),
-        chips = el('div', 'st-chips');
-      days.forEach(function(k) { var v = data[k]; if (v) { cnt[v] = (cnt[v] || 0) + 1;
-          tot++ } });
-      var txt = tot ? tot + ' ' + plural(tot, 'день', 'дня', 'дней') : 'нет отметок';
-      if (blk.id === 'rating' && tot) { var sum = 0;
-        Object.keys(cnt).forEach(function(id) { sum += (+id) * cnt[id] });
-        txt += ' · среднее ' + nfmt(r2(sum / tot)) + ' ★' }
-      info.textContent = txt;
-      h.appendChild(el('span', '', blk.title));
-      h.appendChild(info);
-      row.appendChild(h);
-      blk.lv.forEach(function(l) { if (cnt[l.id]) { var c = el('span', 'st-chip'),
-            sw = el('i');
-          sw.style.background = l.c;
-          c.appendChild(sw);
-          c.appendChild(document.createTextNode((l.i ? l.i + ' ' : '') + l.n + ' × ' + cnt[l.id]));
-          chips.appendChild(c) } });
-      row.appendChild(chips);
-      mc.appendChild(row)
+    /* ---------- задачи (канбан): без отменённых, без дублей, без дат — отдельно от дневной активности ---------- */
+    var allTasks = [], taskSeen = {};
+    try {
+      ensureTaskBoards().boards.forEach(function(board) {
+        (board.columns || []).forEach(function(c) {
+          (c.items || []).forEach(function(it) {
+            if (!it || typeof it !== 'object') return;
+            if (it.canceled === true || it.status === 'canceled') return;
+            if (it.id != null) { var tk = String(it.id); if (taskSeen[tk]) return; taskSeen[tk] = 1 }
+            allTasks.push(it)
+          })
+        })
+      })
+    } catch (e) {}
+    var tasksTotal = allTasks.length, tasksDone = 0;
+    allTasks.forEach(function(it) { if (it.done === true) tasksDone++ });
+
+    /* ---------- настроение / состояние ---------- */
+    var mdefs = Array.isArray(S.mdefs) && S.mdefs.length ? S.mdefs : (typeof defMood === 'function' ? defMood() : []),
+      moodData = S.mood || {},
+      moodDays = 0, ratingSum = 0, ratingCnt = 0, anxSum = 0, anxCnt = 0,
+      healthCnt = {}, anxCntMap = {};
+    days.forEach(function(k) {
+      var any = false;
+      mdefs.forEach(function(blk) {
+        var v = moodData[blk.id] && moodData[blk.id][k];
+        if (v === undefined || v === null || v === '') return;
+        any = true;
+        if (blk.id === 'rating') { var n = Number(v); if (isFinite(n)) { ratingSum += n; ratingCnt++ } }
+        else if (blk.id === 'health') { healthCnt[v] = (healthCnt[v] || 0) + 1 }
+        else if (blk.id === 'anx') { anxCntMap[v] = (anxCntMap[v] || 0) + 1; var an = Number(v); if (isFinite(an)) { anxSum += an; anxCnt++ } }
+      });
+      if (any) moodDays++
     });
-    grid.appendChild(mc);
-    // тело
-    var Bd = S.body || {},
-      rowsR = (Bd.rows || []).filter(function(r) { return r.date >= iso(bd.from) && r.date <= iso(end) }).sort(cmpD),
-      bc = el('section', 'card st-card');
+    function lvlOf(blkId, id) { var blk = mdefs.filter(function(b) { return b.id === blkId })[0]; if (!blk) return String(id); var lv = (blk.lv || []).filter(function(l) { return String(l.id) === String(id) })[0]; return lv ? lv.n : String(id) }
+    function topOf(obj, blkId) { var best = null, bn = 0; Object.keys(obj).forEach(function(k) { if (obj[k] > bn) { bn = obj[k]; best = k } }); return best === null ? null : { label: lvlOf(blkId, best), n: bn } }
+    var ratingAvg = ratingCnt ? r2(ratingSum / ratingCnt) : null,
+      healthTop = topOf(healthCnt, 'health'),
+      anxTop = topOf(anxCntMap, 'anx'),
+      anxAvg = anxCnt ? r2(anxSum / anxCnt) : null,
+      anxLevel = null;
+    if (anxAvg !== null) {
+      var ab = mdefs.filter(function(b) { return b.id === 'anx' })[0];
+      if (ab && Array.isArray(ab.lv)) {
+        var bestL = null, bd2 = Infinity;
+        ab.lv.forEach(function(l) { var ln = Number(l.id); if (!isFinite(ln)) return; var dd = Math.abs(ln - anxAvg); if (dd < bd2) { bd2 = dd; bestL = l } });
+        if (bestL) anxLevel = bestL.n
+      }
+    }
 
-    function fl(k) { var a = null,
-        b = null;
-      rowsR.forEach(function(r) { if (typeof r[k] === 'number') { if (a === null) a = r[k];
-          b = r[k] } }); return [a, b] }
+    /* ---------- тело ---------- */
+    var B = S.body || {},
+      rowsR = (B.rows || []).filter(function(r) { return r && r.date >= fromKey && r.date <= endKey && typeof r.fact === 'number' }).sort(cmpD),
+      measR = (B.meas || []).filter(function(r) { return r && r.date >= fromKey && r.date <= endKey }).sort(cmpD),
+      wFirst = rowsR.length ? rowsR[0].fact : null,
+      wLast = rowsR.length ? rowsR[rowsR.length - 1].fact : null,
+      wDelta = (rowsR.length >= 2 && wFirst !== null && wLast !== null) ? r2(wLast - wFirst) : null;
+    function measDiff(key) { var a = null, b = null;
+      measR.forEach(function(r) { var v = r.v && r.v[key]; if (typeof v === 'number') { if (a === null) a = v;
+          b = v } }); return (a !== null && b !== null) ? r2(b - a) : null }
+    var volParts = [];
+    [['waist', 'Талия'], ['hips', 'Бёдра'], ['chest', 'Грудь'], ['belly', 'Живот']].forEach(function(x) { var dv = measDiff(x[0]); if (dv !== null && dv !== 0 && volParts.length < 2) volParts.push(x[1] + ' ' + (dv > 0 ? '+' : '−') + nfmt(Math.abs(dv)) + ' см') });
+    var volText = measR.length ? (volParts.length ? volParts.join(' · ') : (measR.length > 1 ? 'Без изменений' : 'Нет данных')) : 'Нет данных',
+      volCls = '';
+    if (volParts.length) { var negV = volParts.some(function(s) { return s.indexOf('−') > -1 }); volCls = negV ? 'good' : 'bad' }
+    var bodyCal = bdyCal(B), trainCats = bodyCal.cats || [],
+      gymId = trainCats[0] ? trainCats[0].id : 'gym',
+      gymName = trainCats[0] ? trainCats[0].name : 'Зал',
+      trainGym = 0, trainOther = 0, trainTotal = 0;
+    days.forEach(function(k) { var tv = (B.train || {})[k]; if (tv) { trainTotal++; if (tv === gymId) trainGym++; else trainOther++ } });
+    var trainHasData = Object.keys(B.train || {}).length > 0;
+
+    /* ---------- проекты и контент ---------- */
+    var projects = [];
+    try { projects = (pjNorm().list || []).slice() } catch (e) { projects = [] }
+    var projStats = [], contentPosts = {}, contentPlacements = 0, contentPublished = 0, contentPlanned = 0;
+    projects.forEach(function(pr) {
+      var posts = Array.isArray(pr.posts) ? pr.posts : [], pubs = 0, pls = 0, pub = 0, planned = 0;
+      posts.forEach(function(po) {
+        var plArr = Array.isArray(po.placements) ? po.placements : [], hasIn = false;
+        plArr.forEach(function(pl) {
+          if (!pl || pl.status === 'canceled') return;
+          if (!pl.date || pl.date < fromKey || pl.date > endKey) return;
+          hasIn = true; pls++; contentPlacements++;
+          if (pl.status === 'published') { pub++; contentPublished++ } else if (pl.status === 'planned') { planned++; contentPlanned++ }
+          if (po.id != null) contentPosts[String(po.id)] = 1;
+          else contentPosts['x' + pls + '_' + pl.date] = 1
+        });
+        if (hasIn) pubs++
+      });
+      projStats.push({ name: pr.name || 'Без названия', color: pjColor(pr.color, '#7C6FE8'), pubs: pubs, placements: pls, published: pub, planned: planned, posts: posts.length })
+    });
+    var contentPostCount = Object.keys(contentPosts).length;
+    var notesDays = 0;
+    Object.keys((S.notes && S.notes.days) || {}).forEach(function(k) { if (k >= fromKey && k <= endKey && String(S.notes.days[k] || '').trim()) notesDays++ });
+
+    /* ================= Блок 1. Общая активность ================= */
+    var ov = el('section', 'card st-overview');
+    var ovL = el('div', 'st-ov-col st-ov-left');
+    ovL.appendChild(el('div', 'st-ov-title', 'Общее выполнение'));
+    var ringW = el('div', 'stats-ring-wrap st-ring');
+    ringW.style.setProperty('--progress', (curPct === null ? 0 : curPct) + '%');
+    ringW.appendChild(el('b', '', curPct === null ? '—' : curPct + '%'));
+    ringW.appendChild(el('span', '', 'выполнено'));
+    ovL.appendChild(ringW);
+    ovL.appendChild(el('div', 'st-ov-cap', curPct === null ? 'Нет запланированных действий' : O.d + ' из ' + O.t + ' действий'));
+    var ovMini = el('div', 'st-ov-mini');
+    var m1 = el('div', 'st-ov-m'); m1.appendChild(el('b', '', String(activeDays))); m1.appendChild(el('span', '', 'активных ' + plural(activeDays, 'день', 'дня', 'дней')));
+    var m2 = el('div', 'st-ov-m'); m2.appendChild(el('b', '', nfmt(avgAct))); m2.appendChild(el('span', '', 'средняя активность в день'));
+    ovMini.appendChild(m1); ovMini.appendChild(m2);
+    ovL.appendChild(ovMini);
+    var cmp = el('div', 'st-cmp');
+    if (deltaPP !== null) {
+      cmp.className += deltaPP > 0 ? ' good' : deltaPP < 0 ? ' bad' : '';
+      cmp.appendChild(el('b', '', (deltaPP > 0 ? '▲ +' : deltaPP < 0 ? '▼ ' : '') + deltaPP + ' п.п.'));
+      cmp.appendChild(el('span', '', ' к прошлому периоду'));
+      cmp.title = 'Предыдущий период (' + fdShort(prevFrom) + ' – ' + fdShort(prevTo) + '): ' + prevPct + '% (' + prevDone + ' из ' + prevPlan + ' действий)'
+    } else {
+      cmp.className += ' none';
+      cmp.appendChild(el('span', '', 'Сравнение с предыдущим периодом: нет данных'))
+    }
+    ovL.appendChild(cmp);
+    ov.appendChild(ovL);
+
+    var ovM = el('div', 'st-ov-col st-ov-mid');
+    ovM.appendChild(el('div', 'st-ov-title', 'Динамика по дням'));
+    var dayChart = el('div', 'st-days-chart');
+    var series = [];
+    if (per.length <= 45) {
+      per.forEach(function(x) { series.push({ d: x.d, t: x.t, label: String(x.date.getDate()), title: fdShort(x.date) + ': ' + x.d + ' из ' + x.t + ' действий' }) })
+    } else {
+      var step = per.length > 120 ? 7 : 3;
+      for (i = 0; i < per.length; i += step) {
+        var ch = per.slice(i, i + step), sd = 0, stt = 0;
+        ch.forEach(function(x) { sd += x.d; stt += x.t });
+        var lab = step === 7 ? ((i === 0 || ch[0].date.getDate() <= 7) ? shM(ch[0].date.getMonth()) : '') : String(ch[0].date.getDate());
+        series.push({ d: sd, t: stt, label: lab, title: fdShort(ch[0].date) + ' – ' + fdShort(ch[ch.length - 1].date) + ': ' + sd + ' из ' + stt + ' действий' })
+      }
+    }
+    var maxDay = 0;
+    series.forEach(function(x) { if (x.d > maxDay) maxDay = x.d });
+    series.forEach(function(x) { var h = maxDay ? Math.round(x.d / maxDay * 100) : 0;
+      var b = el('div', 'st-day');
+      b.title = x.title;
+      var bar = el('div', 'st-day-bar');
+      var fill = el('i', 'st-day-fill' + (x.d ? '' : ' empty'));
+      fill.style.height = x.d ? Math.max(8, h) + '%' : '3px';
+      bar.appendChild(fill);
+      b.appendChild(bar);
+      b.appendChild(el('span', 'st-day-l', x.label));
+      dayChart.appendChild(b) });
+    if (!series.length) dayChart.appendChild(el('p', 'st-muted', 'Нет данных'));
+    ovM.appendChild(dayChart);
+    ovM.appendChild(el('p', 'st-days-note', series.length > 45 ? 'Столбцы сгруппированы по ' + (per.length > 120 ? 'неделям' : '3 дням') + ' · ' + activeDays + ' активных ' + plural(activeDays, 'день', 'дня', 'дней') : activeDays + ' активных ' + plural(activeDays, 'день', 'дня', 'дней') + ' из ' + days.length));
+    ov.appendChild(ovM);
+
+    var ovR = el('div', 'st-ov-col st-ov-right');
+    var ovIco = el('span', 'st-ov-ico'); ovIco.innerHTML = icoS('calendar', 22);
+    ovR.appendChild(ovIco);
+    ovR.appendChild(el('b', 'st-ov-days', bestWdText));
+    var sumBlock = el('div', 'st-sum');
+    sumBlock.appendChild(el('span', 'st-sum-l', 'Итог периода'));
+    var sumTxt;
+    if (!days.length || (O.t === 0 && O.d === 0)) sumTxt = 'За выбранный период пока нет запланированных действий.';
+    else {
+      sumTxt = 'За ' + days.length + ' ' + plural(days.length, 'день', 'дня', 'дней') + ' выполнено ' + O.d + ' из ' + O.t + ' действий' + (curPct !== null ? ' (' + curPct + '%)' : '') + '. Активных дней — ' + activeDays + (bestDay ? ', лучший день — ' + fdShort(bestDay.date) + ' (' + bestDay.d + ' ' + plural(bestDay.d, 'действие', 'действия', 'действий') + ')' : '') + '.';
+      if (deltaPP !== null) sumTxt += deltaPP > 0 ? ' Темп выше предыдущего периода на ' + deltaPP + ' п.п.' : deltaPP < 0 ? ' Темп ниже предыдущего периода на ' + Math.abs(deltaPP) + ' п.п.' : ' Темп совпадает с предыдущим периодом.';
+    }
+    sumBlock.appendChild(el('p', '', sumTxt));
+    ovR.appendChild(sumBlock);
+    ov.appendChild(ovR);
+    f.appendChild(ov);
+
+    /* ================= Блок 2. Основные показатели ================= */
+    var metrics = [
+      { l: 'Привычки', icon: 'habits', cls: 'kpi-0', d: H.d, t: H.t, sub: H.t ? H.d + ' из ' + H.t : 'нет данных', title: 'Отмеченные привычки за период' },
+      { l: 'Чек-лист', icon: 'check', cls: 'kpi-1', d: C.d, t: C.t, sub: C.t ? C.d + ' из ' + C.t : 'нет данных', title: 'Пункты ежедневного чек-листа' },
+      { l: 'Фокус дня', icon: 'focus', cls: 'kpi-2', d: F.d, t: F.t, sub: F.t ? F.d + ' из ' + F.t : 'нет данных', title: 'Главные дела дня' },
+      { l: 'Задачи', icon: 'tasks', cls: 'kpi-3', d: tasksDone, t: tasksTotal, sub: tasksTotal ? tasksDone + ' из ' + tasksTotal + ' задач' : 'нет данных', title: 'Все задачи без дат считаются за всё время' },
+      { l: 'Тренировки', icon: 'train', cls: 'kpi-4', d: trainTotal, t: trainHasData ? days.length : 0, sub: trainHasData && days.length ? trainTotal + ' из ' + days.length + ' дн.' : 'нет данных', title: 'Дни с тренировками за период' },
+      { l: 'Контент', icon: 'content', cls: 'kpi-5', d: contentPublished, t: contentPlacements, sub: contentPlacements ? contentPublished + ' из ' + contentPlacements + ' публ.' : 'нет данных', title: 'Публикации (площадки) за период: опубликовано из запланированных' }
+    ];
+    var mg = el('div', 'st-metrics');
+    metrics.forEach(function(x) {
+      var p = pctOf(x.d, x.t), card = el('article', 'card stats-kpi st-metric ' + x.cls);
+      card.title = x.title;
+      var ic = el('span', 'st-m-ico'); ic.innerHTML = icoS(x.icon, 20);
+      var body = el('div', 'st-m-body');
+      body.appendChild(el('span', 'st-m-l', x.l));
+      var v = el('div', 'st-m-v');
+      v.appendChild(el('b', '', p === null ? '—' : p + '%'));
+      v.appendChild(el('span', '', '· ' + x.sub));
+      body.appendChild(v);
+      card.appendChild(ic); card.appendChild(body);
+      mg.appendChild(card)
+    });
+    f.appendChild(mg);
+
+    /* ================= Блок 3. Три аналитические колонки ================= */
+    function kvRow(card, icon, label, val, cls) {
+      var r = el('div', 'st-kv');
+      var ic = el('span', 'st-kv-ico'); ic.innerHTML = icoS(icon, 17);
+      r.appendChild(ic);
+      r.appendChild(el('span', 'st-kv-l', label));
+      r.appendChild(el('b', 'st-kv-v ' + (cls || ''), val));
+      card.appendChild(r);
+    }
+    var grid = el('div', 'st-grid');
+    /* состояние */
+    var mc = el('section', 'card st-card st-state');
+    mc.appendChild(el('h3', '', 'Состояние'));
+    kvRow(mc, 'star', 'Средний рейтинг дня', ratingAvg === null ? 'Нет данных' : nfmt(ratingAvg) + ' ★ · ' + ratingCnt + ' ' + plural(ratingCnt, 'день', 'дня', 'дней'));
+    kvRow(mc, 'heart', 'Самочувствие', healthTop ? healthTop.label + ' · ' + healthTop.n + ' ' + plural(healthTop.n, 'день', 'дня', 'дней') : 'Нет данных');
+    var anxTxt = 'Нет данных';
+    if (anxAvg !== null) {
+      var ablk = mdefs.filter(function(b) { return b.id === 'anx' })[0], maxAnx = 0;
+      if (ablk && Array.isArray(ablk.lv)) ablk.lv.forEach(function(l) { var ln = Number(l.id); if (isFinite(ln) && ln > maxAnx) maxAnx = ln });
+      anxTxt = (anxLevel ? anxLevel + ' · ' : '') + nfmt(anxAvg) + (maxAnx ? ' из ' + maxAnx : ' ' + plural(anxCnt, 'день', 'дня', 'дней'))
+    } else if (anxTop) anxTxt = anxTop.label + ' · ' + anxTop.n + ' ' + plural(anxTop.n, 'день', 'дня', 'дней');
+    kvRow(mc, 'leaf', 'Уровень тревожности', anxTxt);
+    kvRow(mc, 'calendar', 'Заполнено дней', moodDays ? moodDays + ' из ' + days.length + ' ' + plural(days.length, 'дня', 'дней', 'дней') : 'Нет данных');
+    grid.appendChild(mc);
+    /* тело */
+    var bc = el('section', 'card st-card st-body');
     bc.appendChild(el('h3', '', 'Тело'));
-    var w = fl('fact');
-    kv(bc, 'Вес', w[0] === null ? '—' : nfmt(w[0]) + ' → ' + nfmt(w[1]) + ' кг');
-    var dw = delta(w[0], w[1], ' кг', true);
-    kv(bc, 'Изменение веса', dw[0], dw[1]);
-    [
-      ['fat', 'Жир, %', '%', true],
-      ['muscle', 'Мышцы, кг', ' кг', false]
-    ].forEach(function(m) { var x = fl(m[0]); if (x[0] !== null) { var dd = delta(x[0], x[1], m[2], m[3]);
-        kv(bc, m[1], nfmt(x[0]) + ' → ' + nfmt(x[1]) + ' (' + dd[0] + ')', dd[1]) } });
-    kv(bc, 'Записей веса', String(rowsR.length));
-    var ms = (Bd.meas || []).filter(function(r) { return r.date >= iso(bd.from) && r.date <= iso(end) }).sort(cmpD);
-    kv(bc, 'Замеров размеров', String(ms.length));
-    if (ms.length > 1)[['waist', 'Талия'], ['chest', 'Грудь'], ['hips', 'Бёдра']].forEach(function(m) { var a = ms[0].v && ms[0].v[m[0]],
-        b2 = ms[ms.length - 1].v && ms[ms.length - 1].v[m[0]]; if (typeof a === 'number' && typeof b2 === 'number') { var dd = delta(a, b2, ' см', m[0] === 'chest' ? null : (m[0] === 'waist' || m[0] === 'hips'));
-        kv(bc, m[1] + ', см', nfmt(a) + ' → ' + nfmt(b2) + ' (' + dd[0] + ')', dd[1]) } });
-    var g = 0,
-      o = 0;
-    Object.keys(Bd.train || {}).forEach(function(k) { if (k >= iso(bd.from) && k <= iso(end)) { if (Bd.train[k] === 'gym') g++;
-        else o++ } });
-    kv(bc, 'Тренировки: зал', String(g));
-    kv(bc, 'Другие занятия', String(o));
-    if (Bd.pass) { var u = 0;
-      (Bd.pass.used || []).forEach(function(x) { if (x) u++ });
-      kv(bc, 'Абонемент', u + ' из 16') }
+    kvRow(bc, 'scale', 'Вес', wFirst === null ? 'Нет данных' : (rowsR.length >= 2 ? nfmt(wFirst) + ' → ' + nfmt(wLast) + ' кг' : nfmt(wLast) + ' кг'));
+    kvRow(bc, 'trend', 'Изменение веса', wDelta === null ? 'Нет данных' : (wDelta > 0 ? '+' : wDelta < 0 ? '−' : '') + nfmt(Math.abs(wDelta)) + ' кг', wDelta === null ? '' : (wDelta === 0 ? '' : (wDelta < 0 ? 'good' : 'bad')));
+    kvRow(bc, 'ruler', 'Изменение объёмов', volText, volCls);
+    kvRow(bc, 'notes', 'Записей веса', String(rowsR.length));
+    kvRow(bc, 'ruler', 'Замеров размеров', String(measR.length));
+    kvRow(bc, 'train', 'Тренировки: ' + String(gymName || 'зал').toLowerCase(), String(trainGym));
+    kvRow(bc, 'train', 'Другие занятия', String(trainOther));
     grid.appendChild(bc);
-    // планы и заметки
-    var pcard = el('section', 'card st-card'),
-      tt = 0,
-      td2 = 0,
-      cols = 0;
-    pcard.appendChild(el('h3', '', 'Планы и заметки'));
-    var taskBoards = ensureTaskBoards().boards;
-    taskBoards.forEach(function(board) {
-      (board.columns || []).forEach(function(c) { cols++;
-        (c.items || []).forEach(function(it) { tt++; if (it.done) td2++ }) }) });
-    kv(pcard, 'Задач в планах (всего)', String(tt));
-    kv(pcard, 'Выполнено', td2 + (tt ? ' (' + Math.round(td2 / tt * 100) + '%)' : ''));
-    kv(pcard, 'Колонок', String(cols));
-    var nd = 0;
-    Object.keys((S.notes && S.notes.days) || {}).forEach(function(k) { if (k >= iso(bd.from) && k <= iso(end) && S.notes.days[k]) nd++ });
-    kv(pcard, 'Дней с заметками', String(nd));
-    kv(pcard, 'Своих страниц', String((S.pages || []).length));
-    pcard.appendChild(el('p', 'bdy-mut st-note', 'Задачи в планах не привязаны к датам, поэтому считаются за всё время.'));
-    grid.appendChild(pcard);
+    /* проекты и контент */
+    var pc = el('section', 'card st-card st-projects');
+    pc.appendChild(el('h3', '', 'Проекты и контент'));
+    kvRow(pc, 'folder', 'Активные проекты', String(projects.length));
+    kvRow(pc, 'tasks', 'Задач в планах', String(tasksTotal));
+    kvRow(pc, 'checkCircle', 'Выполнено задач', tasksTotal ? tasksDone + ' из ' + tasksTotal + ' (' + Math.round(tasksDone / tasksTotal * 100) + '%)' : 'Нет данных');
+    kvRow(pc, 'content', 'Публикаций за период', String(contentPostCount));
+    kvRow(pc, 'calendar', 'Опубликовано площадок', contentPlacements ? contentPublished + ' из ' + contentPlacements : 'Нет данных');
+    var plist = el('div', 'st-proj-list');
+    if (!projStats.length) plist.appendChild(el('p', 'st-muted', 'Проектов пока нет.'));
+    else projStats.forEach(function(ps) {
+      var row = el('div', 'st-proj');
+      var dot = el('span', 'st-proj-dot'); dot.style.background = ps.color;
+      row.appendChild(dot);
+      row.appendChild(el('span', 'st-proj-name', ps.name));
+      row.appendChild(el('span', 'st-proj-val', ps.pubs + ' публ. · ' + ps.published + ' опубл.'));
+      plist.appendChild(row)
+    });
+    pc.appendChild(plist);
+    grid.appendChild(pc);
     f.appendChild(grid);
+
+    /* ================= Блок 4. Динамика по неделям + Блок 5. Что получилось ================= */
+    var bottom = el('div', 'card st-bottom');
+    var wp = el('div', 'st-week-panel');
+    wp.appendChild(el('h3', '', 'Динамика по неделям'));
+    var weeks = [];
+    for (i = 0; i < per.length; i += 7) {
+      var chunk = per.slice(i, i + 7), wd = { from: chunk[0].date, to: chunk[chunk.length - 1].date, d: 0, t: 0, hd: 0, ht: 0, cd: 0, ct: 0, fd: 0, ft: 0, active: 0, tasksDue: 0, tasksDone: 0 };
+      chunk.forEach(function(x) { wd.d += x.d; wd.t += x.t; wd.hd += x.h.d; wd.ht += x.h.t; wd.cd += x.c.d; wd.ct += x.c.t; wd.fd += x.f.d; wd.ft += x.f.t; if (x.d > 0) wd.active++ });
+      var wf = iso(wd.from), wt2 = iso(wd.to);
+      allTasks.forEach(function(it) { if (it.dueDate && it.dueDate >= wf && it.dueDate <= wt2) { wd.tasksDue++; if (it.done) wd.tasksDone++ } });
+      wd.pct = pctOf(wd.d, wd.t);
+      wd.label = (wd.from.getMonth() === wd.to.getMonth() && wd.from.getFullYear() === wd.to.getFullYear())
+        ? (wd.from.getDate() === wd.to.getDate() ? dShort(wd.from) : wd.from.getDate() + '–' + wd.to.getDate() + ' ' + shM(wd.from.getMonth()))
+        : dShort(wd.from) + ' – ' + dShort(wd.to);
+      weeks.push(wd)
+    }
+    var wkChart = el('div', 'st-week-chart');
+    var yAxis = el('div', 'st-week-y');
+    ['100%', '75%', '50%', '25%', '0%'].forEach(function(t) { yAxis.appendChild(el('span', '', t)) });
+    wkChart.appendChild(yAxis);
+    var wScroll = el('div', 'st-week-scroll'), wRow = el('div', 'st-weeks');
+    wRow.style.setProperty('--wc', Math.max(weeks.length, 1));
+    var selWeek = -1;
+    if (weeks.length) {
+      var tkey = iso(T0);
+      for (i = 0; i < weeks.length; i++) if (tkey >= iso(weeks[i].from) && tkey <= iso(weeks[i].to)) { selWeek = i; break }
+      if (selWeek < 0) { for (i = weeks.length - 1; i >= 0; i--) if (weeks[i].t > 0) { selWeek = i; break } }
+      if (selWeek < 0) selWeek = weeks.length - 1;
+    }
+    weeks.forEach(function(w, idx) {
+      var b = btn('st-wk' + (idx === selWeek ? ' is-sel' : ''), '', function() { selectWeek(idx) }, 'Неделя ' + w.label + ': ' + (w.pct === null ? 'нет данных' : w.pct + '%'));
+      var tr = el('div', 'st-wk-track');
+      var fill = el('i', 'st-wk-fill');
+      fill.style.height = (w.pct === null ? 0 : w.pct) + '%';
+      tr.appendChild(fill);
+      var valEl = el('span', 'st-wk-val', w.pct === null ? '—' : w.pct + '%');
+      valEl.style.bottom = 'calc(' + Math.min(w.pct === null ? 0 : w.pct, 88) + '% + 5px)';
+      tr.appendChild(valEl);
+      b.appendChild(tr);
+      b.appendChild(el('span', 'st-wk-l', w.label));
+      wRow.appendChild(b)
+    });
+    if (!weeks.length) wRow.appendChild(el('p', 'st-muted', 'Нет данных за выбранный период'));
+    wScroll.appendChild(wRow);
+    wkChart.appendChild(wScroll);
+    wp.appendChild(wkChart);
+    var wDetail = el('div', 'st-week-detail');
+    wp.appendChild(wDetail);
+    function selectWeek(idx) {
+      selWeek = idx;
+      [].forEach.call(wRow.querySelectorAll('.st-wk'), function(el2, j) { el2.classList.toggle('is-sel', j === idx) });
+      renderWeekDetail()
+    }
+    function renderWeekDetail() {
+      wDetail.innerHTML = '';
+      var w = weeks[selWeek];
+      if (!w) { wDetail.appendChild(el('p', 'st-muted', 'Выберите столбец, чтобы увидеть статистику недели.')); return }
+      wDetail.appendChild(el('b', '', w.label + ' · ' + (w.pct === null ? 'нет данных' : w.pct + '%')));
+      var meta = el('div', 'st-wd-meta');
+      function chip(label, val) { var c = el('span', 'st-wd-chip'); c.appendChild(el('span', '', label)); c.appendChild(el('b', '', val)); meta.appendChild(c) }
+      chip('Действия', w.t ? w.d + ' из ' + w.t : 'Нет данных');
+      chip('Активных дней', String(w.active));
+      chip('Привычки', w.ht ? w.hd + ' из ' + w.ht : '—');
+      chip('Чек-лист', w.ct ? w.cd + ' из ' + w.ct : '—');
+      chip('Фокус дня', w.ft ? w.fd + ' из ' + w.ft : '—');
+      if (w.tasksDue) chip('Задачи со сроком', w.tasksDone + ' из ' + w.tasksDue);
+      wDetail.appendChild(meta)
+    }
+    renderWeekDetail();
+
+    var achP = el('div', 'st-ach-panel');
+    achP.appendChild(el('h3', '', 'Что получилось'));
+    var achList = el('ul', 'st-ach');
+    var ach = [];
+    if (activeDays > 0) ach.push([true, 'Были дни с активностью — ' + activeDays + ' ' + plural(activeDays, 'день', 'дня', 'дней')]);
+    if (O.d > 0) ach.push([true, 'Выполнено действий — ' + O.d + ' из ' + O.t + (curPct !== null ? ' (' + curPct + '%)' : '')]);
+    if (H.d > 0) ach.push([true, 'Отмечено привычек — ' + H.d]);
+    if (C.d > 0) ach.push([true, 'Выполнено пунктов чек-листа — ' + C.d]);
+    if (F.d > 0) ach.push([true, 'Закрыто дел фокуса дня — ' + F.d]);
+    if (tasksTotal > 0) {
+      if (tasksDone > 0) ach.push([true, 'Выполнено задач — ' + tasksDone + ' из ' + tasksTotal]);
+      else ach.push([false, 'Выполнить задачи из планов — 0 из ' + tasksTotal])
+    }
+    if (rowsR.length > 0) ach.push([true, 'Записей веса — ' + rowsR.length]);
+    if (measR.length > 0) ach.push([true, 'Замеров тела — ' + measR.length]);
+    if (trainTotal > 0) ach.push([true, 'Тренировок — ' + trainTotal]);
+    if (contentPublished > 0) ach.push([true, 'Опубликовано публикаций — ' + contentPublished]);
+    else if (contentPlacements > 0) ach.push([false, 'Опубликовать публикации — 0 из ' + contentPlacements]);
+    if (moodDays > 0) ach.push([true, 'Заполнено дней состояния — ' + moodDays]);
+    if (notesDays > 0) ach.push([true, 'Дней с заметками — ' + notesDays]);
+    var maxStreak = 0, curStreak = 0;
+    per.forEach(function(x) { if (x.d > 0) { curStreak++; if (curStreak > maxStreak) maxStreak = curStreak } else curStreak = 0 });
+    if (maxStreak > 1) ach.push([true, 'Серия активности — ' + maxStreak + ' ' + plural(maxStreak, 'день', 'дня', 'дней') + ' подряд']);
+    if (!ach.length) achList.appendChild(el('li', 'st-ach-empty', 'За выбранный период пока нет данных для достижений.'));
+    else ach.forEach(function(x) {
+      var li = el('li', 'st-ach-item' + (x[0] ? ' done' : ''));
+      var ic = el('span', 'st-ach-ico'); ic.innerHTML = icoS(x[0] ? 'checkCircle' : 'circle', 18);
+      li.appendChild(ic);
+      li.appendChild(el('span', '', x[1]));
+      achList.appendChild(li)
+    });
+    achP.appendChild(achList);
+    bottom.appendChild(wp);
+    bottom.appendChild(achP);
+    f.appendChild(bottom);
+
+    /* ================= Блок 6. Главный вывод ================= */
+    var cats = [];
+    function addCat(name, dn, tn) { if (tn > 0) cats.push({ name: name, d: dn, t: tn, p: Math.round(dn / tn * 100) }) }
+    addCat('Привычки', H.d, H.t);
+    addCat('Чек-лист', C.d, C.t);
+    addCat('Фокус дня', F.d, F.t);
+    addCat('Задачи', tasksDone, tasksTotal);
+    addCat('Тренировки', trainTotal, trainHasData ? days.length : 0);
+    addCat('Контент', contentPublished, contentPlacements);
+    var conc = el('section', 'card st-conclusion');
+    conc.appendChild(el('h3', '', 'Главный вывод'));
+    var cg = el('div', 'st-concl-grid');
+    var anyCatDone = cats.some(function(c) { return c.d > 0 }),
+      strong = cats.filter(function(c) { return c.p > 0 }).sort(function(a, b) { return b.p - a.p }).slice(0, 2),
+      weak = anyCatDone ? cats.filter(function(c) { return c.p < 70 }).sort(function(a, b) { return a.p - b.p }).slice(0, 2) : [];
+    var s1 = el('div', 'st-concl-item good');
+    s1.appendChild(el('span', 'st-concl-l', 'Сильные стороны'));
+    s1.appendChild(el('p', '', strong.length ? strong.map(function(c) { return c.name + ' — ' + c.p + '% (' + c.d + ' из ' + c.t + ')' }).join('; ') + '.' : 'Пока нечего выделить: за период нет выполненных действий.'));
+    var s2 = el('div', 'st-concl-item warn');
+    s2.appendChild(el('span', 'st-concl-l', 'Точки внимания'));
+    s2.appendChild(el('p', '', (!cats.length || !anyCatDone) ? 'Недостаточно данных для анализа.' : weak.length ? weak.map(function(c) { return c.name + ' — ' + c.p + '% (' + c.d + ' из ' + c.t + ')' }).join('; ') + '.' : 'Явных провалов нет — все основные показатели выше 70%.'));
+    cg.appendChild(s1); cg.appendChild(s2);
+    conc.appendChild(cg);
+    var cmpLine = [];
+    if (deltaPP !== null) cmpLine.push('Общее выполнение: ' + curPct + '% против ' + prevPct + '% в предыдущем периоде (' + (deltaPP > 0 ? '+' : '') + deltaPP + ' п.п.).');
+    else if (O.t > 0) cmpLine.push('Сравнение с предыдущим периодом: нет данных.');
+    if (wDelta !== null && wDelta !== 0) cmpLine.push('Вес изменился на ' + (wDelta > 0 ? '+' : '−') + nfmt(Math.abs(wDelta)) + ' кг.');
+    if (contentPublished > 0) cmpLine.push('Опубликовано площадок: ' + contentPublished + '.');
+    if (cmpLine.length) conc.appendChild(el('p', 'st-concl-cmp', cmpLine.join(' ')));
+    f.appendChild(conc);
     return f
   }
+
   var pageDel = null;
 
   function tabList() { S.hiddenTabs = S.hiddenTabs || {}; var t = TABS.filter(function(x) { return !S.hiddenTabs[x[0]] }).slice();
