@@ -2089,6 +2089,7 @@ body.pj-modal-open{overflow:hidden}
 }
 
 /* ================= 9a2. Трекер: карточки как в макете + перетаскивание ================= */
+.wrap:has(.trk){max-width:1720px}
 .trk>h2{margin:0}
 .trk-stats{display:flex;align-items:center;gap:0;padding:12px 18px;border-radius:18px}
 .trk-stats .trk-stat{flex:1;min-width:0;padding:2px 18px;border-left:1px solid var(--line-soft);display:grid;gap:1px}
@@ -2099,8 +2100,8 @@ body.pj-modal-open{overflow:hidden}
 .trk-stats .trk-add{flex:none;margin-left:18px;height:38px;padding:0 16px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-size:12.5px;font-weight:650;white-space:nowrap}
 .trk-stats .trk-add:hover{background:var(--accent-hover)}
 
-.trk-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:12px;align-items:start}
-.tr-card{display:flex;flex-direction:column;gap:9px;min-width:0;padding:14px 15px 13px;border-radius:18px;background:var(--tr-bg,var(--card));--tr-c:var(--accent);--tr-on:var(--accent-ink)}
+.trk-list{display:grid;grid-template-columns:repeat(var(--tr-cols,1),minmax(0,1fr));gap:12px;align-items:stretch}
+.tr-card{display:flex;flex-direction:column;gap:9px;min-width:0;padding:14px 15px 13px;border-radius:18px;background:var(--tr-bg,var(--card));--tr-c:var(--accent);--tr-on:var(--accent-ink);container-type:inline-size}
 .tr-card.tr-wide{grid-column:1/-1;padding:16px 20px 14px;gap:10px}
 .tr-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
 .tr-head-main{flex:1;min-width:0;cursor:grab;touch-action:none;user-select:none;border-radius:8px}
@@ -2113,6 +2114,9 @@ body.pj-modal-open{overflow:hidden}
 .tr-menu-pop{min-width:190px}
 
 .tr-info{display:grid;gap:7px;min-width:0}
+.tr-strow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;min-width:0}
+.tr-strow .tr-statusline{flex:none}
+.tr-strow .tr-prog-meta{margin-left:auto}
 .tr-period{font-size:11.5px;line-height:1.35;color:var(--mut);font-weight:500}
 .tr-statusline{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:650;line-height:1.3;min-width:0}
 .tr-st-ico{flex:none;display:block}
@@ -2126,13 +2130,14 @@ body.pj-modal-open{overflow:hidden}
 .tr-wide .tr-prog{flex:1;order:3;min-width:220px}
 
 .tr-prog{display:flex;align-items:center;gap:9px;min-width:0}
+.tr-info>.tr-prog .tr-bar{width:100%}
 .tr-bar{flex:1;height:7px;border-radius:99px;background:var(--fill);overflow:hidden;min-width:0}
 .tr-bar i{display:block;height:100%;border-radius:99px;background:var(--tr-c);transition:width .25s ease}
 .tr-prog-meta{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
 .tr-prog-meta .tr-sep{color:var(--mut);font-weight:500}
 .tr-prog-meta .tr-pct{font-weight:750}
 
-.tr-body{display:grid;gap:10px;min-width:0;padding-top:0}
+.tr-body{display:flex;flex-direction:column;gap:10px;min-width:0;flex:1 1 auto;padding-top:0}
 .tr-grid{--cbs:17px;--cbg:3px;display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--tr-per,1) * var(--cbs) + (var(--tr-per,1) - 1) * var(--cbg) + 4px),1fr));gap:6px 4px;min-width:0;padding-top:2px}
 .tr-day{display:flex;align-items:center;justify-content:center;min-width:0;padding:0;border-radius:0;gap:0;background:transparent;box-shadow:none}
 .tr-day.today{background:transparent;box-shadow:none}
@@ -2146,8 +2151,9 @@ body.pj-modal-open{overflow:hidden}
 .tr-card.is-paused .tr-check,.tr-card.is-fin .tr-check{opacity:.62}
 .tr-check.on:disabled{opacity:.78}
 
-.tr-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding-top:4px}
-.tr-fstat{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.tr-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding-top:10px;margin-top:auto;border-top:1px solid var(--line-soft)}
+.tr-fstat{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:0 4px}
+.tr-foot .tr-fstat+.tr-fstat{border-left:1px solid var(--line-soft)}
 .tr-fh{display:inline-flex;align-items:center;gap:4px;color:var(--mut);font-size:10.5px;font-weight:600;line-height:14px;white-space:nowrap}
 .tr-fh svg{flex:none;display:block}
 .tr-fv{font-size:15px;font-weight:700;line-height:19px;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -2158,6 +2164,7 @@ body.pj-modal-open{overflow:hidden}
 .tr-wide .tr-fh{color:var(--mut);font-size:12px}
 .tr-wide .tr-fv{font-size:18px;line-height:22px}
 .tr-card.is-collapsed .tr-body{display:none}
+.tr-card.is-collapsed{align-self:start}
 
 /* Перетаскивание карточек */
 .tr-card.is-drag{opacity:.45;outline:2px dashed var(--ring);outline-offset:2px}
@@ -2193,6 +2200,81 @@ body.tr-dragging .tr-card{cursor:grabbing}
 @media(max-width:760px){
   .tr-foot .tr-fh{font-size:10px;gap:4px}
   .tr-foot .tr-fh svg{width:15px;height:15px}
+}
+
+/* Трекер: компактные карточки, когда блоков в ряду много */
+@container (max-width:240px){
+  .tr-card{gap:7px}
+  .tr-name{font-size:13px}
+  .tr-period{font-size:10.5px}
+  .tr-info{gap:5px}
+  .tr-statusline{font-size:11px;gap:4px}
+  .tr-st-ico{width:13px;height:13px}
+  .tr-prog-meta{font-size:10.5px;gap:3px}
+  .tr-foot{padding-top:8px}
+  .tr-fstat{padding:0 2px}
+  .tr-foot .tr-fh{font-size:8.5px;gap:2px}
+  .tr-foot .tr-fh svg{width:11px;height:11px}
+  .tr-fv{font-size:14px;line-height:17px}
+  .tr-check{font-size:9.5px}
+}
+@container (max-width:212px){
+  .tr-foot .tr-fh{font-size:8px;gap:1.5px}
+  .tr-foot .tr-fh svg{width:10px;height:10px}
+  .tr-fstat{padding:0 1px}
+  .tr-name{font-size:12.5px}
+  .tr-statusline{font-size:10.5px}
+  .tr-prog-meta{font-size:10px}
+}
+
+/* ================= Тело: карточка «Вес» с графиком (месяц / год) ================= */
+.bdy-wchart{display:flex;flex-direction:column;gap:4px;min-width:0;padding:16px 18px 12px;border-radius:20px}
+.bdy-wc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px}
+.bdy-wc-cap{font-size:12.5px;font-weight:650;line-height:1.2;color:var(--mut)}
+.bdy-chart-seg{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:11px;background:var(--fill)}
+.bdy-cseg-btn{height:26px;padding:0 12px;border-radius:8px;background:transparent;color:var(--mut);font-size:11.5px;font-weight:650;line-height:1;white-space:nowrap;transition:background .15s ease,color .15s ease}
+.bdy-cseg-btn:hover{color:var(--ink)}
+.bdy-cseg-btn.is-on{background:var(--accent);color:var(--accent-ink)}
+.bdy-cseg-btn.is-on:hover{background:var(--accent-hover);color:var(--accent-ink)}
+.bdy-wc-body{display:grid;grid-template-columns:minmax(128px,164px) minmax(0,1fr);align-items:center;gap:4px 14px;min-width:0}
+.bdy-wc-num{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;padding-bottom:8px}
+.bdy-wc-val{display:block;font-size:26px;font-weight:700;line-height:1.15;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bdy-wc-delta{display:inline-flex;align-items:center;gap:4px;padding:3px 8px 3px 6px;border-radius:999px;background:var(--fill);color:var(--mut);font-size:11.5px;font-weight:650;line-height:1.25;white-space:nowrap}
+.bdy-wc-delta.is-down{background:color-mix(in srgb,var(--good) 14%,var(--card));color:var(--good)}
+.bdy-wc-delta.is-up{background:color-mix(in srgb,var(--bad) 13%,var(--card));color:var(--bad)}
+.bdy-wc-delta.is-zero{background:var(--fill);color:var(--ink)}
+.bdy-wc-arr{font-size:12px;font-weight:700;line-height:1}
+.bdy-wc-dval{font-variant-numeric:tabular-nums}
+.bdy-wc-per{font-size:11px;line-height:1.2;color:var(--mut)}
+.bdy-wc-note{font-size:10.5px;line-height:1.3;color:var(--mut);padding-left:2px}
+.bdy-chart-wrap{position:relative;min-width:0}
+.bdy-wsvg{display:block;width:100%;height:auto;overflow:hidden}
+.bdy-wg0{stop-color:var(--accent);stop-opacity:.2}
+.bdy-wg1{stop-color:var(--accent);stop-opacity:0}
+.bdy-wline{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.bdy-warea{stroke:none}
+.bdy-wbase{stroke:var(--line-2);stroke-width:1.4;stroke-dasharray:3 4;stroke-linecap:round}
+.bdy-wlab{fill:var(--mut);font-size:10.5px;font-weight:600;font-family:inherit}
+.bdy-whit{fill:transparent;pointer-events:all}
+.bdy-wdot{fill:var(--accent);stroke:var(--card);stroke-width:1.6;transition:r .12s ease}
+.bdy-wpt{cursor:pointer;outline:none}
+.bdy-wpt:hover .bdy-wdot,.bdy-wpt:focus .bdy-wdot{stroke-width:2.4;r:5.4px}
+.bdy-wpt:focus-visible .bdy-wdot{stroke:var(--ring);stroke-width:2.4}
+.bdy-wpt.is-last .bdy-wdot{stroke-width:2}
+.bdy-wtip{position:absolute;left:0;top:0;z-index:6;display:flex;flex-direction:column;gap:1px;width:max-content;max-width:240px;padding:7px 10px;border-radius:10px;background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 22px rgba(20,15,40,.22);font-size:11px;line-height:1.3;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transform:translate(-50%,calc(-100% - 12px));transition:opacity .12s ease}
+.bdy-wtip.below{transform:translate(-50%,12px)}
+.bdy-wtip.on{opacity:1;visibility:visible}
+.bdy-wtip b{font-size:12.5px;font-weight:700}
+.bdy-wtip span{font-size:10.5px;opacity:.78;white-space:nowrap}
+.bdy-chart-empty{display:grid;place-items:center;min-height:150px;padding:10px;color:var(--mut);font-size:12px;text-align:center}
+.bdy-chart-wrap.is-empty{display:grid;place-items:center;min-height:150px}
+
+@media(max-width:760px){
+  .bdy-wchart{padding:14px 14px 10px}
+  .bdy-wc-body{grid-template-columns:minmax(0,1fr);gap:6px}
+  .bdy-wc-num{flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px 8px;padding-bottom:0}
+  .bdy-wc-val{font-size:23px}
+  .bdy-wc-note{display:none}
 }
 </style>
 </head>
@@ -3376,9 +3458,11 @@ body.tr-dragging .tr-card{cursor:grabbing}
     { key: 'thigh', name: 'Бедро', cols: ['thigh_l', 'thigh_r'], w: 1.3 },
     { key: 'calf', name: 'Икра', cols: ['calf_l', 'calf_r'], w: 1.2 }
   ];
-  var bdyOpenCols = '',
+  var BSHM = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'],
+    bdyOpenCols = '',
     bdyCalEdit = false,
-    bdyGoalEdit = false;
+    bdyGoalEdit = false,
+    bdyChartMode = 'month';
 
   function bdyCalDef() { return { title: 'Календарь активности', color: '', cats: [{ id: 'gym', name: 'Зал', color: '', sign: '' }, { id: 'sport', name: 'Другое', color: '', sign: '' }] } }
 
@@ -3526,83 +3610,155 @@ body.tr-dragging .tr-card{cursor:grabbing}
     top.appendChild(tools);
     f.appendChild(top);
 
-    /* ---------- 1. Текущий вес и цель по весу ---------- */
-    var wCard = el('section', 'card bdy-kpi bdy-kpi-w'),
-      wIco = el('span', 'bdy-kpi-ico'),
-      wB = el('div', 'bdy-kpi-b');
-    wCard.dataset.kpi = 'weight';
-    wIco.innerHTML = bdyIco('weight');
-    wB.appendChild(el('span', 'bdy-kpi-l', 'Текущий вес'));
-    wB.appendChild(el('b', 'bdy-kpi-v', last ? nfmt(last.fact) + ' кг' : '—'));
-    wB.appendChild(el('span', 'bdy-kpi-c', last ? 'замер ' + fdm(last.date) : 'нет замеров'));
-    wCard.appendChild(wIco);
-    wCard.appendChild(wB);
+    /* ---------- 1. Вес: текущий вес, результат за месяц/год и график ---------- */
+    var wc = el('section', 'card bdy-wchart');
+    wc.dataset.chart = 'weight';
+    var cMode = bdyChartMode === 'year' ? 'year' : 'month';
+    var wk = all.filter(function(r) { return typeof r.fact === 'number' });
 
-    var gCard = el('section', 'card bdy-kpi bdy-kpi-g'),
-      gIco = el('span', 'bdy-kpi-ico'),
-      gB = el('div', 'bdy-kpi-b');
-    gCard.dataset.kpi = 'goal';
-    gIco.innerHTML = bdyIco('target');
-    var hasGoal = typeof goal === 'number',
-      gEdit = !hasGoal || bdyGoalEdit,
-      gTop = el('div', 'bdy-kpi-top');
-    gTop.appendChild(el('label', 'bdy-kpi-l', 'Цель по весу на ' + BMN[mo].toLowerCase() + ' ' + y));
-    if (gEdit) {
-      gB.appendChild(gTop);
-      var gRow = el('div', 'bdy-goal-row'),
-        gi = bi('text', nfmt(goal), 'Цель по весу на месяц, кг', 'bdy-goal-in');
-      gi.id = 'bdyGoal';
-      gi.setAttribute('inputmode', 'decimal');
-      gi.placeholder = '—';
-      gi.style.width = Math.max(58, Math.round(17 * nfmt(goal).length) + 26) + 'px';
-      var goalCommit = function() {
-        if (!gi.isConnected || !gEdit) return;
-        var nv = bnum(gi.value);
-        bdyGoalEdit = false;
-        if (nv !== goal) setGoal('fact', nv);
-        else render()
-      };
-      gi.addEventListener('change', goalCommit);
-      gi.addEventListener('blur', goalCommit);
-      gi.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter') { e.preventDefault();
-          goalCommit() } else if (e.key === 'Escape' && hasGoal) { e.preventDefault();
-          gi.value = nfmt(goal);
-          bdyGoalEdit = false;
-          render() }
-      });
-      gRow.appendChild(gi);
-      gRow.appendChild(el('span', 'bdy-goal-unit', 'кг'));
-      gB.appendChild(gRow)
+    /* точки графика: по дням выбранного месяца или вес на конец каждого месяца года */
+    var wPts = [];
+    if (cMode === 'month') {
+      wk.forEach(function(r) {
+        if (r.date >= mS && r.date <= mE) {
+          var dd = parseInt(r.date.slice(8), 10);
+          wPts.push({ xf: dim > 1 ? (dd - 1) / (dim - 1) : 0.5, val: r.fact, date: r.date, top: nfmt(r.fact) + ' кг', sub: dd + ' ' + MG[mo] + ' ' + y })
+        }
+      })
     } else {
-      gTop.appendChild(btn('bdy-goal-edit', 'Изменить', function() { bdyGoalEdit = true;
-        render();
-        var inp = document.getElementById('bdyGoal');
-        if (inp) { inp.focus();
-          if (inp.select) inp.select() } }, 'Изменить цель по весу'));
-      gB.appendChild(gTop);
-      gB.appendChild(el('b', 'bdy-kpi-v', nfmt(goal) + ' кг'))
+      for (var mm = 0; mm < 12; mm++) {
+        var mk = y + '-' + p2(mm + 1),
+          lr = null;
+        wk.forEach(function(r) { if (r.date.slice(0, 7) === mk) lr = r });
+        if (lr) wPts.push({ xf: mm / 11, val: lr.fact, date: lr.date, top: nfmt(lr.fact) + ' кг', sub: 'на конец ' + MG[mm] + ' ' + y })
+      }
     }
-    var gDiffTxt = 'Укажите цель на месяц',
-      gDiffCls = '';
-    if (typeof goal === 'number' && last) {
-      var rem = r2(goal - last.fact),
-        gDir = 0;
-      if (startM !== null && startM !== goal) gDir = goal < startM ? -1 : 1;
-      else if (startM === null && last.fact !== goal) gDir = goal < last.fact ? -1 : 1;
-      if (rem === 0) { gDiffTxt = 'Цель достигнута'; gDiffCls = ' good' }
-      else if (gDir < 0) {
-        if (rem > 0) { gDiffTxt = 'Цель перевыполнена на ' + nfmt(rem) + ' кг'; gDiffCls = ' good' }
-        else gDiffTxt = 'Осталось сбросить ' + nfmt(Math.abs(rem)) + ' кг'
-      } else if (gDir > 0) {
-        if (rem < 0) { gDiffTxt = 'Цель перевыполнена на ' + nfmt(Math.abs(rem)) + ' кг'; gDiffCls = ' good' }
-        else gDiffTxt = 'Осталось набрать ' + nfmt(rem) + ' кг'
-      } else if (startM !== null) gDiffTxt = (rem > 0 ? 'Ниже цели на ' : 'Выше цели на ') + nfmt(Math.abs(rem)) + ' кг';
-      else gDiffTxt = (rem < 0 ? 'Осталось сбросить ' : 'Осталось набрать ') + nfmt(Math.abs(rem)) + ' кг'
-    } else if (typeof goal === 'number') gDiffTxt = 'Цель: ' + nfmt(goal) + ' кг';
-    gB.appendChild(el('span', 'bdy-kpi-c bdy-goal-diff' + gDiffCls, gDiffTxt));
-    gCard.appendChild(gIco);
-    gCard.appendChild(gB);
+
+    /* результат за период: последний вес минус первый в периоде (или предыдущий замер, если он один) */
+    var cDelta = null;
+    if (wPts.length >= 2) cDelta = r2(wPts[wPts.length - 1].val - wPts[0].val);
+    else if (wPts.length === 1) {
+      var prevW = null;
+      wk.forEach(function(r) { if (r.date < wPts[0].date) prevW = r.fact });
+      if (prevW !== null) cDelta = r2(wPts[0].val - prevW)
+    }
+
+    var wcTop = el('div', 'bdy-wc-top');
+    wcTop.appendChild(el('span', 'bdy-wc-cap', 'Вес'));
+    var seg = el('div', 'bdy-chart-seg');
+    seg.setAttribute('role', 'group');
+    seg.setAttribute('aria-label', 'Период графика веса');
+    [
+      ['month', 'Месяц'],
+      ['year', 'Год']
+    ].forEach(function(x) {
+      var sb = btn('bdy-cseg-btn' + (cMode === x[0] ? ' is-on' : ''), x[1], function() {
+        if (bdyChartMode !== x[0]) { bdyChartMode = x[0];
+          render() }
+      }, x[0] === 'year' ? 'Показать вес за год' : 'Показать вес за месяц');
+      sb.setAttribute('aria-pressed', cMode === x[0] ? 'true' : 'false');
+      seg.appendChild(sb)
+    });
+    wcTop.appendChild(seg);
+    wc.appendChild(wcTop);
+
+    var wcBody = el('div', 'bdy-wc-body'),
+      wcNum = el('div', 'bdy-wc-num');
+    wcNum.appendChild(el('b', 'bdy-wc-val', last ? nfmt(last.fact) + ' кг' : '—'));
+    var dCls = 'bdy-wc-delta' + (cDelta === null ? ' is-none' : cDelta < 0 ? ' is-down' : cDelta > 0 ? ' is-up' : ' is-zero'),
+      dEl = el('div', dCls),
+      dArrow = cDelta === null ? '' : cDelta < 0 ? '↓' : cDelta > 0 ? '↑' : '';
+    if (dArrow) dEl.appendChild(el('span', 'bdy-wc-arr', dArrow));
+    dEl.appendChild(el('span', 'bdy-wc-dval', cDelta === null ? '—' : (cDelta > 0 ? '+' : cDelta < 0 ? '−' : '') + nfmt(Math.abs(cDelta)) + ' кг'));
+    wcNum.appendChild(dEl);
+    wcNum.appendChild(el('span', 'bdy-wc-per', cMode === 'year' ? 'за год' : 'за месяц'));
+    wcBody.appendChild(wcNum);
+
+    (function() {
+      var wrap = el('div', 'bdy-chart-wrap');
+      if (!wPts.length) {
+        wrap.classList.add('is-empty');
+        wrap.appendChild(el('div', 'bdy-chart-empty', 'Нет данных о весе за этот период'));
+        wcBody.appendChild(wrap);
+        return
+      }
+      var W = window.innerWidth <= 760 ? 360 : 680,
+        H = 170,
+        PL = 22,
+        PR = 22,
+        PT = 16,
+        PB = 28,
+        bottom = H - PB,
+        pw = W - PL - PR,
+        ph = bottom - PT;
+      var vals = wPts.map(function(p) { return p.val }),
+        mn = Math.min.apply(null, vals),
+        mx = Math.max.apply(null, vals),
+        lo = mn,
+        hi = mx;
+      if (hi - lo < 0.8) { var mid = (hi + lo) / 2;
+        lo = mid - 0.5;
+        hi = mid + 0.5 } else { var pd = (hi - lo) * 0.16;
+        lo -= pd;
+        hi += pd }
+      var nodes = wPts.map(function(p) {
+        return { x: PL + p.xf * pw, y: PT + (1 - (p.val - lo) / (hi - lo)) * ph, p: p }
+      });
+      var d = 'M' + nodes[0].x.toFixed(1) + ' ' + nodes[0].y.toFixed(1);
+      for (var i = 0; i < nodes.length - 1; i++) {
+        var p0 = nodes[i - 1] || nodes[i],
+          p1 = nodes[i],
+          p2 = nodes[i + 1],
+          p3 = nodes[i + 2] || nodes[i + 1],
+          c1x = p1.x + (p2.x - p0.x) / 6,
+          c1y = p1.y + (p2.y - p0.y) / 6,
+          c2x = p2.x - (p3.x - p1.x) / 6,
+          c2y = p2.y - (p3.y - p1.y) / 6;
+        d += ' C' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ' ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1)
+      }
+      var area = nodes.length > 1 ? d + ' L' + nodes[nodes.length - 1].x.toFixed(1) + ' ' + bottom + ' L' + nodes[0].x.toFixed(1) + ' ' + bottom + ' Z' : '';
+      var inner = '<defs><linearGradient id="bdyWgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="bdy-wg0"/><stop offset="1" class="bdy-wg1"/></linearGradient></defs>';
+      if (nodes.length > 1) {
+        inner += '<path class="bdy-warea" d="' + area + '" fill="url(#bdyWgrad)"/>';
+        inner += '<path class="bdy-wline" d="' + d + '"/>'
+      } else {
+        inner += '<line class="bdy-wbase" x1="' + (PL + 10) + '" y1="' + (PT + ph / 2).toFixed(1) + '" x2="' + (W - PR - 10) + '" y2="' + (PT + ph / 2).toFixed(1) + '"/>'
+      }
+      var labs = [];
+      if (cMode === 'month') {
+        for (var ld = 1; ld <= dim; ld += 4) labs.push({ x: PL + (dim > 1 ? (ld - 1) / (dim - 1) : 0.5) * pw, t: ld + ' ' + BSHM[mo] })
+      } else {
+        for (var lm = 0; lm < 12; lm++) labs.push({ x: PL + (lm / 11) * pw, t: BSHM[lm] })
+      }
+      labs.forEach(function(l) { inner += '<text class="bdy-wlab" x="' + l.x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + l.t + '</text>' });
+      nodes.forEach(function(n, idx) {
+        inner += '<g class="bdy-wpt' + (idx === nodes.length - 1 ? ' is-last' : '') + '" data-i="' + idx + '" tabindex="0" role="button" aria-label="' + n.p.sub + ': ' + n.p.top + '">' +
+          '<circle class="bdy-whit" cx="' + n.x.toFixed(1) + '" cy="' + n.y.toFixed(1) + '" r="13"/>' +
+          '<circle class="bdy-wdot" cx="' + n.x.toFixed(1) + '" cy="' + n.y.toFixed(1) + '" r="' + (nodes.length === 1 ? 5 : idx === nodes.length - 1 ? 4.2 : 3.2) + '"/></g>'
+      });
+      wrap.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" class="bdy-wsvg" role="img" aria-label="График веса: ' + (cMode === 'year' ? 'за ' + y + ' год' : BMN[mo] + ' ' + y) + '">' + inner + '</svg>';
+      wcBody.appendChild(wrap);
+      var svg = wrap.querySelector('svg');
+      var tip = el('div', 'bdy-wtip');
+      tip.setAttribute('role', 'status');
+      wrap.appendChild(tip);
+      function showTip(idx) {
+        var n = nodes[idx];
+        if (!n) return;
+        tip.innerHTML = '<b>' + n.p.top + '</b><span>' + n.p.sub + '</span>';
+        tip.style.left = Math.max(12, Math.min(88, n.x / W * 100)).toFixed(1) + '%';
+        tip.style.top = (n.y / H * 100).toFixed(1) + '%';
+        tip.classList.toggle('below', n.y / H < 0.46);
+        tip.classList.add('on')
+      }
+      function hideTip() { tip.classList.remove('on') }
+      [].forEach.call(svg.querySelectorAll('.bdy-wpt'), function(g, idx) {
+        ['pointerenter', 'mouseenter', 'focus', 'click'].forEach(function(evn) { g.addEventListener(evn, function() { showTip(idx) }) });
+        ['pointerleave', 'mouseleave', 'blur'].forEach(function(evn) { g.addEventListener(evn, hideTip) })
+      })
+    })();
+    wc.appendChild(wcBody);
+    wc.appendChild(el('span', 'bdy-wc-note', cMode === 'year' ? 'Точки — вес на конец каждого месяца' : 'Точки — замеры веса за месяц'));
 
     /* ---------- 2. Календарь активности: редактируемый блок-матрица 12×31 (как блок в «Состоянии») ---------- */
     function calCard() {
@@ -4054,15 +4210,12 @@ body.tr-dragging .tr-card{cursor:grabbing}
       return mc
     }
 
-    /* раскладка: слева сверху календарь активности; справа сверху «Цель по весу» + «Текущий вес», ниже таблицы замеров */
+    /* раскладка: слева сверху календарь активности; справа сверху карточка «Вес» с графиком, ниже таблицы замеров */
     var grid = el('div', 'bdy-grid'),
       leftCol = el('div', 'bdy-left-col'),
-      rightCol = el('div', 'bdy-right-col'),
-      topRow = el('div', 'bdy-toprow');
+      rightCol = el('div', 'bdy-right-col');
     leftCol.appendChild(calCard());
-    topRow.appendChild(gCard);
-    topRow.appendChild(wCard);
-    rightCol.appendChild(topRow);
+    rightCol.appendChild(wc);
     rightCol.appendChild(tc);
     rightCol.appendChild(measCard());
     grid.appendChild(leftCol);
@@ -5602,10 +5755,8 @@ body.tr-dragging .tr-card{cursor:grabbing}
     if (st.full) sl.title = st.full;
     sl.innerHTML = trStatusIcon(st.icon);
     sl.appendChild(el('span', '', st.text));
-    info.appendChild(sl);
 
-    var pr = el('div', 'tr-prog'),
-      bar = el('div', 'tr-bar'),
+    var bar = el('div', 'tr-bar'),
       fill = el('i');
     fill.style.width = pct + '%';
     bar.appendChild(fill);
@@ -5614,13 +5765,25 @@ body.tr-dragging .tr-card{cursor:grabbing}
     bar.setAttribute('aria-valuemax', '100');
     bar.setAttribute('aria-valuenow', String(pct));
     bar.setAttribute('aria-label', 'Прогресс трекера «' + t.title + '»');
-    pr.appendChild(bar);
     var pmeta = el('div', 'tr-prog-meta');
     pmeta.appendChild(el('span', 'tr-cnt', done + ' из ' + total));
     pmeta.appendChild(el('span', 'tr-sep', '·'));
     pmeta.appendChild(el('span', 'tr-pct', pct + '%'));
-    pr.appendChild(pmeta);
-    info.appendChild(pr);
+    if (wide) {
+      info.appendChild(sl);
+      var pr = el('div', 'tr-prog');
+      pr.appendChild(bar);
+      pr.appendChild(pmeta);
+      info.appendChild(pr);
+    } else {
+      var strow = el('div', 'tr-strow');
+      strow.appendChild(sl);
+      strow.appendChild(pmeta);
+      info.appendChild(strow);
+      var pr2 = el('div', 'tr-prog');
+      pr2.appendChild(bar);
+      info.appendChild(pr2);
+    }
     c.appendChild(info);
 
     var body = el('div', 'tr-body');
@@ -5677,6 +5840,18 @@ body.tr-dragging .tr-card{cursor:grabbing}
     body.appendChild(foot);
     c.appendChild(body);
     return c
+  }
+
+  function trLayout() {
+    [].forEach.call(document.querySelectorAll('.trk-list'), function(list) {
+      var n = list.querySelectorAll('.tr-card:not(.tr-wide)').length,
+        cs = getComputedStyle(list),
+        gap = parseFloat(cs.columnGap || cs.gap) || 0,
+        w = list.clientWidth || 0,
+        maxC = Math.max(1, Math.floor((w + gap) / (196 + gap))),
+        cols = Math.max(1, Math.min(n || 1, maxC, 4));
+      list.style.setProperty('--tr-cols', String(cols))
+    })
   }
 
   function vTracker() {
@@ -7468,6 +7643,7 @@ body.tr-dragging .tr-card{cursor:grabbing}
       else gear.removeAttribute('aria-current') }
     view.textContent = '';
     view.appendChild((({ today: vToday, focus: vFocus, tasks: vTasks, projects: vProjects, mood: vMood, body: vBody, tracker: vTracker, stats: vStats, settings: vSettings })[tab] || function() { return vPage(tab.slice(2)) })());
+    if (tab === 'tracker') trLayout();
     var pjModalEl = (tab === 'projects' || tab === 'settings') ? pjModalNode() : null;
     if (pjModalEl) view.appendChild(pjModalEl);
     document.body.classList.toggle('pj-modal-open', !!pjModalEl);
@@ -7544,6 +7720,7 @@ body.tr-dragging .tr-card{cursor:grabbing}
   document.getElementById('theme').addEventListener('click', function() { var t = curTheme() === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', t); try { localStorage.setItem(TK, t) } catch (e) {} themeLabel() });
   window.addEventListener('resize', themeLabel);
+  window.addEventListener('resize', function() { if (tab === 'tracker') trLayout() });
   fromHash();
 
   // Облачная авторизация и синхронизация
