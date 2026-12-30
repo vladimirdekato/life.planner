@@ -1989,6 +1989,104 @@ body.pj-modal-open{overflow:hidden}
 @media(max-width:760px){
   .pj-mday{height:40px}
 }
+
+/* ================= 14b. Общий календарь проектов: единая карточка (календарь + панель дня) ================= */
+.pj-head-tools{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.pj-head-tools .pj-cal-modes{background:var(--card)}
+.pj-head-tools .pj-today{height:32px;padding:0 12px;border-radius:10px;background:var(--card);color:var(--ink);font-size:12px;font-weight:600;white-space:nowrap}
+.pj-head-tools .pj-today:hover{background:var(--accent-soft)}
+
+.pj-cal-card.pj-cal-shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);align-items:stretch;padding:20px 22px;border-radius:22px;gap:0}
+.pj-cal-main{min-width:0;padding-right:20px;display:flex;flex-direction:column}
+.pj-cal-bar{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;align-items:center;gap:8px;margin-bottom:14px}
+.pj-cal-bar .pj-arr{width:38px;height:38px;border-radius:12px;background:var(--fill);color:var(--ink);font-size:21px;line-height:1;display:grid;place-items:center}
+.pj-cal-bar .pj-arr:hover{background:var(--fill-2)}
+.pj-cal-bar .pj-period{min-width:0;padding:0;text-align:center;font-size:21px;font-weight:750;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.pj-cal-shell .pj-dow{gap:6px;margin-bottom:8px}
+.pj-cal-shell .pj-dow span{font-size:11px;font-weight:650;color:var(--mut)}
+.pj-cal-shell .pj-grid{gap:6px}
+.pj-cal-shell .pj-cell{min-height:64px;padding:6px 4px;border-radius:13px;background:var(--fill);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;transition:background .15s ease,box-shadow .15s ease,transform .1s ease}
+.pj-cal-shell .pj-cell:hover{background:var(--fill-2)}
+.pj-cal-shell .pj-cell.pj-pad{background:transparent;pointer-events:none}
+.pj-cal-shell .pj-cell.is-today:not(.is-sel){box-shadow:inset 0 0 0 1.5px var(--ring)}
+.pj-cal-shell .pj-cell.is-sel{background:var(--accent);box-shadow:none}
+.pj-cal-shell .pj-cell.is-sel:hover{background:var(--accent-hover)}
+.pj-cal-shell .pj-dnum{width:auto;height:auto;border-radius:0;background:none;box-shadow:none;font-size:13px;font-weight:650;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.pj-cal-shell .pj-cell.is-today .pj-dnum{box-shadow:none}
+.pj-cal-shell .pj-cell.is-sel .pj-dnum{background:none;color:var(--accent-ink);box-shadow:none;font-weight:750}
+.pj-cal-shell .pj-gdots{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px;min-height:6px;max-width:100%}
+.pj-cal-shell .pj-gdot{display:block;width:6px;height:6px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.16)}
+.pj-cal-shell .pj-cell.is-sel .pj-gdot{box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+.pj-cal-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.pj-cal-legend .pj-lg{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px 0 9px;border-radius:10px;background:var(--fill);color:var(--ink);font-size:11.5px;font-weight:650;max-width:100%}
+.pj-cal-legend .pj-lg span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pj-cal-legend .pj-lg .pj-dot{width:8px;height:8px}
+
+.pj-details.pj-cal-side{border-left:1px solid var(--line-soft);padding:0 0 0 20px;border-radius:0;background:transparent;display:flex;flex-direction:column;min-width:0;gap:0}
+.pj-day-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px;padding:2px 2px 0}
+.pj-day-head h3{margin:0;font-size:22px;font-weight:750;letter-spacing:-.02em;color:var(--ink);line-height:1.15}
+.pj-day-date{flex:none;font-size:13px;font-weight:650;color:color-mix(in srgb,var(--accent) 55%,var(--mut));white-space:nowrap}
+.pj-cal-list{display:grid;gap:9px;align-content:start;flex:1;min-width:0}
+.pj-cal-item{display:flex;align-items:flex-start;gap:10px;min-width:0;padding:11px 12px;border-radius:14px;background:var(--fill);cursor:pointer;transition:background .15s ease,color .15s ease}
+.pj-cal-item:hover,.pj-cal-item:focus-visible{background:var(--accent);color:var(--accent-ink)}
+.pj-cal-item:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.pj-cal-dot{flex:none;width:9px;height:9px;border-radius:50%;margin-top:4px;transition:box-shadow .15s ease}
+.pj-cal-item:hover .pj-cal-dot{box-shadow:0 0 0 2px rgba(255,255,255,.38)}
+.pj-cal-body{flex:1;min-width:0;display:grid;gap:3px}
+.pj-cal-title{font-size:13.5px;font-weight:700;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
+.pj-cal-item:hover .pj-cal-title{color:var(--accent-ink)}
+.pj-cal-meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 7px;font-size:11.5px;line-height:1.35;color:var(--mut);min-width:0}
+.pj-cal-time{font-weight:600;font-variant-numeric:tabular-nums;color:var(--mut)}
+.pj-cal-status{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--mut);white-space:nowrap}
+.pj-cal-status i{display:block;width:5px;height:5px;border-radius:50%;flex:none}
+.pj-cal-item:hover .pj-cal-time,.pj-cal-item:hover .pj-cal-status{color:color-mix(in srgb,var(--accent-ink) 84%,transparent)}
+.pj-cal-nets{flex:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;max-width:58%}
+.pj-cal-net{display:inline-flex;align-items:center;gap:4px;padding:2px 9px 2px 3px;border-radius:999px;background:var(--card);color:var(--ink);font-size:10.5px;font-weight:650;line-height:1.2;white-space:nowrap;box-shadow:0 1px 3px rgba(30,25,60,.07)}
+.pj-cal-net .pj-nicon-sm{width:16px;height:16px;border-radius:50%;font-size:6px}
+.pj-cal-item:hover .pj-cal-net{background:#FFFFFF;color:#231F36}
+.pj-cal-side .pj-empty-note{margin:0 0 10px}
+.pj-det-foot{display:flex;justify-content:flex-end;padding-top:12px;margin-top:auto}
+.pj-det-add{width:40px;height:40px;border-radius:50%;border:2px solid var(--accent);background:var(--card);color:var(--accent);font-size:21px;font-weight:500;line-height:1;display:grid;place-items:center;transition:background .15s ease,color .15s ease,transform .1s ease}
+.pj-det-add:hover{background:var(--accent);color:var(--accent-ink)}
+
+/* Годовой режим: компактные цветные точки (цвет проекта) */
+.pj-yday{height:31px;gap:1px;padding:1px 0}
+.pj-yday .pj-gdots-sm{gap:1.5px;min-height:3px;margin-top:1px;max-width:100%}
+.pj-yday .pj-gdot{width:3px;height:3px;box-shadow:none}
+.pj-yday.is-sel .pj-gdot{box-shadow:0 0 0 0.5px rgba(255,255,255,.25)}
+
+@media(max-width:1100px){
+  .pj-cal-card.pj-cal-shell{grid-template-columns:minmax(0,1fr)}
+  .pj-cal-main{padding-right:0}
+  .pj-details.pj-cal-side{border-left:0;border-top:1px solid var(--line-soft);padding:16px 0 0;margin-top:16px}
+}
+@media(max-width:760px){
+  .pj-head-tools{width:100%;margin-left:0;justify-content:space-between}
+  .pj-head-tools .pj-cal-modes{flex:1 1 auto}
+  .pj-head-tools .pj-today{flex:none}
+  .pj-cal-card.pj-cal-shell{padding:14px}
+  .pj-cal-bar{grid-template-columns:34px minmax(0,1fr) 34px;margin-bottom:10px}
+  .pj-cal-bar .pj-arr{width:34px;height:34px;border-radius:11px;font-size:19px}
+  .pj-cal-bar .pj-period{font-size:18px}
+  .pj-cal-shell .pj-dow{gap:3px;margin-bottom:6px}
+  .pj-cal-shell .pj-dow span{font-size:10px}
+  .pj-cal-shell .pj-grid{gap:4px}
+  .pj-cal-shell .pj-cell{min-height:52px;padding:4px 2px;border-radius:10px;gap:3px}
+  .pj-cal-shell .pj-dnum{font-size:12px}
+  .pj-cal-shell .pj-gdot{width:5px;height:5px}
+  .pj-cal-legend{margin-top:10px}
+  .pj-cal-legend .pj-lg{height:28px;padding:0 9px 0 8px;font-size:11px}
+  .pj-day-head h3{font-size:19px}
+  .pj-day-date{font-size:12px}
+  .pj-cal-item{padding:9px 10px;gap:8px;border-radius:12px}
+  .pj-cal-title{font-size:12.5px}
+  .pj-cal-nets{max-width:48%}
+  .pj-cal-net{padding:1px 7px 1px 2px;font-size:10px}
+  .pj-cal-net .pj-nicon-sm{width:15px;height:15px}
+  .pj-det-add{width:38px;height:38px}
+  .pj-yday{height:30px}
+}
 </style>
 </head>
 <body>
@@ -6069,6 +6167,23 @@ body.pj-modal-open{overflow:hidden}
     var head = el('div', 'pj-head');
     head.appendChild(el('h2', '', 'Проекты'));
     head.appendChild(pjSubtabs());
+    if (pjTab === 'calendar') {
+      var tool = el('div', 'pj-head-tools'),
+        ms = el('div', 'pj-seg pj-cal-modes');
+      ms.setAttribute('role', 'group');
+      ms.setAttribute('aria-label', 'Режим календаря');
+      [['year', 'Год'], ['month', 'Месяц'], ['week', 'Неделя']].forEach(function(m) {
+        var b = btn('', m[1], function() { pjMode = m[0]; render() });
+        b.setAttribute('aria-pressed', String(pjMode === m[0]));
+        ms.appendChild(b)
+      });
+      tool.appendChild(ms);
+      tool.appendChild(btn('pj-today', 'Сегодня', function() { var n = new Date();
+        pjAnchor = new Date(n);
+        pjSel = new Date(n);
+        render() }, 'Перейти к сегодняшней дате'));
+      head.appendChild(tool)
+    }
     f.appendChild(head);
     if (pjTab === 'projects') pjProjectsView(f); else pjCalendarView(f);
     return f
@@ -6085,46 +6200,48 @@ body.pj-modal-open{overflow:hidden}
     var evs = pjEvents(), byDate = {}, gByDate = {};
     evs.forEach(function(e) { (byDate[e.date] = byDate[e.date] || []).push(e) });
     Object.keys(byDate).forEach(function(k) { gByDate[k] = pjGroupByPost(byDate[k]) });
-    var a = pjAnchor, selKey = iso(pjSel), todayKey = iso(new Date());
+    var a = pjAnchor, todKey = iso(new Date());
     var card = el('section', 'card pj-cal-card');
-    var bar = el('div', 'pj-bar');
-    var seg = el('div', 'pj-seg');
-    seg.setAttribute('role', 'group');
-    seg.setAttribute('aria-label', 'Режим календаря');
-    [['year', 'Год'], ['month', 'Месяц'], ['week', 'Неделя']].forEach(function(m) {
-      var b = btn('', m[1], function() { pjMode = m[0]; render() });
-      b.setAttribute('aria-pressed', String(pjMode === m[0]));
-      seg.appendChild(b)
-    });
-    bar.appendChild(seg);
-    var nav = el('div', 'pj-nav');
-    nav.appendChild(btn('pj-arr', '‹', function() {
+    var bar = el('div', 'pj-cal-bar');
+    bar.appendChild(btn('pj-arr pj-cal-prev', '‹', function() {
       if (pjMode === 'year') pjAnchor = new Date(a.getFullYear() - 1, 0, 1);
       else if (pjMode === 'week') { pjAnchor = addD(a, -7); pjSel = addD(pjSel || a, -7) }
       else { pjAnchor = new Date(a.getFullYear(), a.getMonth() - 1, 1); pjSel = pjSetSelInMonth(pjAnchor.getFullYear(), pjAnchor.getMonth()) }
       render()
     }, 'Предыдущий период'));
     var titleTxt = pjMode === 'year' ? String(a.getFullYear()) : pjMode === 'week' ? pjWeekLabel(a) : MN[a.getMonth()] + ' ' + a.getFullYear();
-    nav.appendChild(el('span', 'pj-period', titleTxt));
-    nav.appendChild(btn('pj-arr', '›', function() {
+    bar.appendChild(el('span', 'pj-period', titleTxt));
+    bar.appendChild(btn('pj-arr pj-cal-next', '›', function() {
       if (pjMode === 'year') pjAnchor = new Date(a.getFullYear() + 1, 0, 1);
       else if (pjMode === 'week') { pjAnchor = addD(a, 7); pjSel = addD(pjSel || a, 7) }
       else { pjAnchor = new Date(a.getFullYear(), a.getMonth() + 1, 1); pjSel = pjSetSelInMonth(pjAnchor.getFullYear(), pjAnchor.getMonth()) }
       render()
     }, 'Следующий период'));
-    nav.appendChild(btn('pj-today', 'Сегодня', function() { var n = new Date();
-      pjAnchor = new Date(n); pjSel = new Date(n); render() }, 'Перейти к сегодняшней дате'));
-    bar.appendChild(nav);
-    card.appendChild(bar);
-    if (pjMode === 'year') card.appendChild(pjYearGrid(a, gByDate, iso(pjSel), todayKey));
-    else if (pjMode === 'week') { card.appendChild(pjWeekGrid(a, byDate, iso(pjSel), todayKey)) }
-    else { card.appendChild(pjMonthGrid(a, gByDate, iso(pjSel), todayKey)) }
+    var projs = pjNorm().list.slice();
     if (pjMode === 'month') {
-      var layout = el('div', 'pj-cal-layout');
-      layout.appendChild(card);
-      layout.appendChild(pjDetails(evs, gByDate[iso(pjSel)] || []));
-      f.appendChild(layout)
-    } else f.appendChild(card);
+      card.classList.add('pj-cal-shell');
+      var main = el('div', 'pj-cal-main');
+      main.appendChild(bar);
+      main.appendChild(pjMonthGrid(a, gByDate, iso(pjSel), todKey));
+      if (projs.length) {
+        var lg = el('div', 'pj-cal-legend');
+        projs.forEach(function(p) {
+          var chip = el('span', 'pj-lg');
+          chip.appendChild(pjDot(p.color));
+          chip.appendChild(el('span', '', p.name));
+          lg.appendChild(chip)
+        });
+        main.appendChild(lg)
+      }
+      card.appendChild(main);
+      card.appendChild(pjDetails(evs, gByDate[iso(pjSel)] || [], projs));
+      f.appendChild(card);
+      return f
+    }
+    card.appendChild(bar);
+    if (pjMode === 'year') card.appendChild(pjYearGrid(a, gByDate, iso(pjSel), todKey));
+    else card.appendChild(pjWeekGrid(a, byDate, iso(pjSel), todKey));
+    f.appendChild(card);
     return f
   }
 
@@ -6139,19 +6256,24 @@ body.pj-modal-open{overflow:hidden}
     var grid = el('div', 'pj-grid');
     for (var p = 0; p < lead; p++) grid.appendChild(el('span', 'pj-cell pj-pad'));
     for (var d = 1; d <= dim; d++)(function(day) {
-      var dt = new Date(y, m, day), kk = iso(dt), list = gByDate[kk] || [],
-        info = pjDayInfo(list);
+      var dt = new Date(y, m, day), kk = iso(dt), list = gByDate[kk] || [];
       var cell = el('div', 'pj-cell' + (kk === todayKey ? ' is-today' : '') + (kk === selKey ? ' is-sel' : '') + (list.length ? ' has-ev' : ''));
       cell.dataset.date = kk;
       cell.setAttribute('role', 'button');
       cell.tabIndex = 0;
-      var projCount = info.cols.length;
-      cell.setAttribute('aria-label', pjFmtFull(dt) + ', публикаций: ' + list.length + (projCount ? ', проектов: ' + projCount : ''));
-      cell.addEventListener('click', function() { pjSel = dt; render() });
+      cell.setAttribute('aria-label', pjFmtFull(dt) + ', публикаций: ' + list.length);
+      function pick() { pjSel = dt; render() }
+      cell.addEventListener('click', pick);
       cell.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault();
-          pjSel = dt; render() } });
+          pick() } });
       cell.appendChild(el('span', 'pj-dnum', String(day)));
-      if (list.length) cell.appendChild(pjDayMarkNode(info));
+      if (list.length) {
+        var dw = el('div', 'pj-gdots');
+        list.forEach(function(g) { var dot = el('i', 'pj-gdot');
+          dot.style.background = pjColor(g.color || (g.rep && g.rep.color), '#8E8E93');
+          dw.appendChild(dot) });
+        cell.appendChild(dw)
+      }
       grid.appendChild(cell)
     })(d);
     var used = lead + dim, total = Math.ceil(used / 7) * 7;
@@ -6177,12 +6299,18 @@ body.pj-modal-open{overflow:hidden}
         dim = new Date(y, m + 1, 0).getDate();
       for (var p = 0; p < lead; p++) grid.appendChild(el('span', ''));
       for (var d = 1; d <= dim; d++)(function(day) {
-        var dt = new Date(y, m, day), kk = iso(dt), list = gByDate[kk] || [], info = pjDayInfo(list);
+        var dt = new Date(y, m, day), kk = iso(dt), list = gByDate[kk] || [];
         var b = btn('pj-yday' + (kk === todayKey ? ' is-today' : '') + (kk === selKey ? ' is-sel' : '') + (list.length ? ' has-ev' : ''), '', function() { pjAnchor = new Date(dt); pjSel = dt;
           pjMode = 'month'; render() }, pjFmtFull(dt) + ', публикаций: ' + list.length);
         b.dataset.date = kk;
         b.appendChild(el('span', '', String(day)));
-        if (list.length) b.appendChild(pjDayMarkNode(info));
+        if (list.length) {
+          var dw = el('div', 'pj-gdots pj-gdots-sm');
+          list.forEach(function(g) { var dot = el('i', 'pj-gdot');
+            dot.style.background = pjColor(g.color || (g.rep && g.rep.color), '#8E8E93');
+            dw.appendChild(dot) });
+          b.appendChild(dw)
+        }
         grid.appendChild(b)
       })(d);
       card.appendChild(grid);
@@ -6215,60 +6343,82 @@ body.pj-modal-open{overflow:hidden}
     return box
   }
 
-  function pjDetails(evs, groups) {
-    var box = el('section', 'card pj-details'), d = pjSel;
-    var head = el('div', 'pj-det-head');
-    head.appendChild(el('h3', '', 'Публикации на ' + pjFmtFull(d)));
-    if (groups.length) head.appendChild(el('span', 'pj-mut', groups.length + ' ' + plural(groups.length, 'публикация', 'публикации', 'публикаций')));
+  function pjDetails(evs, groups, projects) {
+    var day = pjSel || new Date(),
+      box = el('aside', 'pj-details pj-cal-side');
+    var head = el('div', 'pj-det-head pj-day-head');
+    head.appendChild(el('h3', '', DN[(day.getDay() + 6) % 7]));
+    head.appendChild(el('span', 'pj-day-date', pjFmtFull(day)));
     box.appendChild(head);
     if (!evs.length) {
       box.appendChild(el('p', 'pj-empty-note', 'Пока нет ни одной публикации. Создайте проект и добавьте публикацию с площадками во вкладке «Проекты».'));
       box.appendChild(btn('pj-btn pj-btn-primary', 'Перейти к проектам', function() { pjTab = 'projects'; render() }));
       return box
     }
-    if (!groups.length) { box.appendChild(el('p', 'pj-empty-note', 'На этот день публикаций нет.')); return box }
-    var wrap = el('div', 'pj-det-list');
+    var wrap = el('div', 'pj-det-list pj-cal-list');
+    if (!groups.length) wrap.appendChild(el('p', 'pj-empty-note', 'На этот день публикаций нет.'));
     groups.forEach(function(g) {
-      var row = el('div', 'pj-ev-row pj-ev-group');
+      var row = el('div', 'pj-ev-row pj-cal-item');
       row.setAttribute('role', 'button');
       row.tabIndex = 0;
-      row.title = 'Открыть публикацию «' + g.title + '»';
-      row.addEventListener('click', function(e) { if (e.target && e.target.closest && e.target.closest('.pj-ev-open')) return;
-        pjOpenEventPost(g.rep) });
+      row.setAttribute('aria-label', 'Открыть публикацию «' + g.title + '» в проекте «' + g.projectName + '»');
+      function open() { pjOpenEventPost(g.rep) }
+      row.addEventListener('click', open);
       row.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault();
-          pjOpenEventPost(g.rep) } });
-      var main = el('div', 'pj-ev-main');
-      main.appendChild(pjDot(g.color));
-      main.appendChild(el('span', 'pj-ev-time', g.timeText || '—'));
-      var pb = el('span', 'pj-ev-proj', g.projectName);
-      pb.style.setProperty('--pc', g.color);
-      main.appendChild(pb);
-      main.appendChild(el('span', 'pj-ev-title', g.title));
-      main.appendChild(btn('pj-btn pj-btn-ghost pj-ev-open', 'Открыть', function(e) { if (e && e.stopPropagation) e.stopPropagation();
-        pjOpenEventPost(g.rep) }, 'Открыть публикацию «' + g.title + '» в проекте'));
-      row.appendChild(main);
-      var nets = el('div', 'pj-ev-nets');
+          open() } });
+      var dot = el('span', 'pj-cal-dot');
+      dot.style.background = pjColor(g.color || (g.rep && g.rep.color), '#8E8E93');
+      dot.title = g.projectName || '';
+      row.appendChild(dot);
+      var body = el('div', 'pj-cal-body');
+      body.appendChild(el('div', 'pj-cal-title', g.title || 'Без названия'));
+      var meta = el('div', 'pj-cal-meta');
+      meta.appendChild(el('span', 'pj-cal-time', g.timeText ? g.timeText.replace('–', ' – ') : 'Без времени'));
+      var seenSt = {};
       g.events.forEach(function(ev) {
-        var netObj = pjNetByName(ev.network), st = pjStatusById(ev.status), stId = st ? st.id : 'planned';
-        var tag = el('span', 'pj-net-tag', '');
-        tag.setAttribute('data-s', stId);
-        tag.style.setProperty('--stc', st ? st.color : '#8E8E93');
-        tag.appendChild(pjNetIcon(netObj, true));
-        tag.appendChild(el('i', 'pj-st-dot'));
-        tag.appendChild(document.createTextNode(ev.network || '—'));
-        tag.title = (ev.network || '') + ' · ' + (ev.format || '') + ' · ' + (st ? st.name : '') + (ev.time ? ' · ' + ev.time : '');
-        nets.appendChild(tag)
+        var st = pjStatusById(ev.status), stId = st ? st.id : 'planned';
+        if (seenSt[stId]) return;
+        seenSt[stId] = 1;
+        var se = el('span', 'pj-cal-status'),
+          si = el('i');
+        si.style.background = st ? st.color : '#8E8E93';
+        se.appendChild(si);
+        se.appendChild(document.createTextNode(st ? st.name : ''));
+        meta.appendChild(se)
       });
-      if (g.rep && g.rep.format) row.setAttribute('aria-label', g.title + ', ' + g.netText);
+      body.appendChild(meta);
+      row.appendChild(body);
+      var nets = el('div', 'pj-cal-nets'), seenNet = {};
+      g.events.forEach(function(ev) {
+        var nm = ev.network || '—';
+        if (seenNet[nm]) return;
+        seenNet[nm] = 1;
+        var netObj = pjNetByName(ev.network),
+          pill = el('span', 'pj-cal-net');
+        pill.appendChild(pjNetIcon(netObj, true));
+        pill.appendChild(el('span', 'pj-cal-net-n', nm));
+        nets.appendChild(pill)
+      });
       row.appendChild(nets);
       wrap.appendChild(row)
     });
     box.appendChild(wrap);
+    if (projects && projects.length) {
+      var foot = el('div', 'pj-det-foot');
+      foot.appendChild(btn('pj-det-add', '＋', function() {
+        var pr = pjProject(pjActiveId) || projects[0];
+        if (!pr) return;
+        pjOpenPost(pr, null, iso(pjSel || new Date()));
+        pjMenuOpen = '';
+        render()
+      }, 'Добавить публикацию на ' + pjFmtFull(day)));
+      box.appendChild(foot)
+    }
     return box
   }
 
   /* ---------- Подвкладка «Проекты» ---------- */
-  function pjOpenPost(pr, post) {
+  function pjOpenPost(pr, post, defDate) {
     pjFormMode = null;
     pjSetEdit = null;
     pjConfirm = null;
@@ -6278,7 +6428,7 @@ body.pj-modal-open{overflow:hidden}
       postId: post ? post.id : null,
       title: post ? (post.title || '') : '',
       note: post ? (post.note || '') : '',
-      placements: post ? post.placements.map(function(pl) { return { id: pl.id || uid(), network: pl.network || pjNets()[0], format: pl.format || pjFmts()[0], date: pl.date || '', time: pl.time || '', status: pl.status || pjDefaultStatusId() } }) : [{ id: uid(), network: pjDefNet(), format: pjDefFmt(), date: iso(pjCalSel || new Date()), time: '10:00', status: pjDefaultStatusId() }]
+      placements: post ? post.placements.map(function(pl) { return { id: pl.id || uid(), network: pl.network || pjNets()[0], format: pl.format || pjFmts()[0], date: pl.date || '', time: pl.time || '', status: pl.status || pjDefaultStatusId() } }) : [{ id: uid(), network: pjDefNet(), format: pjDefFmt(), date: defDate || iso(pjCalSel || new Date()), time: '10:00', status: pjDefaultStatusId() }]
     }
   }
 
