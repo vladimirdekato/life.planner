@@ -933,6 +933,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .bdy-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .bdy-top h2{margin:0}
 .bdy-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.bdy-tools .bdy-ghost{height:32px}
 .bdy-nav{display:flex;align-items:center;gap:8px}
 .bdy-month{min-width:150px;height:32px;padding:0 14px;border-radius:11px;background:var(--card);color:var(--ink);font-size:12.5px;font-weight:600;white-space:nowrap}
 .bdy-month:hover{background:var(--fill)}
@@ -941,7 +942,15 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 /* 1. Текущий вес и цель по весу */
 .bdy-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:14px;align-items:start}
 .bdy-left-col,.bdy-right-col{display:grid;gap:14px;align-content:start;min-width:0}
-.bdy-kpi{display:flex;align-items:center;gap:14px;min-width:0;padding:16px 18px;border-radius:20px}
+.bdy-toprow{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.bdy-kpi{display:flex;align-items:flex-start;gap:14px;min-width:0;padding:16px 18px;border-radius:20px}
+.bdy-kpi-goal{gap:12px}
+.bdy-kpi-goal .bdy-kpi-ico{width:38px;height:38px;border-radius:11px}
+.bdy-kpi-goal .bdy-kpi-ico svg{width:19px;height:19px}
+.bdy-kpi-goal .bdy-kpi-l{font-size:11.5px}
+.bdy-kpi-goal .bdy-goal-in{font-size:21px;height:32px}
+.bdy-kpi-goal .bdy-goal-unit{font-size:20px}
+.bdy-kpi-goal .bdy-kpi-c{font-size:11px}
 .bdy-kpi-ico{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:color-mix(in srgb,var(--ring) 17%,var(--card));color:color-mix(in srgb,var(--ring) 80%,var(--ink))}
 .bdy-kpi-b{display:grid;gap:2px;min-width:0;flex:1}
 .bdy-kpi-l{display:block;color:var(--mut);font-size:12px;font-weight:600}
@@ -956,7 +965,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 
 /* 2. Горизонтальный календарь активности */
 .bdy-card{padding:16px 18px;border-radius:20px;min-width:0}
-.bdy-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px;min-height:28px;margin-bottom:8px}
+.bdy-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px;min-height:32px;margin-bottom:8px}
 .bdy-head h3{margin:0;font-size:15px}
 .bdy-hl{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;min-width:0}
 .bdy-ctl{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:12px}
@@ -1255,9 +1264,18 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
   .kanban-inline-form input{flex-basis:100%}
 
   .bdy-card{padding:14px}
-  .bdy-kpi{padding:13px 14px;gap:11px}
-  .bdy-kpi-ico{width:38px;height:38px;border-radius:11px}
-  .bdy-kpi-v{font-size:23px}
+  .bdy-toprow{gap:10px}
+  .bdy-kpi{padding:12px 12px;gap:9px}
+  .bdy-kpi-ico{width:34px;height:34px;border-radius:10px}
+  .bdy-kpi-ico svg{width:18px;height:18px}
+  .bdy-kpi-v{font-size:21px}
+  .bdy-kpi-goal{padding:12px 12px;gap:8px}
+  .bdy-kpi-goal .bdy-kpi-ico{width:30px;height:30px;border-radius:9px}
+  .bdy-kpi-goal .bdy-kpi-ico svg{width:16px;height:16px}
+  .bdy-kpi-goal .bdy-goal-in{font-size:19px;height:28px}
+  .bdy-kpi-goal .bdy-goal-unit{font-size:18px}
+  .bdy-kpi-c{font-size:10.5px}
+  .bdy-kpi-l{font-size:11px}
   .bdy-tile{padding:14px}
   .bdy-tbl th:first-child,.bdy-tbl td:first-child{position:static}
   .bdy-wtbl{min-width:max(var(--tbl-min,0px),880px)}
@@ -2814,6 +2832,8 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
     dlCSV('zamery-tela-' + iso(new Date()) + '.csv', out)
   }
 
+  function exportAll() { exportResults(); exportMeas() }
+
   function vBody() {
     var B = S.body = S.body || {};
     /* данные прежних версий не удаляем: записи веса, история замеров тела, активность и абонемент остаются в состоянии */
@@ -2871,6 +2891,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
     var top = el('div', 'bdy-top'),
       tools = el('div', 'bdy-tools');
     top.appendChild(el('h2', '', 'Тело'));
+    tools.appendChild(btn('bdy-ghost bdy-export-all', 'Выгрузить', exportAll, 'Выгрузить обе таблицы замеров в CSV'));
     tools.appendChild(monthNav());
     top.appendChild(tools);
     f.appendChild(top);
@@ -3055,7 +3076,6 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
       ws = document.createElement('select');
     var hl = el('div', 'bdy-hl');
     hl.appendChild(el('h3', '', 'Таблица замеров'));
-    hl.appendChild(monthNav());
     hd.appendChild(hl);
     ws.setAttribute('aria-label', 'День замеров');
     [1, 2, 3, 4, 5, 6, 0].forEach(function(w) { var o = el('option', '', BWD[w]);
@@ -3066,14 +3086,13 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
       render() });
     ctl.appendChild(el('span', 'bdy-mut', 'День замеров'));
     ctl.appendChild(ws);
+    ctl.appendChild(colsUi('top', BCOLS.map(function(c) { return { key: c[0], name: c[0] === 'lost' ? 'Всего потеряно' : c[1], unit: c[0] === 'lost' ? 'кг' : c[2] } }), topVis, topAll, 'cols'));
     ctl.appendChild(btn('bdy-ghost', 'Добавить даты', function() {
       var have = {};
       rowsM.forEach(function(r) { have[r.date] = 1 });
       for (var d = 1; d <= dim; d++) { var k = key + '-' + p2(d); if (new Date(y, mo, d).getDay() === B.mday && !have[k]) B.rows.push({ id: uid(), date: k }) } save();
       render()
-    }));
-    ctl.appendChild(colsUi('top', BCOLS.map(function(c) { return { key: c[0], name: c[0] === 'lost' ? 'Всего потеряно' : c[1], unit: c[0] === 'lost' ? 'кг' : c[2] } }), topVis, topAll, 'cols'));
-    ctl.appendChild(btn('bdy-ghost', 'Выгрузить', exportResults, 'Выгрузить таблицу результатов в CSV'));
+    }, 'Добавить строки на каждый выбранный день недели'));
     ctl.appendChild(btn('bdy-add', '+ Запись', function() { B.rows.push({ id: uid(), date: (today >= mS && today <= mE) ? today : mS });
       save();
       render() }));
@@ -3157,10 +3176,15 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
         mctl = el('div', 'bdy-ctl'),
         mhl = el('div', 'bdy-hl');
       mhl.appendChild(el('h3', '', 'Замеры тела'));
-      mhl.appendChild(monthNav());
       mh.appendChild(mhl);
       mctl.appendChild(colsUi('meas', BMEAS.map(function(m) { return { key: m[0], name: m[1], unit: 'см' } }), measVis, measAll, 'measCols'));
-      mctl.appendChild(btn('bdy-ghost', 'Выгрузить', exportMeas, 'Выгрузить замеры тела в CSV'));
+      mctl.appendChild(btn('bdy-ghost', 'Добавить даты', function() {
+        var have = {};
+        B.meas.forEach(function(r) { have[r.date] = 1 });
+        for (var d = 1; d <= dim; d++) { var k = key + '-' + p2(d); if (new Date(y, mo, d).getDay() === B.mday && !have[k]) B.meas.push({ id: uid(), date: k, v: {}, fields: [] }) }
+        save();
+        render()
+      }, 'Добавить строки замеров тела на каждый выбранный день недели'));
       mctl.appendChild(btn('bdy-add', '+ Запись', function() {
         var used = {};
         B.meas.forEach(function(r) { used[r.date] = 1 });
@@ -3233,13 +3257,15 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
       return mc
     }
 
-    /* раскладка: слева «Текущий вес» и под ним календарь активности; справа «Цель по весу» и таблица замеров */
+    /* раскладка: слева сверху календарь активности; справа сверху «Цель по весу» + «Текущий вес», ниже таблицы замеров */
     var grid = el('div', 'bdy-grid'),
       leftCol = el('div', 'bdy-left-col'),
-      rightCol = el('div', 'bdy-right-col');
-    leftCol.appendChild(wCard);
+      rightCol = el('div', 'bdy-right-col'),
+      topRow = el('div', 'bdy-toprow');
     leftCol.appendChild(calCard());
-    rightCol.appendChild(gCard);
+    topRow.appendChild(gCard);
+    topRow.appendChild(wCard);
+    rightCol.appendChild(topRow);
     rightCol.appendChild(tc);
     rightCol.appendChild(measCard());
     grid.appendChild(leftCol);
