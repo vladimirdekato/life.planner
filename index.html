@@ -939,7 +939,8 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .bdy-mut{color:var(--mut);font-size:12px;line-height:1.5}
 
 /* 1. Текущий вес и цель по весу */
-.bdy-hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bdy-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:14px;align-items:start}
+.bdy-left-col,.bdy-right-col{display:grid;gap:14px;align-content:start;min-width:0}
 .bdy-kpi{display:flex;align-items:center;gap:14px;min-width:0;padding:16px 18px;border-radius:20px}
 .bdy-kpi-ico{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:color-mix(in srgb,var(--ring) 17%,var(--card));color:color-mix(in srgb,var(--ring) 80%,var(--ink))}
 .bdy-kpi-b{display:grid;gap:2px;min-width:0;flex:1}
@@ -966,49 +967,73 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .bdy-x{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:none;color:var(--mut);font-size:16px;line-height:1}
 .bdy-x:hover{background:var(--fill-2);color:var(--bad)}
 
-.bdy-cal-card{padding-bottom:14px}
-.bdy-cal-card .bdy-head{margin-bottom:4px}
-.bdy-legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;color:var(--mut);font-size:11.5px;white-space:nowrap}
-.bdy-leg-item{display:inline-flex;align-items:center;gap:5px}
-.bdy-leg-item b{color:var(--ink);font-weight:700}
-.bdy-legend .bdy-lg{display:inline-block;width:9px;height:9px;border-radius:3px;margin:0}
-.bdy-lg.gym{background:var(--blue)}
-.bdy-lg.sport{background:var(--good)}
-.bdy-mlabel{margin:0 0 8px;font-size:12px}
-.bdy-strip-wrap{overflow-x:auto;overflow-y:hidden;padding:2px 2px 6px;margin:0 -2px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 22%,transparent) transparent;-webkit-overflow-scrolling:touch}
-.bdy-strip-wrap::-webkit-scrollbar{height:6px}
-.bdy-strip-wrap::-webkit-scrollbar-track{background:transparent}
-.bdy-strip-wrap::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink) 20%,transparent);border-radius:99px}
-.bdy-strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(28px,1fr);grid-template-rows:auto 30px;gap:5px 4px;min-width:100%;width:max-content}
-.bdy-snum{font-size:10.5px;color:var(--mut);text-align:center;line-height:14px;font-variant-numeric:tabular-nums}
-.bdy-snum.today{color:var(--ink);font-weight:700}
-.bdy-sday{width:100%;min-width:0;height:30px;padding:0;border-radius:8px;background:var(--fill);color:var(--mut);font-size:11px;font-weight:700;line-height:1}
-.bdy-sday:hover{box-shadow:inset 0 0 0 1.5px var(--ring)}
-.bdy-sday.gym{background:var(--blue);color:#fff}
-.bdy-sday.sport{background:var(--good);color:#fff}
-.bdy-sday.today{outline:2px solid var(--ink);outline-offset:-2px}
+.bdy-cal-card{padding:14px}
+.bdy-cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;margin-bottom:10px;padding:8px 12px;border-radius:12px;background:var(--accent);color:var(--accent-ink)}
+.bdy-cal-title{min-width:0;font-size:15px;font-weight:700;line-height:1.2}
+.bdy-cal-meta{display:flex;align-items:center;gap:8px;flex:none;font-size:12px;font-weight:600;white-space:nowrap}
+.bdy-cal-year{opacity:.7}
+.bdy-cal-legs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.bdy-clg{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px 0 7px;border-radius:9px;background:var(--fill);color:var(--ink);font-size:12px;font-weight:600;white-space:nowrap}
+.bdy-clg i{display:block;flex:none;width:16px;height:16px;border-radius:5px}
+.bdy-clg:hover{background:var(--fill-2)}
+.bdy-clg.on{background:var(--ink);color:var(--on)}
+.bdy-mgrid{display:grid;grid-template-columns:22px repeat(12,minmax(0,1fr));gap:2px}
+.bdy-mh{font-size:10.5px;color:var(--mut);text-align:center;line-height:16px}
+.bdy-mdn{display:grid;place-items:center;font-size:10.5px;color:var(--mut);line-height:19px;font-variant-numeric:tabular-nums}
+.bdy-mcell{height:19px;min-width:0;padding:0;border:0;border-radius:4px;background:var(--fill);color:var(--mut);font-size:10px;font-weight:700;line-height:1}
+.bdy-mcell:hover{box-shadow:inset 0 0 0 1.5px var(--ring)}
+.bdy-mcell.gym{background:var(--blue)}
+.bdy-mcell.sport{background:var(--good)}
+.bdy-mcell.today{outline:2px solid var(--ink);outline-offset:-2px}
+.bdy-mcell.bdy-mna{background:transparent;pointer-events:none}
 .bdy-hint{margin:6px 0 0;font-size:11px;line-height:1.45}
 
 /* 3. Таблица замеров */
 .bdy-ctl select{height:30px;padding:0 8px;border:1px solid var(--field-line);border-radius:9px;background:var(--field-bg);color:var(--ink);font-size:12px}
 .bdy-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.bdy-tbl{width:100%;min-width:1060px;border-collapse:separate;border-spacing:0;table-layout:fixed}
-.bdy-tbl th{padding:2px 3px 8px;border-bottom:1px solid var(--line);color:var(--mut);font-size:11.5px;font-weight:600;line-height:1.25;text-align:center;vertical-align:bottom}
+.bdy-tbl{width:100%;min-width:826px;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.bdy-tbl th{padding:2px 2px 7px;border-bottom:1px solid var(--line);color:var(--mut);font-size:11px;font-weight:600;line-height:1.25;text-align:center;vertical-align:bottom}
 .bdy-tbl th:first-child,.bdy-tbl td:first-child{position:sticky;left:0;z-index:1;background:var(--card);text-align:left}
 .bdy-tbl td{height:44px;padding:2px 3px;border-bottom:1px solid var(--line-soft);text-align:center;vertical-align:middle}
-.bdy-th{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:34px}
+.bdy-th{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:34px}
 .bdy-tbl th:first-child .bdy-th{align-items:flex-start;padding-left:4px}
-.bdy-t{display:block;font-size:11.5px;font-weight:600;line-height:16px;white-space:nowrap}
+.bdy-t{display:block;font-size:11px;font-weight:600;line-height:13px;white-space:normal;overflow-wrap:anywhere}
 .bdy-th small{display:block;height:13px;font-size:10.5px;font-weight:400;line-height:13px}
 .bdy-c{display:flex;flex-direction:column;align-items:center;justify-content:center;height:38px}
 .bdy-in{width:100%;max-width:64px;min-width:0;height:24px;padding:0 2px;border:0;border-radius:6px;background:transparent;color:var(--ink);font-size:12.5px;text-align:center;outline:none}
 .bdy-in:hover,.bdy-in:focus{background:var(--fill)}
-.bdy-date{max-width:122px;padding-left:4px;text-align:left}
+.bdy-date{max-width:100px;padding-left:4px;text-align:left}
 .bdy-d{display:block;height:12px;color:var(--mut);font-size:10.5px;line-height:12px;font-variant-numeric:tabular-nums}
 .bdy-lost{display:block;height:22px;font-weight:600;line-height:22px;font-variant-numeric:tabular-nums}
 .bdy-tbl .bdy-x{margin:0 auto;background:none;opacity:0}
 .bdy-tbl tr:hover .bdy-x,.bdy-tbl .bdy-x:focus-visible{opacity:1}
-.bdy-empty{height:auto!important;padding:18px 0!important;color:var(--mut);text-align:center}
+.bdy-empty{height:auto!important;padding:18px 18px!important;color:var(--mut);text-align:center;line-height:1.5}
+
+/* «Замеры тела»: заголовки-обхваты переносятся по словам */
+.bdy-wtbl,.bdy-mtbl{min-width:var(--tbl-min,0px)}
+.bdy-mtbl .bdy-t{white-space:normal;line-height:11.5px;font-size:9.5px;letter-spacing:-.005em;overflow-wrap:normal;word-break:normal}
+.bdy-mtbl th{padding:2px 1px 7px}
+.bdy-mtbl .bdy-th{min-height:34px}
+.bdy-mtbl .bdy-in{max-width:100%}
+.bdy-mtbl .bdy-c{height:38px}
+.bdy-mtbl .bdy-d{font-variant-numeric:tabular-nums}
+
+/* Выбор колонок таблиц замеров */
+.bdy-cols{position:relative;display:inline-block}
+.bdy-cols-btn{display:inline-flex;align-items:center;gap:6px;list-style:none;cursor:pointer;user-select:none}
+.bdy-cols-btn::-webkit-details-marker{display:none}
+.bdy-cols-btn::after{content:"";width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor;opacity:.55;transition:transform .15s ease}
+.bdy-cols[open] .bdy-cols-btn{background:var(--fill-2)}
+.bdy-cols[open] .bdy-cols-btn::after{transform:rotate(180deg)}
+.bdy-cols-pop{position:absolute;top:calc(100% + 6px);right:0;z-index:45;display:grid;gap:4px;width:min(270px,calc(100vw - 32px));max-height:min(70vh,380px);overflow:auto;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 12px 34px rgba(20,16,40,.16);scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 20%,transparent) transparent}
+.bdy-cols-title{font-size:13px;font-weight:700;color:var(--ink)}
+.bdy-cols-list{display:grid;gap:1px}
+.bdy-col-row{display:flex;align-items:center;min-height:27px;padding:0 4px;border-radius:8px}
+.bdy-col-row:hover{background:var(--fill)}
+.bdy-col-opt{display:flex;align-items:center;gap:8px;flex:1;min-width:0;font-size:12.5px;color:var(--ink);cursor:pointer}
+.bdy-col-opt input{flex:none;width:15px;height:15px;margin:0;accent-color:var(--ring)}
+.bdy-cols-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;margin-top:2px;border-top:1px solid var(--line-soft)}
+.bdy-cols-foot .bdy-ghost{height:28px;padding:0 9px;font-size:11.5px}
 
 /* ================= 10. Итоги ================= */
 
@@ -1143,6 +1168,10 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 @media(max-width:1000px){
   .st-grid{grid-template-columns:minmax(0,1fr)}
 }
+@media(max-width:1100px){
+  .bdy-grid{grid-template-columns:minmax(0,1fr)}
+  .bdy-cal-card{max-width:420px}
+}
 @media(max-width:900px){
   .bdy-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -1231,8 +1260,13 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
   .bdy-kpi-v{font-size:23px}
   .bdy-tile{padding:14px}
   .bdy-tbl th:first-child,.bdy-tbl td:first-child{position:static}
-  .bdy-strip{grid-auto-columns:minmax(34px,1fr);gap:6px 5px}
-  .bdy-sday{height:34px}
+  .bdy-wtbl{min-width:max(var(--tbl-min,0px),880px)}
+  .bdy-mtbl{min-width:max(var(--tbl-min,0px),940px)}
+  .bdy-grid{grid-template-columns:minmax(0,1fr)}
+  .bdy-cal-card{max-width:none}
+  .bdy-mgrid{gap:3px 2px}
+  .bdy-mcell{height:22px;border-radius:5px}
+  .bdy-mdn{line-height:22px}
 
   .stats-toolbar{gap:8px}
   .st-seg{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -1250,7 +1284,6 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
   .set-form input{flex-basis:100%}
 }
 @media(max-width:560px){
-  .bdy-hero{grid-template-columns:minmax(0,1fr)}
   .stats-ring-wrap{width:120px;height:120px}
   .stats-mini-bars{height:100px}
   .focus-period-nav{width:100%;justify-content:space-between}
@@ -2621,7 +2654,8 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 
   var BMN = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'],
     BWD = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'],
-    bodyMon = null;
+    bodyMon = null,
+    bdyBrush = 'gym';
   var BCOLS = [
     ['plan', 'План', 'кг', 0],
     ['fact', 'Факт', 'кг', -1],
@@ -2709,6 +2743,77 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
     return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'
   }
 
+  var BCOLS_W = { plan: 0.88, fact: 0.88, lost: 1.12, bmi: 0.78, fat: 0.82, water: 0.82, protein: 0.82, visc: 1.35, muscle: 0.9, bone: 1.12, age: 1.0 };
+  var BMEAS = [
+    ['neck', 'Шея', 0.85],
+    ['shoulders', 'Плечи', 0.9],
+    ['chest', 'Грудь', 0.85],
+    ['waist', 'Талия', 0.85],
+    ['belly', 'Живот (на уровне пупка)', 1.22],
+    ['hips', 'Бёдра (ягодицы)', 1.08],
+    ['biceps_l', 'Бицепс (левая рука)', 1.08],
+    ['biceps_r', 'Бицепс (правая рука)', 1.08],
+    ['forearm_l', 'Предплечье (левое)', 1.14],
+    ['forearm_r', 'Предплечье (правое)', 1.14],
+    ['thigh_l', 'Бедро (левое)', 0.94],
+    ['thigh_r', 'Бедро (правое)', 0.94],
+    ['calf_l', 'Икра (левая)', 0.86],
+    ['calf_r', 'Икра (правая)', 0.86]
+  ];
+  var BMEAS_ALIAS = { biceps_l: 'biceps', thigh_l: 'thigh', calf_l: 'calf' };
+  var bdyOpenCols = '';
+
+  function bdyTopKeys() { return BCOLS.map(function(c) { return c[0] }) }
+  function bdyMeasKeys() { return BMEAS.map(function(m) { return m[0] }) }
+
+  /* Видимые колонки таблиц (сохраняются в S.body.cols и S.body.measCols; по умолчанию видны все) */
+  function bdyTopVis(B) {
+    var keys = bdyTopKeys(),
+      arr = Array.isArray(B.cols) ? B.cols : null;
+    if (!arr) return keys;
+    var out = keys.filter(function(k) { return arr.indexOf(k) >= 0 });
+    return out.length ? out : keys
+  }
+
+  function bdyMeasVis(B) {
+    var keys = bdyMeasKeys(),
+      arr = Array.isArray(B.measCols) ? B.measCols : null;
+    if (!arr) return keys;
+    var out = keys.filter(function(k) { return arr.indexOf(k) >= 0 });
+    return out.length ? out : keys
+  }
+
+  function bdySetVis(B, prop, allKeys, keys) {
+    var vis = allKeys.filter(function(k) { return keys.indexOf(k) >= 0 });
+    if (!vis.length) return;
+    if (vis.length === allKeys.length) delete B[prop];
+    else B[prop] = vis
+  }
+
+  function bdyMeasVal(rec, key) {
+    if (!rec || !rec.v) return null;
+    if (typeof rec.v[key] === 'number') return rec.v[key];
+    var al = BMEAS_ALIAS[key];
+    if (al && typeof rec.v[al] === 'number') return rec.v[al];
+    return null
+  }
+
+  function bdyMeasSet(rec, key, v) {
+    rec.v = rec.v || {};
+    if (v === null) delete rec.v[key];
+    else { rec.v[key] = v;
+      if (!Array.isArray(rec.fields)) rec.fields = [];
+      if (rec.fields.indexOf(key) < 0) rec.fields.push(key) }
+  }
+
+  function exportMeas() {
+    var B = S.body || {},
+      L = (B.meas || []).slice().sort(cmpD),
+      out = [['Дата'].concat(BMEAS.map(function(m) { return m[1] + ', см' }))];
+    L.forEach(function(r) { out.push([fdm(r.date)].concat(BMEAS.map(function(m) { return nfmt(bdyMeasVal(r, m[0])) }))) });
+    dlCSV('zamery-tela-' + iso(new Date()) + '.csv', out)
+  }
+
   function vBody() {
     var B = S.body = S.body || {};
     /* данные прежних версий не удаляем: записи веса, история замеров тела, активность и абонемент остаются в состоянии */
@@ -2771,8 +2876,6 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
     f.appendChild(top);
 
     /* ---------- 1. Текущий вес и цель по весу ---------- */
-    var hero = el('div', 'bdy-hero');
-
     var wCard = el('section', 'card bdy-kpi bdy-kpi-w'),
       wIco = el('span', 'bdy-kpi-ico'),
       wB = el('div', 'bdy-kpi-b');
@@ -2783,7 +2886,6 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
     wB.appendChild(el('span', 'bdy-kpi-c', last ? 'замер ' + fdm(last.date) : 'нет замеров'));
     wCard.appendChild(wIco);
     wCard.appendChild(wB);
-    hero.appendChild(wCard);
 
     var gCard = el('section', 'card bdy-kpi bdy-kpi-g'),
       gIco = el('span', 'bdy-kpi-ico'),
@@ -2813,63 +2915,141 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
     gB.appendChild(el('span', 'bdy-kpi-c bdy-goal-diff' + gDiffCls, gDiffTxt));
     gCard.appendChild(gIco);
     gCard.appendChild(gB);
-    hero.appendChild(gCard);
-    f.appendChild(hero);
 
-    /* ---------- 2. Горизонтальный календарь активности ---------- */
+    /* ---------- 2. Календарь активности: матрица 12 месяцев × 31 день (как блок в «Состоянии») ---------- */
     function calCard() {
-      var g = 0,
-        o = 0,
-        d;
-      for (d = 1; d <= dim; d++) { var v = B.train[key + '-' + p2(d)]; if (v === 'gym') g++;
-        else if (v === 'sport') o++ }
-      var c = el('section', 'card bdy-card bdy-cal-card'),
-        hd = el('div', 'bdy-head'),
-        lg = el('div', 'bdy-legend');
-      hd.appendChild(el('h3', '', 'Календарь активности'));
-      var lgGym = el('span', 'bdy-leg-item'),
-        lgSport = el('span', 'bdy-leg-item');
-      function legHtml() { lgGym.innerHTML = '<i class="bdy-lg gym"></i>Зал <b>' + g + '</b>';
-        lgSport.innerHTML = '<i class="bdy-lg sport"></i>Другое <b>' + o + '</b>' }
-      legHtml();
-      lg.appendChild(lgGym);
-      lg.appendChild(lgSport);
-      hd.appendChild(lg);
+      var c = el('section', 'card bdy-cal-card'),
+        hd = el('div', 'bdy-cal-head'),
+        meta = el('div', 'bdy-cal-meta'),
+        yearLbl = el('span', 'bdy-cal-year', String(y)),
+        cnt = el('span', 'bdy-cal-count');
+      hd.appendChild(el('span', 'bdy-cal-title', 'Календарь активности'));
+      meta.appendChild(yearLbl);
+      meta.appendChild(cnt);
+      hd.appendChild(meta);
       c.appendChild(hd);
-      c.appendChild(el('div', 'bdy-mut bdy-mlabel', BMN[mo] + ' ' + y));
-      var wrap = el('div', 'bdy-strip-wrap'),
-        grid = el('div', 'bdy-strip');
-      for (d = 1; d <= dim; d++)(function(d) {
-        var k = key + '-' + p2(d),
-          v = B.train[k];
-        grid.appendChild(el('span', 'bdy-snum' + (k === today ? ' today' : ''), String(d)));
-        var lbl = d + ' ' + MG[mo] + (v === 'gym' ? ', зал' : v === 'sport' ? ', другое занятие' : ', без отметки');
-        var b = btn('bdy-sday' + (v ? ' ' + v : '') + (k === today ? ' today' : ''), '', function() {
-          var c0 = B.train[k],
-            nv;
-          if (!c0) { nv = 'gym'; g++ }
-          else if (c0 === 'gym') { nv = 'sport'; g--; o++ }
-          else { nv = ''; o-- }
-          if (nv) B.train[k] = nv;
-          else delete B.train[k];
-          save();
-          b.className = 'bdy-sday' + (nv ? ' ' + nv : '') + (k === today ? ' today' : '');
-          b.setAttribute('aria-pressed', nv ? 'true' : 'false');
-          b.setAttribute('aria-label', d + ' ' + MG[mo] + (nv === 'gym' ? ', зал' : nv === 'sport' ? ', другое занятие' : ', без отметки'));
-          legHtml()
-        }, lbl);
+
+      var chipGym = btn('bdy-clg', '', function() { setBrush('gym') }, 'Категория: Зал'),
+        chipSport = btn('bdy-clg', '', function() { setBrush('sport') }, 'Категория: Другое');
+      [[chipGym, 'gym', 'Зал'], [chipSport, 'sport', 'Другое']].forEach(function(x) {
+        var sw = el('i');
+        sw.style.background = x[1] === 'gym' ? 'var(--blue)' : 'var(--good)';
+        x[0].appendChild(sw);
+        x[0].appendChild(document.createTextNode(x[2]))
+      });
+      function yearCounts() { var g = 0, o = 0;
+        Object.keys(B.train).forEach(function(k) { if (k.slice(0, 4) === String(y)) { if (B.train[k] === 'gym') g++;
+            else if (B.train[k] === 'sport') o++ } });
+        return { g: g, o: o } }
+      function setBrush(v) { bdyBrush = v;
+        [[chipGym, 'gym'], [chipSport, 'sport']].forEach(function(x) { x[0].classList.toggle('on', bdyBrush === x[1]);
+          x[0].setAttribute('aria-pressed', bdyBrush === x[1] ? 'true' : 'false') }) }
+      function updateCounts() { var n = yearCounts();
+        cnt.textContent = (n.g + n.o) + ' дн.';
+        chipGym.title = 'Зал: ' + n.g;
+        chipSport.title = 'Другое: ' + n.o }
+      setBrush(bdyBrush);
+      var legs = el('div', 'bdy-cal-legs');
+      legs.appendChild(chipGym);
+      legs.appendChild(chipSport);
+      c.appendChild(legs);
+
+      var gr = el('div', 'bdy-mgrid');
+      gr.appendChild(el('span', ''));
+      ['Я', 'Ф', 'М', 'А', 'М', 'И', 'И', 'А', 'С', 'О', 'Н', 'Д'].forEach(function(m) { gr.appendChild(el('span', 'bdy-mh', m)) });
+      function paint(b, k) { var v = B.train[k],
+          txt = fdm(k) + (v === 'gym' ? ' — зал' : v === 'sport' ? ' — другое занятие' : ' — без отметки');
+        b.className = 'bdy-mcell' + (v ? ' ' + v : '') + (k === today ? ' today' : '');
         b.setAttribute('aria-pressed', v ? 'true' : 'false');
-        grid.appendChild(b)
-      })(d);
-      wrap.appendChild(grid);
-      c.appendChild(wrap);
-      c.appendChild(el('p', 'bdy-mut bdy-hint', 'Нажмите на день: зал, ещё раз: другое занятие, ещё раз: снять отметку.'));
+        b.title = txt;
+        b.setAttribute('aria-label', txt) }
+      for (var d = 1; d <= 31; d++) {
+        gr.appendChild(el('span', 'bdy-mdn', String(d)));
+        for (var m = 0; m < 12; m++) {
+          var dt = new Date(y, m, d);
+          if (dt.getMonth() !== m) { gr.appendChild(el('span', 'bdy-mcell bdy-mna')); continue }
+          (function(d, m) {
+            var k = y + '-' + p2(m + 1) + '-' + p2(d);
+            var b = btn('bdy-mcell', '', function() {
+              var old = B.train[k];
+              if (old === bdyBrush) delete B.train[k];
+              else B.train[k] = bdyBrush;
+              save();
+              paint(b, k);
+              updateCounts()
+            });
+            b.dataset.key = k;
+            paint(b, k);
+            gr.appendChild(b)
+          })(d, m)
+        }
+      }
+      c.appendChild(gr);
+      updateCounts();
+      c.appendChild(el('p', 'bdy-mut bdy-hint', 'Выберите категорию и нажимайте на клетки. Повторное нажатие стирает отметку.'));
       return c
     }
-    f.appendChild(calCard());
 
-    /* ---------- 3. Таблица замеров ---------- */
-    var tc = el('section', 'card bdy-card bdy-results'),
+    /* ---------- 3. Таблица замеров (вес и состав тела) ---------- */
+    var topAll = bdyTopKeys(),
+      topVis = bdyTopVis(B),
+      measAll = bdyMeasKeys(),
+      measVis = bdyMeasVis(B),
+      topColsByKey = {};
+    BCOLS.forEach(function(c) { topColsByKey[c[0]] = c });
+    var bmeasByKey = {};
+    BMEAS.forEach(function(m) { bmeasByKey[m[0]] = m });
+
+    function pctCol(cg, p) { var c = el('col');
+      c.style.width = p + '%';
+      cg.appendChild(c) }
+
+    function colsUi(kind, items, visKeys, allKeys, prop) {
+      var det = el('details', 'bdy-cols');
+      if (bdyOpenCols === kind) det.open = true;
+      det.addEventListener('toggle', function() { bdyOpenCols = det.open ? kind : (bdyOpenCols === kind ? '' : bdyOpenCols) });
+      var sm = el('summary', 'bdy-ghost bdy-cols-btn', 'Колонки');
+      sm.title = 'Показать или скрыть колонки таблицы';
+      det.appendChild(sm);
+      var pop = el('div', 'bdy-cols-pop');
+      pop.appendChild(el('div', 'bdy-cols-title', 'Колонки таблицы'));
+      var list = el('div', 'bdy-cols-list');
+      items.forEach(function(it) {
+        var row = el('div', 'bdy-col-row'),
+          lab = el('label', 'bdy-col-opt'),
+          cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.setAttribute('data-col', it.key);
+        cb.checked = visKeys.indexOf(it.key) >= 0;
+        cb.addEventListener('change', function() {
+          var sel = visKeys.slice();
+          if (cb.checked) { if (sel.indexOf(it.key) < 0) sel.push(it.key) }
+          else sel = sel.filter(function(k) { return k !== it.key });
+          if (!sel.length) { cb.checked = true; return }
+          bdyOpenCols = kind;
+          bdySetVis(B, prop, allKeys, sel);
+          save();
+          render()
+        });
+        lab.appendChild(cb);
+        lab.appendChild(document.createTextNode(it.name + (it.unit ? ', ' + it.unit : '')));
+        row.appendChild(lab);
+        list.appendChild(row)
+      });
+      pop.appendChild(list);
+      var foot = el('div', 'bdy-cols-foot'),
+        cnt = el('span', 'bdy-mut', 'Видно ' + visKeys.length + ' из ' + allKeys.length);
+      foot.appendChild(cnt);
+      foot.appendChild(btn('bdy-ghost', 'Показать все', function() { bdyOpenCols = kind;
+        delete B[prop];
+        save();
+        render() }, 'Показать все колонки'));
+      pop.appendChild(foot);
+      det.appendChild(pop);
+      return det
+    }
+
+    var tc = el('section', 'card bdy-card bdy-results bdy-wres'),
       hd = el('div', 'bdy-head'),
       ctl = el('div', 'bdy-ctl'),
       ws = document.createElement('select');
@@ -2892,6 +3072,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
       for (var d = 1; d <= dim; d++) { var k = key + '-' + p2(d); if (new Date(y, mo, d).getDay() === B.mday && !have[k]) B.rows.push({ id: uid(), date: k }) } save();
       render()
     }));
+    ctl.appendChild(colsUi('top', BCOLS.map(function(c) { return { key: c[0], name: c[0] === 'lost' ? 'Всего потеряно' : c[1], unit: c[0] === 'lost' ? 'кг' : c[2] } }), topVis, topAll, 'cols'));
     ctl.appendChild(btn('bdy-ghost', 'Выгрузить', exportResults, 'Выгрузить таблицу результатов в CSV'));
     ctl.appendChild(btn('bdy-add', '+ Запись', function() { B.rows.push({ id: uid(), date: (today >= mS && today <= mE) ? today : mS });
       save();
@@ -2899,15 +3080,14 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
     hd.appendChild(ctl);
     tc.appendChild(hd);
     var sc = el('div', 'bdy-scroll'),
-      tb = el('table', 'bdy-tbl'),
+      tb = el('table', 'bdy-tbl bdy-wtbl'),
       cg = el('colgroup');
-
-    function col(w) { var c = el('col');
-      c.style.width = w + 'px';
-      cg.appendChild(c) }
-    col(128);
-    BCOLS.forEach(function(c) { col(c[0] === 'lost' ? 104 : c[0] === 'visc' ? 112 : c[0] === 'bone' ? 104 : c[0] === 'age' ? 96 : 76) });
-    col(28);
+    var topWsum = 0;
+    topVis.forEach(function(k) { topWsum += (BCOLS_W[k] || 0.85) });
+    pctCol(cg, 12.5);
+    topVis.forEach(function(k) { pctCol(cg, 84 * (BCOLS_W[k] || 0.85) / topWsum) });
+    pctCol(cg, 3.5);
+    tb.style.setProperty('--tbl-min', (128 + topVis.length * 58) + 'px');
     tb.appendChild(cg);
     var th = el('thead'),
       tr = el('tr');
@@ -2918,7 +3098,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
       w.appendChild(el('small', '', u || '\u00a0'));
       h.appendChild(w); return h }
     tr.appendChild(hcell('Дата', ''));
-    BCOLS.forEach(function(c) { tr.appendChild(c[0] === 'lost' ? hcell('Всего потеряно', 'кг') : hcell(c[1], c[2])) });
+    topVis.forEach(function(k) { var c = topColsByKey[k]; tr.appendChild(c[0] === 'lost' ? hcell('Всего потеряно', 'кг') : hcell(c[1], c[2])) });
     tr.appendChild(el('th', ''));
     th.appendChild(tr);
     tb.appendChild(th);
@@ -2931,7 +3111,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
       td.appendChild(w); return td }
     if (!rowsM.length) { var er = el('tr'),
         ec = el('td', 'bdy-empty', 'В этом месяце записей нет. Нажмите «Добавить даты», чтобы создать строки на каждый день замеров, или «+ Запись».');
-      ec.colSpan = BCOLS.length + 2;
+      ec.colSpan = topVis.length + 2;
       er.appendChild(ec);
       bd.appendChild(er) }
     rowsM.forEach(function(r) {
@@ -2942,11 +3122,11 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
         render() });
       row.appendChild(cell(di));
       var ai = all.indexOf(r);
-      BCOLS.forEach(function(c) {
+      topVis.forEach(function(k) {
+        var c = topColsByKey[k];
         if (c[0] === 'lost') { var v = base !== null && typeof r.fact === 'number' ? r2(base - r.fact) : null;
           row.appendChild(cell(el('span', 'bdy-lost' + (v > 0 ? ' good' : v < 0 ? ' bad' : ''), v === null ? '—' : nfmt(v)))); return }
-        var k = c[0],
-          i = bi('text', nfmt(r[k]), c[1] + ', ' + r.date, 'bdy-in');
+        var i = bi('text', nfmt(r[k]), c[1] + ', ' + r.date, 'bdy-in');
         i.setAttribute('inputmode', 'decimal');
         if (k === 'plan') { var ap = auto(r.date); if (ap !== null && typeof r.plan !== 'number') i.placeholder = nfmt(ap) }
         i.addEventListener('change', function() { var t = i.value.trim(); if (!t) delete r[k];
@@ -2969,7 +3149,102 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
     tb.appendChild(bd);
     sc.appendChild(tb);
     tc.appendChild(sc);
-    f.appendChild(tc);
+
+    /* ---------- 4. Замеры тела (обхваты) ---------- */
+    function measCard() {
+      var mc = el('section', 'card bdy-card bdy-results bdy-measres'),
+        mh = el('div', 'bdy-head'),
+        mctl = el('div', 'bdy-ctl'),
+        mhl = el('div', 'bdy-hl');
+      mhl.appendChild(el('h3', '', 'Замеры тела'));
+      mhl.appendChild(monthNav());
+      mh.appendChild(mhl);
+      mctl.appendChild(colsUi('meas', BMEAS.map(function(m) { return { key: m[0], name: m[1], unit: 'см' } }), measVis, measAll, 'measCols'));
+      mctl.appendChild(btn('bdy-ghost', 'Выгрузить', exportMeas, 'Выгрузить замеры тела в CSV'));
+      mctl.appendChild(btn('bdy-add', '+ Запись', function() {
+        var used = {};
+        B.meas.forEach(function(r) { used[r.date] = 1 });
+        var pick = (today >= mS && today <= mE && !used[today]) ? today : null;
+        if (!pick) for (var d = 1; d <= dim; d++) { var k = key + '-' + p2(d); if (!used[k]) { pick = k; break } }
+        if (!pick) return;
+        B.meas.push({ id: uid(), date: pick, v: {}, fields: [] });
+        save();
+        render()
+      }, 'Добавить замер тела'));
+      mh.appendChild(mctl);
+      mc.appendChild(mh);
+
+      var mRows = B.meas.filter(function(r) { return r.date >= mS && r.date <= mE }).sort(cmpD),
+        msc = el('div', 'bdy-scroll'),
+        mtb = el('table', 'bdy-tbl bdy-mtbl'),
+        mcg = el('colgroup');
+      var mWsum = 0;
+      measVis.forEach(function(k) { mWsum += (bmeasByKey[k] ? bmeasByKey[k][2] : 1) });
+      pctCol(mcg, 12.5);
+      measVis.forEach(function(k) { pctCol(mcg, 84 * (bmeasByKey[k] ? bmeasByKey[k][2] : 1) / mWsum) });
+      pctCol(mcg, 3.5);
+      mtb.style.setProperty('--tbl-min', (128 + measVis.length * 52) + 'px');
+      mtb.appendChild(mcg);
+      var mth = el('thead'),
+        mtr = el('tr');
+      mtr.appendChild(hcell('Дата', ''));
+      measVis.forEach(function(k) { var m2 = bmeasByKey[k]; mtr.appendChild(hcell(m2[1], 'см')) });
+      mtr.appendChild(el('th', ''));
+      mth.appendChild(mtr);
+      mtb.appendChild(mth);
+      var mbd = el('tbody');
+      if (!mRows.length) { var mer = el('tr'),
+          mec = el('td', 'bdy-empty', 'В этом месяце замеров тела нет. Нажмите «+ Запись», чтобы добавить замер.');
+        mec.colSpan = measVis.length + 2;
+        mer.appendChild(mec);
+        mbd.appendChild(mer) }
+      mRows.forEach(function(r, mi) {
+        var row = el('tr'),
+          di = bi('date', r.date, 'Дата замера тела', 'bdy-in bdy-date');
+        di.addEventListener('change', function() { r.date = di.value || today;
+          save();
+          render() });
+        row.appendChild(cell(di));
+        measVis.forEach(function(k) {
+          var m2 = bmeasByKey[k] || [k, k],
+            val = bdyMeasVal(r, k),
+            inp = bi('text', nfmt(val), m2[1] + ', см, ' + r.date, 'bdy-in');
+          inp.setAttribute('inputmode', 'decimal');
+          inp.addEventListener('change', function() { var t = inp.value.trim(); if (!t) bdyMeasSet(r, k, null);
+            else { var n = bnum(t); if (n === null) { inp.value = nfmt(val); return } bdyMeasSet(r, k, n) } save();
+            render() });
+          inp.addEventListener('keydown', function(e) { if (e.key === 'Enter') inp.blur() });
+          var prev = null,
+            dl = el('span', 'bdy-d');
+          for (var j = mi - 1; j >= 0; j--) { var pv = bdyMeasVal(mRows[j], k); if (pv !== null) { prev = pv; break } }
+          if (prev !== null && val !== null) { var dv = r2(val - prev); if (dv !== 0) dl.textContent = (dv > 0 ? '+' : '−') + nfmt(Math.abs(dv)) }
+          row.appendChild(cell(inp, dl))
+        });
+        var xc = el('td');
+        xc.appendChild(btn('bdy-x', '×', function() { B.meas = B.meas.filter(function(z) { return z !== r });
+          save();
+          render() }, 'Удалить замер тела ' + fdm(r.date)));
+        row.appendChild(xc);
+        mbd.appendChild(row)
+      });
+      mtb.appendChild(mbd);
+      msc.appendChild(mtb);
+      mc.appendChild(msc);
+      return mc
+    }
+
+    /* раскладка: слева «Текущий вес» и под ним календарь активности; справа «Цель по весу» и таблица замеров */
+    var grid = el('div', 'bdy-grid'),
+      leftCol = el('div', 'bdy-left-col'),
+      rightCol = el('div', 'bdy-right-col');
+    leftCol.appendChild(wCard);
+    leftCol.appendChild(calCard());
+    rightCol.appendChild(gCard);
+    rightCol.appendChild(tc);
+    rightCol.appendChild(measCard());
+    grid.appendChild(leftCol);
+    grid.appendChild(rightCol);
+    f.appendChild(grid);
     return f
   }
 
@@ -5464,6 +5739,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
   function render() {
     closePop();
     closeDtp();
+    if (tab !== 'body') bdyOpenCols = '';
     pjPostDocOff();
     pjMenuDocOff();
     if (tab !== 'settings' && !tabList().some(function(t) { return t[0] === tab })) tab = tabList()[0] ? tabList()[0][0] : 'settings';
@@ -5514,6 +5790,15 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
     else if (h === 'calendar' || h === 'money') tab = 'today' }
   window.addEventListener('hashchange', function() { fromHash();
     render() });
+  document.addEventListener('pointerdown', function(e) { if (!bdyOpenCols) return;
+    var t = e.target;
+    if (t && t.closest && t.closest('.bdy-cols')) return;
+    bdyOpenCols = '';
+    var d = document.querySelector('.bdy-cols[open]');
+    if (d) d.open = false }, true);
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && bdyOpenCols) { bdyOpenCols = '';
+      var d = document.querySelector('.bdy-cols[open]');
+      if (d) d.open = false } });
   var TK = 'life-planner-theme',
     root = document.documentElement;
   try { var tv = localStorage.getItem(TK); if (tv === 'light' || tv === 'dark') root.setAttribute('data-theme', tv) } catch (e) {}
