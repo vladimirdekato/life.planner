@@ -2415,32 +2415,82 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
   function migM(p) { var m = p.mood || {};
     ['rating', 'health', 'anx'].forEach(function(k) { m[k] = m[k] || {} }); return m }
-  var cloudClient = null,
+  var CLOUD_TIMEOUT = 15000,
+    cloudClient = null,
     cloudUser = null,
     cloudReady = false,
     cloudTimer = null,
+    cloudSaving = false,
+    cloudSaveAgain = false,
     cloudChannel = null,
     lastCloudUpdatedAt = '',
     loadingUserId = null;
 
-  function setCloudStatus(message, isError) { var n = document.getElementById('cloudstatus'); if (n) { n.textContent = message;
-      n.style.color = isError ? 'var(--red)' : 'var(--mut)' } }
+  function cloudSafe(v) {
+    return String(v == null ? '' : v).replace(/eyJ[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}/g, '[токен скрыт]').replace(/Bearer\s+[A-Za-z0-9._\-]+/gi, 'Bearer [скрыт]')
+  }
+
+  /* классификация ошибок Supabase: тайм-аут, сеть, авторизация, RLS, структура данных */
+  function cloudClassify(e) {
+    var m = String(e && e.message || e || ''),
+      code = String(e && e.code || ''),
+      status = e && (e.status || e.statusCode) || 0;
+    if (e && e.isTimeout) return { kind: 'timeout', label: 'тайм-аут сети' };
+    if (/failed to fetch|load failed|networkerror|network request failed|fetch failed|network connection was lost/i.test(m) || (e && e.name === 'TypeError' && !code && !status)) return { kind: 'network', label: 'сетевая ошибка' };
+    var isRls = code === '42501' || /permission denied|row-level security|violates row-level security/i.test(m);
+    if (!isRls && (/invalid login credentials|email not confirmed|user already registered|invalid_credentials|jwt|token|session|refresh|invalid api key|unauthorized|not authenticated/i.test(m) || /^PGRST30[0-9]$/.test(code) || status === 401 || status === 403)) return { kind: 'auth', label: 'ошибка авторизации' };
+    if (isRls) return { kind: 'rls', label: 'ошибка доступа (RLS)' };
+    if (/^(PGRST20[0-9]|42P01|42703|42883|23502|23505|23514)$/.test(code) || /does not exist|column .* does not exist|schema cache|could not find the table|invalid input syntax/i.test(m)) return { kind: 'schema', label: 'ошибка структуры данных' };
+    return { kind: 'supabase', label: 'ошибка Supabase' }
+  }
+
+  function cloudErrText(e, short) {
+    var c = cloudClassify(e),
+      code = e && e.code ? ' [' + e.code + ']' : '',
+      st = e && (e.status || e.statusCode) ? ' (HTTP ' + (e.status || e.statusCode) + ')' : '',
+      msg = cloudSafe(e && e.message ? e.message : (e || 'Неизвестная ошибка')),
+      extra = '';
+    if (e && (e.details || e.hint)) extra = ' — ' + cloudSafe([e.details, e.hint].filter(Boolean).join('; '));
+    if (c.kind === 'network') msg = 'не удалось связаться с Supabase: ' + msg;
+    var full = c.label + code + st + ': ' + msg + extra;
+    if (c.kind === 'timeout' && !short) full += '. Проверь интернет/VPN; в Safari на iPhone запрос может блокировать «Предотвращение перекрёстного отслеживания»';
+    if (short && full.length > 150) full = full.slice(0, 147) + '…';
+    return full
+  }
+
+  function setCloudStatus(message, isError, detail) { var n = document.getElementById('cloudstatus'); if (n) { n.textContent = message;
+      n.style.color = isError ? 'var(--red)' : 'var(--mut)';
+      n.title = detail || message } }
 
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) {}
     if (!cloudReady || !cloudUser || !cloudClient) return;
     clearTimeout(cloudTimer);
     setCloudStatus('Сохранение…');
-    cloudTimer = setTimeout(async function() {
+    cloudTimer = setTimeout(function() {
       cloudTimer = null;
-      try {
-        var now = new Date().toISOString();
-        var res = await cloudClient.from('planner_data').upsert({ user_id: cloudUser.id, data: S, updated_at: now }, { onConflict: 'user_id' });
-        if (res.error) throw res.error;
-        lastCloudUpdatedAt = now;
-        setCloudStatus('Синхронизировано');
-      } catch (e) { console.error(e);
-        setCloudStatus('Ошибка синхронизации', true) }
+      if (cloudSaving) { cloudSaveAgain = true; return }
+      cloudSaving = true;
+      (async function() {
+        try {
+          var now = new Date().toISOString(),
+            payload = JSON.parse(JSON.stringify(S));
+          var res = await Promise.race([
+            cloudClient.from('planner_data').upsert({ user_id: cloudUser.id, data: payload, updated_at: now }, { onConflict: 'user_id' }),
+            new Promise(function(_, reject) { setTimeout(function() { var er = new Error('запрос сохранения не завершился за 15 секунд'); er.isTimeout = true; reject(er) }, CLOUD_TIMEOUT) })
+          ]);
+          if (res.error) throw res.error;
+          lastCloudUpdatedAt = now;
+          setCloudStatus('Синхронизировано');
+        } catch (e) {
+          var full = cloudErrText(e);
+          console.error('Ошибка сохранения в облако:', full, e && (e.stack || e));
+          setCloudStatus('Ошибка синхронизации: ' + cloudErrText(e, true), true, 'Данные сохранены локально. ' + full);
+        } finally {
+          cloudSaving = false;
+          if (cloudSaveAgain) { cloudSaveAgain = false; save() }
+        }
+      })();
     }, 500);
   }
 
@@ -2489,8 +2539,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var key = monthKey(y, mo);
     if (!Array.isArray(S.habitsByMonth[key])) {
       // Каждый новый месяц начинается с пустого списка привычек.
+      // Не сохраняем здесь: этот геттер вызывается при отрисовке; запись уйдёт при следующем действии пользователя.
       S.habitsByMonth[key] = [];
-      save();
     }
     return S.habitsByMonth[key];
   }
@@ -7965,7 +8015,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     cloudLoadUserId = null;
   async function loadCloudForUser(user) {
     if (cloudLoadPromise && cloudLoadUserId === user.id) return cloudLoadPromise;
-    if (cloudReady && cloudUser && cloudUser.id === user.id) return;
+    if (cloudReady && cloudUser && cloudUser.id === user.id) return true;
     cloudLoadUserId = user.id;
     cloudLoadPromise = (async function() {
       loadingUserId = user.id;
@@ -7976,19 +8026,26 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       try {
         var result = await Promise.race([
           cloudClient.from('planner_data').select('data,updated_at').eq('user_id', user.id).maybeSingle(),
-          new Promise(function(_, reject) { setTimeout(function() { reject(new Error('Облако не ответило за 15 секунд. Проверь интернет или VPN и попробуй войти снова.')) }, 15000) })
+          new Promise(function(_, reject) { setTimeout(function() { var er = new Error('чтение данных не завершилось за 15 секунд'); er.isTimeout = true; reject(er) }, CLOUD_TIMEOUT) })
         ]);
         if (result.error) throw result.error;
-        if (result.data && result.data.data) { S = normalizeState(result.data.data);
-          lastCloudUpdatedAt = result.data.updated_at || ''; try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) {} }
-        S = normalizeState(S);
-        var stamp = new Date().toISOString();
-        var put = await Promise.race([
-          cloudClient.from('planner_data').upsert({ user_id: user.id, data: S, updated_at: stamp }, { onConflict: 'user_id' }),
-          new Promise(function(_, reject) { setTimeout(function() { reject(new Error('Не удалось сохранить данные в облако за 15 секунд. Проверь интернет или VPN.')) }, 15000) })
-        ]);
-        if (put.error) throw put.error;
-        lastCloudUpdatedAt = stamp;
+        var row = result.data && result.data.data ? result.data : null;
+        if (row) {
+          /* данные уже есть в облаке: используем их и НЕ отправляем обратно повторный upsert */
+          S = normalizeState(row.data);
+          lastCloudUpdatedAt = row.updated_at || '';
+        } else {
+          /* записи ещё нет — создаём её первым сохранением */
+          S = normalizeState(S);
+          var stamp = new Date().toISOString();
+          var put = await Promise.race([
+            cloudClient.from('planner_data').upsert({ user_id: user.id, data: S, updated_at: stamp }, { onConflict: 'user_id' }),
+            new Promise(function(_, reject) { setTimeout(function() { var er = new Error('сохранение начальных данных не завершилось за 15 секунд'); er.isTimeout = true; reject(er) }, CLOUD_TIMEOUT) })
+          ]);
+          if (put.error) throw put.error;
+          lastCloudUpdatedAt = stamp;
+        }
+        try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) {}
         cloudReady = true;
         loadingUserId = null;
         setAppVisible(true);
@@ -8000,22 +8057,21 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         cloudChannel = cloudClient.channel('planner-sync-' + user.id).on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'planner_data', filter: 'user_id=eq.' + user.id }, function(payload) {
           var row = payload.new;
           if (!row || !row.data || !row.updated_at || row.updated_at === lastCloudUpdatedAt) return;
-          if (cloudTimer) return;
+          if (cloudTimer || cloudSaving) return;
           S = normalizeState(row.data);
           lastCloudUpdatedAt = row.updated_at;
           try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) {}
           try { render() } catch (err) { console.error('Ошибка отображения обновления:', err) }
           setCloudStatus('Обновлено с другого устройства');
         }).subscribe();
+        return true;
       } catch (e) {
-        console.error('Ошибка инициализации планера:', e && e.stack || e);
+        console.error('Ошибка загрузки планера из облака:', e && (e.stack || e.message) || e);
         loadingUserId = null;
         cloudReady = false;
         setAppVisible(false);
-        var em = String(e && e.message || '');
-        if (/failed to fetch|load failed|network|fetch/i.test(em)) em = 'Нет связи с облаком. Проверь интернет и попробуй войти снова.';
-        authMessage('Не удалось открыть планер: ' + (em || 'ошибка подключения'), true);
-        throw e;
+        authMessage('Не удалось открыть планер: ' + cloudErrText(e), true);
+        return false;
       } finally { cloudLoadPromise = null;
         cloudLoadUserId = null }
     })();
@@ -8035,11 +8091,15 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       if (r.error) throw r.error;
       if (!r.data || !r.data.session || !r.data.user) throw new Error('Сервис не вернул активную сессию. Проверь почту и пароль.');
       authMessage('Вход выполнен. Загружаю планер…');
-      await loadCloudForUser(r.data.user);
+      var ok = await loadCloudForUser(r.data.user);
+      if (ok === false) return;
     } catch (e) {
       console.error('Ошибка входа:', e);
       var message = e && e.message ? e.message : 'Неизвестная ошибка авторизации';
       if (message === 'Invalid login credentials') message = 'Неверная почта или пароль';
+      else if (/email not confirmed/i.test(message)) message = 'Почта ещё не подтверждена. Перейди по ссылке из письма.';
+      else if (e && (e.code || e.status || e.statusCode || /failed to fetch|load failed|network/i.test(message))) message = cloudErrText(e);
+      else message = cloudSafe(message);
       authMessage(message, true);
     } finally {
       loginBtn.disabled = false;
@@ -8051,10 +8111,13 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var email = document.getElementById('auth-email').value.trim(),
       password = document.getElementById('auth-password').value;
     if (!email || password.length < 6) { authMessage('Укажи почту и пароль не короче 6 символов.', true); return }
+    if (!cloudClient) { authMessage('Не удалось подключиться к сервису авторизации. Обнови страницу и попробуй ещё раз.', true); return }
     authMessage('Создаю аккаунт…');
-    var r = await cloudClient.auth.signUp({ email: email, password: password, options: { emailRedirectTo: location.href.split('#')[0] } });
-    if (r.error) { authMessage(r.error.message, true); return }
-    if (r.data.session) { authMessage('Аккаунт создан. Открываю планер…') } else { authMessage('Аккаунт создан. Проверь почту и перейди по ссылке подтверждения, затем вернись сюда и войди.') }
+    try {
+      var r = await cloudClient.auth.signUp({ email: email, password: password, options: { emailRedirectTo: location.href.split('#')[0] } });
+      if (r.error) { console.error('Ошибка регистрации:', r.error); authMessage(cloudErrText(r.error), true); return }
+      if (r.data.session) { authMessage('Аккаунт создан. Открываю планер…') } else { authMessage('Аккаунт создан. Проверь почту и перейди по ссылке подтверждения, затем вернись сюда и войди.') }
+    } catch (e) { console.error('Ошибка регистрации:', e); authMessage(cloudErrText(e), true) }
   });
   if (!window.supabase || !window.supabase.createClient) { authMessage('Не загрузилась библиотека подключения. Проверь интернет и обнови страницу.', true) } else {
     cloudClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
@@ -8073,7 +8136,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       }
     });
     cloudClient.auth.getSession().then(function(r) { if (r.data && r.data.session) loadCloudForUser(r.data.session.user);
-      else setAppVisible(false) }).catch(function(e) { authMessage('Ошибка авторизации: ' + e.message, true) });
+      else setAppVisible(false) }).catch(function(e) { console.error('Ошибка авторизации:', e); authMessage('Ошибка авторизации: ' + cloudErrText(e), true) });
   }
 })();
 </script>
