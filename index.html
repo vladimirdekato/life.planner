@@ -2276,6 +2276,72 @@ body.tr-dragging .tr-card{cursor:grabbing}
   .bdy-wc-val{font-size:23px}
   .bdy-wc-note{display:none}
 }
+
+/* ================= Сегодня: «Регулярные дела» как на макете ================= */
+.recurring-card .rec-head{flex-wrap:nowrap;align-items:center;gap:8px;margin-bottom:12px}
+.rec-head-title{flex:1;min-width:0;font-size:15px;font-weight:750;letter-spacing:-.01em;color:var(--ink);line-height:1.25}
+.rec-head-tools{display:flex;align-items:center;gap:10px;flex:none}
+.recurring-count{font-size:11px;font-weight:600;color:var(--mut);white-space:nowrap}
+.recurring-add{width:34px;height:34px;padding:0;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:23px;font-weight:400;line-height:1;display:grid;place-items:center;box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 24%,transparent)}
+.recurring-add:hover{background:var(--accent-hover)}
+.recurring-controls{display:none}
+.recurring-form{margin:0 0 12px}
+.rec-cal{padding:0 0 12px;margin:0 0 12px;border-bottom:1px solid var(--line-soft)}
+.rec-cal-top{min-height:24px;margin-bottom:4px}
+.rec-cal-month{font-size:12px;font-weight:750;letter-spacing:.06em;color:var(--ink)}
+.rec-cal-nav{gap:2px}
+.rec-cal-arr{width:24px;height:24px;border-radius:7px;background:transparent;color:var(--mut);font-size:17px}
+.rec-cal-arr:hover{background:var(--fill);color:var(--ink)}
+.rec-cal-dows,.rec-cal-grid{gap:1px 2px}
+.rec-cal-dows{margin-bottom:2px}
+.rec-cal-dows span{font-size:10px;font-weight:600;color:var(--mut);line-height:16px}
+.rec-cal-day{height:33px;border-radius:9px;gap:1px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.rec-cal-day:hover{background:var(--fill)}
+.rec-cal-day.today:not(.sel){box-shadow:inset 0 0 0 1.5px var(--ring)}
+.rec-cal-day.sel{background:var(--accent);color:var(--accent-ink);font-weight:750}
+.rec-cal-day.sel:hover{background:var(--accent-hover)}
+.rec-cal-dots{height:4px;gap:2px}
+.rec-cal-dots i{width:3.5px;height:3.5px;background:var(--ring)}
+.rec-cal-day.sel .rec-cal-dots i{background:var(--accent-ink)}
+.rec-cal-b{height:33px}
+.rec-agenda{display:grid;gap:8px}
+.rec-list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:22px}
+.rec-list-title{font-size:13px;font-weight:750;letter-spacing:-.01em;color:var(--ink);line-height:1.25}
+.rec-caret{flex:none;display:grid;place-items:center;color:var(--mut)}
+.rec-day-items,.rec-list{display:grid;gap:6px;min-width:0;align-content:start}
+.rec-list-wrap{position:relative;min-width:0}
+.rec-list{max-height:120px;overflow-y:auto;overscroll-behavior:contain;padding-right:0;scrollbar-width:none;-ms-overflow-style:none}
+.rec-list::-webkit-scrollbar{display:none;width:0;height:0}
+.rec-list-wrap.has-overflow .rec-list{padding-right:10px}
+.rec-sbar{display:none;position:absolute;top:0;right:0;bottom:0;width:6px;border-radius:99px;background:var(--fill);cursor:pointer;touch-action:none}
+.rec-list-wrap.has-overflow .rec-sbar{display:block}
+.rec-sthumb{position:absolute;left:0;right:0;top:0;height:0;border-radius:99px;background:color-mix(in srgb,var(--accent) 46%,transparent);cursor:grab;transition:background .12s ease}
+.rec-sbar:hover .rec-sthumb,body.rec-scrubbing .rec-sthumb{background:color-mix(in srgb,var(--accent) 72%,transparent);cursor:grabbing}
+.rec-day-empty{margin:2px 0 0}
+.recurring-row{display:flex;align-items:center;gap:8px;min-width:0;padding:0;border-radius:0;background:none}
+.recurring-row:hover{background:none}
+.recurring-check.hb{flex:none;width:17px;height:17px;padding:0;margin-left:1px;border-radius:5px;border:1.5px solid var(--line-2);background:var(--card);color:var(--accent-ink);font-size:11px;font-weight:800;line-height:1;display:grid;place-items:center;box-shadow:none}
+.recurring-check.hb::before{content:none}
+.recurring-check.hb:hover{border-color:var(--ring)}
+.recurring-check.hb[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.recurring-pill{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:36px;padding:6px 10px 6px 12px;border-radius:10px;background:var(--fill);transition:background .15s ease}
+.recurring-row:hover .recurring-pill{background:var(--fill-2)}
+.recurring-row.done .recurring-pill{background:color-mix(in srgb,var(--fill) 55%,var(--card))}
+.recurring-dot{flex:none;width:10px;height:10px;border-radius:50%}
+.recurring-name{flex:1;min-width:0;font-size:12.5px;font-weight:650;line-height:1.3;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recurring-row.done .recurring-name{color:var(--mut);text-decoration:line-through}
+.recurring-time{flex:none;margin-left:auto;font-size:11.5px;font-weight:500;line-height:1.3;color:var(--mut);font-variant-numeric:tabular-nums}
+.recurring-row.done .recurring-time{text-decoration:line-through}
+.recurring-row .recurring-remove.x{flex:none;width:0;height:22px;padding:0;margin-left:0;border-radius:7px;opacity:0;overflow:hidden;font-size:14px;line-height:1;color:var(--mut);background:none;transition:width .12s ease,opacity .12s ease,margin .12s ease}
+.recurring-row:hover .recurring-remove.x,.recurring-row .recurring-remove.x:focus-visible{width:22px;margin-left:2px;opacity:.75}
+.recurring-row .recurring-remove.x:hover{opacity:1;background:var(--fill-2);color:var(--bad)}
+@media(max-width:760px){
+  .rec-cal-day{height:34px}
+  .rec-cal-b{height:34px}
+  .recurring-row .recurring-check.hb{width:19px;height:19px}
+  .recurring-pill{min-height:38px}
+  .rec-list{max-height:126px}
+}
 </style>
 </head>
 <body>
@@ -2559,21 +2625,93 @@ body.tr-dragging .tr-card{cursor:grabbing}
     return S.recurring;
   }
 
+  var REC_COLORS = ['#F2B705', '#8E7CF0', '#A9714B', '#3BA7E8', '#3DB37A', '#E86A92', '#E08A2C'];
+
+  function recUpdateBar(w) {
+    var l = w.querySelector('.rec-list'),
+      s = w.querySelector('.rec-sbar'),
+      th = w.querySelector('.rec-sthumb');
+    if (!l || !s || !th) return;
+    var over = l.scrollHeight > l.clientHeight + 1;
+    w.classList.toggle('has-overflow', over);
+    if (!over) { th.style.height = '0px';
+      th.style.top = '0px';
+      return }
+    var trackH = s.clientHeight || l.clientHeight,
+      thH = Math.max(24, Math.round(trackH * l.clientHeight / l.scrollHeight)),
+      maxTop = Math.max(0, trackH - thH),
+      maxScroll = l.scrollHeight - l.clientHeight;
+    th.style.height = thH + 'px';
+    th.style.top = (maxScroll > 0 ? Math.round(l.scrollTop / maxScroll * maxTop) : 0) + 'px'
+  }
+
+  function recSyncScroll() { [].forEach.call(document.querySelectorAll('.rec-list-wrap'), recUpdateBar) }
+
+  function recBarDown(e, w) {
+    var l = w.querySelector('.rec-list'),
+      s = w.querySelector('.rec-sbar'),
+      th = w.querySelector('.rec-sthumb');
+    if (!l || !s || !th) return;
+    var maxScroll = l.scrollHeight - l.clientHeight;
+    if (maxScroll <= 0) return;
+    e.preventDefault();
+    var thH = th.getBoundingClientRect().height,
+      trackH = s.clientHeight,
+      maxTop = Math.max(1, trackH - thH);
+    if (e.target === s) {
+      var y = e.clientY - s.getBoundingClientRect().top - thH / 2;
+      l.scrollTop = Math.max(0, Math.min(1, y / maxTop)) * maxScroll;
+      return
+    }
+    var startY = e.clientY,
+      startTop = parseFloat(th.style.top) || 0;
+    document.body.classList.add('rec-scrubbing');
+    function mv(ev) {
+      var ratio = Math.max(0, Math.min(1, (startTop + ev.clientY - startY) / maxTop));
+      l.scrollTop = ratio * maxScroll
+    }
+    function up() {
+      document.removeEventListener('pointermove', mv);
+      document.removeEventListener('pointerup', up);
+      document.removeEventListener('pointercancel', up);
+      document.body.classList.remove('rec-scrubbing')
+    }
+    document.addEventListener('pointermove', mv);
+    document.addEventListener('pointerup', up);
+    document.addEventListener('pointercancel', up)
+  }
+
   function vRecurring() {
     var data = recurringData(),
       key = iso(sel),
-      dow = (sel.getDay() + 6) % 7,
+      todayIso = iso(new Date()),
+      down = (sel.getDay() + 6) % 7,
       days = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
-    var card = el('section', 'card list-card recurring-card'),
-      head = el('div', 'ch');
-    head.appendChild(el('span', '', 'Регулярные дела'));
     var activeItems = data.items.filter(function(x) { return x.active !== false });
-    head.appendChild(el('span', '', activeItems.length + ' активных'));
+
+    function isDone(it) { return (data.checks[key] || []).indexOf(it.id) > -1 }
+    function recColor(it, idx) {
+      if (it.color && /^#[0-9a-f]{6}$/i.test(it.color)) return it.color;
+      var pos = data.items.indexOf(it);
+      if (pos < 0) pos = idx || 0;
+      return REC_COLORS[pos % REC_COLORS.length]
+    }
+
+    function openForm() { form.hidden = !form.hidden;
+      if (!form.hidden) nameInput.focus() }
+
+    var card = el('section', 'card list-card recurring-card'),
+      head = el('div', 'ch rec-head');
+    head.appendChild(el('span', 'rec-head-title', 'Регулярные дела'));
+    var headTools = el('div', 'rec-head-tools'),
+      add = btn('recurring-add', '+', openForm, 'Добавить регулярное дело');
+    add.setAttribute('aria-label', 'Добавить регулярное дело');
+    add.setAttribute('title', 'Добавить регулярное дело');
+    headTools.appendChild(el('span', 'recurring-count', activeItems.length + ' активных'));
+    headTools.appendChild(add);
+    head.appendChild(headTools);
     card.appendChild(head);
-    var controls = el('div', 'recurring-controls');
-    var add = btn('recurring-add', '＋ Добавить регулярное дело', function() { form.hidden = !form.hidden; if (!form.hidden) nameInput.focus() });
-    controls.appendChild(add);
-    card.appendChild(controls);
+
     var form = el('div', 'recurring-form');
     form.hidden = true;
     var nameInput = document.createElement('input');
@@ -2596,7 +2734,7 @@ body.tr-dragging .tr-card{cursor:grabbing}
     timeInput.setAttribute('aria-label', 'Время, необязательно');
     form.appendChild(timeInput);
     var actions = el('div', 'recurring-form-actions');
-    actions.appendChild(btn('recurring-save', 'Сохранить', function() { var value = nameInput.value.trim(); if (!value) { nameInput.focus(); return } if (!selected.length) { alert('Выбери хотя бы один день недели.'); return } data.items.push({ id: uid(), title: value, days: selected.slice().sort(), time: timeInput.value || '', active: true });
+    actions.appendChild(btn('recurring-save', 'Сохранить', function() { var value = nameInput.value.trim(); if (!value) { nameInput.focus(); return } if (!selected.length) { alert('Выбери хотя бы один день недели.'); return } data.items.push({ id: uid(), title: value, days: selected.slice(), time: timeInput.value || '', active: true });
       save();
       keep(render) }));
     actions.appendChild(btn('recurring-cancel', 'Отмена', function() { form.hidden = true }));
@@ -2606,8 +2744,7 @@ body.tr-dragging .tr-card{cursor:grabbing}
     function dueOn(d) { var w = (d.getDay() + 6) % 7; return activeItems.filter(function(x) { return (x.days || []).indexOf(w) > -1 }) }
 
     /* Календарь месяца: точки под днями, где есть регулярные дела; выбранный день залит акцентом */
-    var todayIso = iso(new Date()),
-      cm = recCalMon || new Date(sel.getFullYear(), sel.getMonth(), 1),
+    var cm = recCalMon || new Date(sel.getFullYear(), sel.getMonth(), 1),
       cy = cm.getFullYear(),
       cmo = cm.getMonth(),
       cal = el('div', 'rec-cal'),
@@ -2646,47 +2783,59 @@ body.tr-dragging .tr-card{cursor:grabbing}
     cal.appendChild(cgrid);
     card.appendChild(cal);
 
-    /* Описание под календарём: неделя + выбранный день и его дела */
-    var due = dueOn(sel);
-    if (!activeItems.length) card.appendChild(el('p', 'empty recurring-empty', 'Добавь дела, которые повторяются каждую неделю. Например, уборка по вторникам и пятницам.'));
-    else {
-      var wk = mon(sel),
-        wkEnd = addD(wk, 6),
-        ag = el('div', 'rec-agenda');
-      ag.appendChild(el('span', 'rec-agenda-range', wk.getDate() + ' ' + MG[wk.getMonth()].slice(0, 3) + ' – ' + wkEnd.getDate() + ' ' + MG[wkEnd.getMonth()].slice(0, 3)));
-      var grp = el('div', 'rec-day-group'),
-        dayCol = el('div', 'rec-day');
-      dayCol.appendChild(el('span', 'rec-day-dow', DS[dow]));
-      dayCol.appendChild(el('span', 'rec-day-num', String(sel.getDate())));
-      grp.appendChild(dayCol);
-      var list = el('div', 'rec-day-items');
-      if (!due.length) list.appendChild(el('p', 'empty recurring-empty rec-day-empty', 'На этот день регулярных дел нет.'));
-      due.forEach(function(item) {
-        var done = (data.checks[key] || []).indexOf(item.id) > -1,
-          row = el('div', 'recurring-row' + (done ? ' done' : '')),
-          info = el('div', 'recurring-info'),
-          name = el('span', 'recurring-name', item.title);
-        var check = btn('hb recurring-check', done ? '✓' : '', function() { var l = data.checks[key] = data.checks[key] || [],
+    /* Список на выбранный день: невыполненные сверху, выполненные уходят вниз; больше 3 — прокрутка */
+    var due = dueOn(sel).map(function(it, i) { return { it: it, i: i, d: isDone(it) ? 1 : 0 } })
+      .sort(function(a, b) { return (a.d - b.d) || (a.i - b.i) })
+      .map(function(x) { return x.it });
+    var ag = el('div', 'rec-agenda'),
+      lh = el('div', 'rec-list-head');
+    var dayLabel = key === todayIso ? 'На сегодня' : 'На ' + sel.getDate() + ' ' + MG[sel.getMonth()];
+    lh.appendChild(el('span', 'rec-list-title', dayLabel + ' · ' + due.length));
+    var caret = el('span', 'rec-caret');
+    caret.setAttribute('aria-hidden', 'true');
+    caret.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>';
+    lh.appendChild(caret);
+    ag.appendChild(lh);
+    var list = el('div', 'rec-day-items rec-list');
+    if (!activeItems.length) list.appendChild(el('p', 'empty recurring-empty rec-day-empty', 'Добавь дела, которые повторяются каждую неделю. Например, уборка по вторникам и пятницам.'));
+    else if (!due.length) list.appendChild(el('p', 'empty recurring-empty rec-day-empty', 'На этот день регулярных дел нет.'));
+    else due.forEach(function(item, idx) {
+      var done = isDone(item),
+        row = el('div', 'recurring-row' + (done ? ' done' : '')),
+        check = btn('hb recurring-check', done ? '✓' : '', function() { var l = data.checks[key] = data.checks[key] || [],
             i = l.indexOf(item.id); if (i > -1) l.splice(i, 1);
           else l.push(item.id);
           save();
-          keep(render) }, 'Отметить выполнение: ' + item.title);
-        check.setAttribute('role', 'checkbox');
-        check.setAttribute('aria-checked', done ? 'true' : 'false');
-        info.appendChild(name);
-        if (item.time) info.appendChild(el('small', 'recurring-time', item.time));
-        row.appendChild(info);
-        row.appendChild(btn('x recurring-remove', '×', function() { if (confirm('Удалить регулярное дело «' + item.title + '»?')) { data.items = data.items.filter(function(x) { return x.id !== item.id });
-            save();
-            keep(render) } }, 'Удалить регулярное дело'));
-        row.appendChild(check);
-        list.appendChild(row)
-      });
-      grp.appendChild(list);
-      ag.appendChild(grp);
-      card.appendChild(ag)
-    }
-    return card;
+          keep(render) }, (done ? 'Снять отметку: ' : 'Отметить выполнение: ') + item.title);
+      check.setAttribute('role', 'checkbox');
+      check.setAttribute('aria-checked', done ? 'true' : 'false');
+      check.dataset.rec = item.id;
+      var pill = el('div', 'recurring-pill'),
+        dot = el('span', 'recurring-dot');
+      dot.setAttribute('aria-hidden', 'true');
+      dot.style.background = recColor(item, idx);
+      pill.appendChild(dot);
+      pill.appendChild(el('span', 'recurring-name', item.title));
+      if (item.time) pill.appendChild(el('span', 'recurring-time', item.time));
+      pill.appendChild(btn('x recurring-remove', '×', function() { if (confirm('Удалить регулярное дело «' + item.title + '»?')) { data.items = data.items.filter(function(x) { return x.id !== item.id });
+          save();
+          keep(render) } }, 'Удалить регулярное дело'));
+      row.appendChild(check);
+      row.appendChild(pill);
+      list.appendChild(row)
+    });
+    var lw = el('div', 'rec-list-wrap'),
+      sbar = el('div', 'rec-sbar'),
+      sthumb = el('div', 'rec-sthumb');
+    sbar.setAttribute('aria-hidden', 'true');
+    list.addEventListener('scroll', function() { recUpdateBar(lw) });
+    sbar.addEventListener('pointerdown', function(e) { recBarDown(e, lw) });
+    sbar.appendChild(sthumb);
+    lw.appendChild(list);
+    lw.appendChild(sbar);
+    ag.appendChild(lw);
+    card.appendChild(ag);
+    return card
   }
 
   /* Единая точка выбора даты: выбранный день и месяц таблицы привычек всегда синхронны */
@@ -2804,9 +2953,9 @@ body.tr-dragging .tr-card{cursor:grabbing}
   function keep(fn) { var sc = document.querySelector('.scroll'),
       l = sc ? sc.scrollLeft : 0,
       y = window.scrollY,
-      t = [].map.call(document.querySelectorAll('.today-check-grid ul.cl'), function(n) { return n.scrollTop });
+      t = [].map.call(document.querySelectorAll('.today-check-grid ul.cl, .rec-list'), function(n) { return n.scrollTop });
     fn();
-    [].forEach.call(document.querySelectorAll('.today-check-grid ul.cl'), function(n, i) { n.scrollTop = t[i] || 0 }); var s2 = document.querySelector('.scroll'); if (s2) s2.scrollLeft = l;
+    [].forEach.call(document.querySelectorAll('.today-check-grid ul.cl, .rec-list'), function(n, i) { n.scrollTop = t[i] || 0 }); var s2 = document.querySelector('.scroll'); if (s2) s2.scrollLeft = l;
     window.scrollTo(0, y) }
 
   function vHabits(y, mo) {
@@ -7644,6 +7793,7 @@ body.tr-dragging .tr-card{cursor:grabbing}
     view.textContent = '';
     view.appendChild((({ today: vToday, focus: vFocus, tasks: vTasks, projects: vProjects, mood: vMood, body: vBody, tracker: vTracker, stats: vStats, settings: vSettings })[tab] || function() { return vPage(tab.slice(2)) })());
     if (tab === 'tracker') trLayout();
+    if (tab === 'today') recSyncScroll();
     var pjModalEl = (tab === 'projects' || tab === 'settings') ? pjModalNode() : null;
     if (pjModalEl) view.appendChild(pjModalEl);
     document.body.classList.toggle('pj-modal-open', !!pjModalEl);
@@ -7720,7 +7870,7 @@ body.tr-dragging .tr-card{cursor:grabbing}
   document.getElementById('theme').addEventListener('click', function() { var t = curTheme() === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', t); try { localStorage.setItem(TK, t) } catch (e) {} themeLabel() });
   window.addEventListener('resize', themeLabel);
-  window.addEventListener('resize', function() { if (tab === 'tracker') trLayout() });
+  window.addEventListener('resize', function() { if (tab === 'tracker') trLayout(); if (tab === 'today') recSyncScroll() });
   fromHash();
 
   // Облачная авторизация и синхронизация
