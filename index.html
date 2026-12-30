@@ -1031,7 +1031,8 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .bdy-mtbl th{padding:4px 1px 5px;vertical-align:middle}
 .bdy-mtbl .bdy-mth-date{text-align:left;vertical-align:bottom}
 .bdy-mtbl .bdy-mth-date .bdy-t{color:var(--mut);font-weight:600;font-size:11.5px;padding-left:4px}
-.bdy-mtbl .bdy-mth-single .bdy-t{padding:0 2px}
+.bdy-mth-single-w{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.bdy-t-u{display:block;color:var(--mut);font-size:9.5px;font-weight:600;line-height:12px}
 .bdy-mtbl .bdy-mth-grp{padding-bottom:1px;border-bottom:0}
 .bdy-mtbl .bdy-mth-sub{padding:0 1px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 .bdy-sub-t{display:block;color:var(--mut);font-size:9.5px;font-weight:600;line-height:13px;white-space:nowrap}
@@ -3374,10 +3375,13 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
       vGroups.forEach(function(vg) {
         var g = vg.g;
         if (g.cols.length === 1) {
-          var th1 = el('th', 'bdy-mth-single');
+          var th1 = el('th', 'bdy-mth-single'),
+            sw1 = el('span', 'bdy-mth-single-w');
           th1.rowSpan = 2;
           th1.setAttribute('data-mgroup', g.key);
-          th1.appendChild(el('span', 'bdy-t', g.name + ', см'));
+          sw1.appendChild(el('span', 'bdy-t', g.name));
+          sw1.appendChild(el('span', 'bdy-t-u', 'см'));
+          th1.appendChild(sw1);
           mtr1.appendChild(th1)
         } else {
           var thg = el('th', 'bdy-mth-grp');
