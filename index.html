@@ -2087,6 +2087,113 @@ body.pj-modal-open{overflow:hidden}
   .pj-det-add{width:38px;height:38px}
   .pj-yday{height:30px}
 }
+
+/* ================= 9a2. Трекер: карточки как в макете + перетаскивание ================= */
+.trk>h2{margin:0}
+.trk-stats{display:flex;align-items:center;gap:0;padding:12px 18px;border-radius:18px}
+.trk-stats .trk-stat{flex:1;min-width:0;padding:2px 18px;border-left:1px solid var(--line-soft);display:grid;gap:1px}
+.trk-stats .trk-stat:first-child{padding-left:0;border-left:0}
+.trk-stats .trk-stat-l{display:block;min-height:0;height:auto;font-size:11.5px;font-weight:600;line-height:15px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trk-stats .trk-stat-v{display:block;font-size:21px;font-weight:750;line-height:26px;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.trk-stats .trk-stat-v small{font-size:12px;font-weight:500;color:var(--mut);letter-spacing:0}
+.trk-stats .trk-add{flex:none;margin-left:18px;height:38px;padding:0 16px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-size:12.5px;font-weight:650;white-space:nowrap}
+.trk-stats .trk-add:hover{background:var(--accent-hover)}
+
+.trk-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:12px;align-items:start}
+.tr-card{display:flex;flex-direction:column;gap:9px;min-width:0;padding:14px 15px 13px;border-radius:18px;background:var(--tr-bg,var(--card));--tr-c:var(--accent);--tr-on:var(--accent-ink)}
+.tr-card.tr-wide{grid-column:1/-1;padding:16px 20px 14px;gap:10px}
+.tr-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
+.tr-head-main{flex:1;min-width:0;cursor:grab;touch-action:none;user-select:none;border-radius:8px}
+.tr-head-main:active{cursor:grabbing}
+.tr-head-main:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.tr-name{font-size:14.5px;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--ink);margin:0;overflow-wrap:anywhere}
+.tr-tools{display:flex;align-items:center;gap:2px;flex:none;margin-top:-2px}
+.tr-menu-btn{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--fill);color:var(--ink);font-size:18px;line-height:1}
+.tr-menu-btn:hover,.tr-menu[open] .tr-menu-btn{background:var(--fill-2)}
+.tr-menu-pop{min-width:190px}
+
+.tr-info{display:grid;gap:7px;min-width:0}
+.tr-period{font-size:11.5px;line-height:1.35;color:var(--mut);font-weight:500}
+.tr-statusline{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:650;line-height:1.3;min-width:0}
+.tr-st-ico{flex:none;display:block}
+.tr-st-ok,.tr-st-fin{color:var(--good)}
+.tr-st-process{color:#E08A2C}
+.tr-st-paused,.tr-st-clock{color:var(--mut)}
+.tr-statusline span:last-child{overflow-wrap:anywhere}
+.tr-wide .tr-info{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.tr-wide .tr-period{flex:none;order:1}
+.tr-wide .tr-statusline{flex:none;order:2}
+.tr-wide .tr-prog{flex:1;order:3;min-width:220px}
+
+.tr-prog{display:flex;align-items:center;gap:9px;min-width:0}
+.tr-bar{flex:1;height:7px;border-radius:99px;background:var(--fill);overflow:hidden;min-width:0}
+.tr-bar i{display:block;height:100%;border-radius:99px;background:var(--tr-c);transition:width .25s ease}
+.tr-prog-meta{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.tr-prog-meta .tr-sep{color:var(--mut);font-weight:500}
+.tr-prog-meta .tr-pct{font-weight:750}
+
+.tr-body{display:grid;gap:10px;min-width:0;padding-top:0}
+.tr-grid{--cbs:17px;--cbg:3px;display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--tr-per,1) * var(--cbs) + (var(--tr-per,1) - 1) * var(--cbg) + 4px),1fr));gap:6px 4px;min-width:0;padding-top:2px}
+.tr-day{display:flex;align-items:center;justify-content:center;min-width:0;padding:0;border-radius:0;gap:0;background:transparent;box-shadow:none}
+.tr-day.today{background:transparent;box-shadow:none}
+.tr-day-boxes{display:flex;align-items:center;justify-content:center;gap:var(--cbg);width:100%}
+.tr-check{flex:none;width:var(--cbs);height:var(--cbs);padding:0;border-radius:5px;border:1.5px solid var(--line-2);background:var(--card);color:var(--tr-on);font-size:10.5px;font-weight:800;line-height:1;display:grid;place-items:center;transition:background .12s ease,border-color .12s ease,transform .1s ease}
+.tr-check:hover{border-color:var(--tr-c);background:color-mix(in srgb,var(--tr-c) 8%,var(--card))}
+.tr-check.on{background:var(--tr-c);border-color:var(--tr-c);color:var(--tr-on)}
+.tr-check.on:hover{background:var(--tr-c);opacity:.9}
+.tr-check:disabled{cursor:default}
+.tr-day.future .tr-check{border-color:var(--line);background:var(--fill);opacity:.55}
+.tr-card.is-paused .tr-check,.tr-card.is-fin .tr-check{opacity:.62}
+.tr-check.on:disabled{opacity:.78}
+
+.tr-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding-top:4px}
+.tr-fstat{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.tr-fh{display:inline-flex;align-items:center;gap:4px;color:var(--mut);font-size:10.5px;font-weight:600;line-height:14px;white-space:nowrap}
+.tr-fh svg{flex:none;display:block}
+.tr-fv{font-size:15px;font-weight:700;line-height:19px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tr-wide .tr-foot{gap:0;padding-top:12px;margin-top:2px;border-top:1px solid var(--line-soft)}
+.tr-wide .tr-fstat{flex-direction:row;align-items:center;justify-content:center;gap:8px}
+.tr-wide .tr-fstat+.tr-fstat{border-left:1px solid var(--line-soft)}
+.tr-wide .tr-fl{font-size:12px;font-weight:700;color:var(--ink)}
+.tr-wide .tr-fh{color:var(--mut);font-size:12px}
+.tr-wide .tr-fv{font-size:18px;line-height:22px}
+.tr-card.is-collapsed .tr-body{display:none}
+
+/* Перетаскивание карточек */
+.tr-card.is-drag{opacity:.45;outline:2px dashed var(--ring);outline-offset:2px}
+body.tr-dragging{cursor:grabbing;user-select:none}
+body.tr-dragging .tr-card{cursor:grabbing}
+
+@media(max-width:760px){
+  .trk-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:12px 14px;align-items:center}
+  .trk-stats .trk-stat{padding:0 9px;border-left:1px solid var(--line-soft)}
+  .trk-stats .trk-stat:first-child{padding-left:0;border-left:0}
+  .trk-stats .trk-stat-l{font-size:10.5px;line-height:13px;white-space:normal;height:auto;min-height:0;display:block}
+  .trk-stats .trk-stat-v{font-size:18px;line-height:23px}
+  .trk-stats .trk-add{grid-column:1/-1;margin:10px 0 0;width:100%;height:36px}
+  .trk-list{grid-template-columns:minmax(0,1fr);gap:10px}
+  .tr-wide .tr-info{display:grid;gap:7px}
+  .tr-wide .tr-foot{grid-template-columns:repeat(3,minmax(0,1fr));padding-top:10px}
+  .tr-wide .tr-fstat{flex-direction:column;gap:2px}
+  .tr-wide .tr-fstat+.tr-fstat{border-left:0}
+  .tr-wide .tr-fl{font-size:10.5px;font-weight:600;color:var(--mut)}
+  .tr-wide .tr-fv{font-size:15px}
+  .tr-grid{--cbs:18px;--cbg:3px;gap:6px 4px}
+}
+@media(max-width:420px){
+  .tr-grid{--cbs:17px}
+}
+
+/* Трекер: доводка футера и чекбоксов */
+.tr-foot .tr-fh{gap:3px;font-size:9.5px}
+.tr-foot .tr-fh svg{width:13px;height:13px}
+.tr-wide .tr-foot .tr-fh{font-size:12px;gap:5px}
+.tr-wide .tr-foot .tr-fh svg{width:16px;height:16px}
+.tr-day.future .tr-check{border-color:var(--line-2);background:var(--card);opacity:1}
+@media(max-width:760px){
+  .tr-foot .tr-fh{font-size:10px;gap:4px}
+  .tr-foot .tr-fh svg{width:15px;height:15px}
+}
 </style>
 </head>
 <body>
@@ -5092,7 +5199,8 @@ body.pj-modal-open{overflow:hidden}
   /* ================= Трекер ================= */
   var trForm = null,
     trView = 'active',
-    trMenuOpen = '';
+    trMenuOpen = '',
+    trDragJust = false;
   var TR_COLORS = [
     ['', 'Базовый'],
     ['#7c6fe8', 'Фиолетовый'],
@@ -5338,13 +5446,50 @@ body.pj-modal-open{overflow:hidden}
     return c
   }
 
+  function trPeriodShort(t) {
+    function f(d) { return d.getDate() + ' ' + MG[d.getMonth()].slice(0, 3) + ' ' + d.getFullYear() }
+    return f(trParseDate(t.start)) + ' — ' + f(trParseDate(t.end))
+  }
+  function trDateShort(isoStr) {
+    var d = trParseDate(isoStr);
+    return d.getDate() + ' ' + MG[d.getMonth()].slice(0, 3) + ' ' + d.getFullYear()
+  }
+  function trStatusIcon(kind) {
+    var map = {
+      ok: '<circle cx="10" cy="10" r="9" fill="currentColor"/><path d="m6 10.3 2.6 2.6L14 7.2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+      fin: '<circle cx="10" cy="10" r="9" fill="currentColor"/><path d="m6 10.3 2.6 2.6L14 7.2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+      play: '<circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M8.2 6.4v7.2l6-3.6-6-3.6Z" fill="#fff"/>',
+      clock: '<circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M10 5.2V10l3.2 2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
+      pause: '<circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M8 6.5v7M12 6.5v7" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/>'
+    };
+    return '<svg class="tr-st-ico" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">' + (map[kind] || '') + '</svg>'
+  }
+  function trFootIcon(kind) {
+    var map = {
+      done: '<circle cx="12" cy="12" r="9"/><path d="m8 12.4 2.7 2.7L16 9.6"/>',
+      left: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      prog: '<path d="M5 20V10M10 20V4M15 20v-7M20 20V6"/>'
+    };
+    return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (map[kind] || '') + '</svg>'
+  }
+  function trStatus(t, todayKey) {
+    var full = trHint(t, todayKey).text;
+    if (t.status === 'done') return { cls: 'fin', icon: 'fin', text: t.finishedEarly ? 'Завершён досрочно' : 'Завершён', full: full };
+    if (todayKey > t.end) return { cls: 'fin', icon: 'fin', text: 'Период завершён', full: full };
+    if (todayKey < t.start) return { cls: 'clock', icon: 'clock', text: 'Старт ' + trDateShort(t.start), full: full };
+    if (t.status === 'paused') return { cls: 'paused', icon: 'pause', text: 'На паузе', full: full };
+    if (trDoneOn(t, todayKey) >= t.perDay) return { cls: 'ok', icon: 'ok', text: 'На сегодня всё выполнено', full: full };
+    return { cls: 'process', icon: 'play', text: 'В процессе', full: full }
+  }
+
   function trCard(t, todayKey) {
     var days = trDays(t), total = days * t.perDay, done = trDone(t), rem = Math.max(0, total - done),
       pct = total ? Math.round(done / total * 100) : 0,
       fin = trFinished(t, todayKey), paused = t.status === 'paused' && !fin,
-      hint = trHint(t, todayKey),
+      st = trStatus(t, todayKey),
       col = t.color || '',
-      c = el('section', 'card tr-card' + (col ? ' has-color' : '') + (t.collapsed ? ' is-collapsed' : '') + (fin ? ' is-fin' : '') + (paused ? ' is-paused' : ''));
+      wide = days >= 180,
+      c = el('section', 'card tr-card' + (col ? ' has-color' : '') + (t.collapsed ? ' is-collapsed' : '') + (wide ? ' tr-wide' : '') + (fin ? ' is-fin' : '') + (paused ? ' is-paused' : ''));
     c.dataset.tr = t.id;
     c.style.setProperty('--tr-c', col || 'var(--accent)');
     c.style.setProperty('--tr-on', col ? bdyFg(col) : 'var(--accent-ink)');
@@ -5352,8 +5497,62 @@ body.pj-modal-open{overflow:hidden}
 
     var hd = el('div', 'tr-head'),
       hm = el('div', 'tr-head-main');
+    hm.title = 'Потяните, чтобы переместить; клик — свернуть или развернуть';
     hm.appendChild(el('h3', 'tr-name', t.title));
-    hm.appendChild(el('div', 'tr-period', 'Период: ' + trPeriodText(t)));
+    hm.addEventListener('pointerdown', function(e) {
+      if (e.button != null && e.button !== 0) return;
+      var listEl = c.closest('.trk-list');
+      if (!listEl) return;
+      var startX = e.clientX, startY = e.clientY, moved = false;
+      function onMove(ev) {
+        var dx = ev.clientX - startX, dy = ev.clientY - startY;
+        if (!moved && dx * dx + dy * dy < 36) return;
+        if (!moved) { moved = true;
+          c.classList.add('is-drag');
+          document.body.classList.add('tr-dragging');
+          trMenuOpen = '' }
+        if (ev.cancelable) ev.preventDefault();
+        var others = [].slice.call(listEl.querySelectorAll('.tr-card')).filter(function(x) { return x !== c }),
+          before = null;
+        for (var i = 0; i < others.length; i++) {
+          var r = others[i].getBoundingClientRect();
+          if (ev.clientY < r.bottom && (ev.clientY < r.top || ev.clientX < r.left + r.width / 2)) { before = others[i]; break }
+        }
+        if (before) { if (c.nextElementSibling !== before) listEl.insertBefore(c, before) }
+        else if (listEl.lastElementChild !== c) listEl.appendChild(c)
+      }
+      function onUp() {
+        document.removeEventListener('pointermove', onMove);
+        document.removeEventListener('pointerup', onUp);
+        document.removeEventListener('pointercancel', onUp);
+        if (!moved) return;
+        c.classList.remove('is-drag');
+        document.body.classList.remove('tr-dragging');
+        trDragJust = true;
+        setTimeout(function() { trDragJust = false }, 60);
+        var order = [].slice.call(listEl.querySelectorAll('.tr-card')).map(function(x) { return x.dataset.tr }),
+          T = trackersData(), byId = {}, taken = {}, nextItems = [], oi = 0;
+        order.forEach(function(id) { taken[id] = 1; byId[id] = T.items.filter(function(x) { return x.id === id })[0] });
+        T.items.forEach(function(t0) {
+          if (taken[t0.id]) {
+            while (oi < order.length && !byId[order[oi]]) oi++;
+            if (order[oi]) nextItems.push(byId[order[oi++]])
+          } else nextItems.push(t0)
+        });
+        T.items = nextItems.filter(Boolean);
+        save();
+        keep(render)
+      }
+      document.addEventListener('pointermove', onMove);
+      document.addEventListener('pointerup', onUp);
+      document.addEventListener('pointercancel', onUp)
+    });
+    hm.addEventListener('click', function() {
+      if (trDragJust) return;
+      t.collapsed = !t.collapsed;
+      save();
+      render()
+    });
     hd.appendChild(hm);
     var tools = el('div', 'tr-tools');
     var det = el('details', 'tr-menu');
@@ -5367,6 +5566,10 @@ body.pj-modal-open{overflow:hidden}
     sm.setAttribute('aria-label', 'Меню трекера «' + t.title + '»');
     det.appendChild(sm);
     var pop = el('div', 'tr-menu-pop');
+    pop.appendChild(btn('tr-menu-item', t.collapsed ? 'Развернуть' : 'Свернуть', function() { trMenuOpen = '';
+      t.collapsed = !t.collapsed;
+      save();
+      render() }));
     pop.appendChild(btn('tr-menu-item', 'Редактировать', function() { trMenuOpen = ''; trForm = t.id;
       render();
       var ti = document.getElementById('trTitle');
@@ -5390,15 +5593,16 @@ body.pj-modal-open{overflow:hidden}
         render() } }));
     det.appendChild(pop);
     tools.appendChild(det);
-    var colBtn = btn('tr-collapse', t.collapsed ? '▸' : '▾', function() { t.collapsed = !t.collapsed;
-      save();
-      render() }, (t.collapsed ? 'Развернуть' : 'Свернуть') + ' трекер');
-    colBtn.setAttribute('aria-expanded', t.collapsed ? 'false' : 'true');
-    tools.appendChild(colBtn);
     hd.appendChild(tools);
     c.appendChild(hd);
 
-    c.appendChild(el('div', 'tr-hint' + (hint.cls ? ' is-' + hint.cls : ''), hint.text));
+    var info = el('div', 'tr-info');
+    info.appendChild(el('div', 'tr-period', trPeriodShort(t)));
+    var sl = el('div', 'tr-statusline tr-st-' + st.cls);
+    if (st.full) sl.title = st.full;
+    sl.innerHTML = trStatusIcon(st.icon);
+    sl.appendChild(el('span', '', st.text));
+    info.appendChild(sl);
 
     var pr = el('div', 'tr-prog'),
       bar = el('div', 'tr-bar'),
@@ -5411,29 +5615,25 @@ body.pj-modal-open{overflow:hidden}
     bar.setAttribute('aria-valuenow', String(pct));
     bar.setAttribute('aria-label', 'Прогресс трекера «' + t.title + '»');
     pr.appendChild(bar);
-    pr.appendChild(el('span', 'tr-cnt', done + ' из ' + total));
-    pr.appendChild(el('span', 'tr-pct', pct + '%'));
-    c.appendChild(pr);
+    var pmeta = el('div', 'tr-prog-meta');
+    pmeta.appendChild(el('span', 'tr-cnt', done + ' из ' + total));
+    pmeta.appendChild(el('span', 'tr-sep', '·'));
+    pmeta.appendChild(el('span', 'tr-pct', pct + '%'));
+    pr.appendChild(pmeta);
+    info.appendChild(pr);
+    c.appendChild(info);
 
     var body = el('div', 'tr-body');
     if (t.collapsed) body.hidden = true;
-    if (t.desc) body.appendChild(el('p', 'tr-desc', t.desc));
-
     var grid = el('div', 'tr-grid');
     grid.style.setProperty('--tr-per', String(t.perDay));
-    var sd = trParseDate(t.start),
-      elapsed = 0;
-    if (todayKey > t.start) { elapsed = Math.round((trParseDate(todayKey) - sd) / 86400000); if (elapsed > days) elapsed = days }
+    var sd = trParseDate(t.start);
     for (var i = 0; i < days; i++)(function(i) {
       var dd = addD(sd, i), dk = iso(dd), dow = (dd.getDay() + 6) % 7,
         past = dk < todayKey, future = dk > todayKey, isToday = dk === todayKey,
-        cell = el('div', 'tr-day' + (isToday ? ' today' : '') + (past ? ' past' : '') + (future ? ' future' : '')),
-        dh = el('div', 'tr-day-h');
-      dh.appendChild(el('span', 'tr-day-dow', DS[dow]));
-      var num = el('span', 'tr-day-num', String(dd.getDate()));
-      if (i === 0 || dd.getDate() === 1) num.appendChild(el('small', '', MN[dd.getMonth()].slice(0, 3).toLowerCase()));
-      dh.appendChild(num);
-      cell.appendChild(dh);
+        cell = el('div', 'tr-day' + (isToday ? ' today' : '') + (past ? ' past' : '') + (future ? ' future' : ''));
+      cell.dataset.date = dk;
+      cell.title = DS[dow] + ', ' + dd.getDate() + ' ' + MG[dd.getMonth()] + (dd.getFullYear() !== new Date().getFullYear() ? ' ' + dd.getFullYear() : '');
       var boxes = el('div', 'tr-day-boxes');
       for (var j = 0; j < t.perDay; j++)(function(j) {
         var isDone = (t.checks[dk] || []).indexOf(j) > -1,
@@ -5461,22 +5661,20 @@ body.pj-modal-open{overflow:hidden}
     })(i);
     body.appendChild(grid);
 
-    var dets = el('div', 'tr-details');
-    function dcell(lbl, val) { var d = el('div', 'tr-d');
-      d.appendChild(el('span', 'tr-d-l', lbl));
-      d.appendChild(el('b', 'tr-d-v', val));
-      dets.appendChild(d) }
-    dcell('Дней', String(days));
-    dcell('Прошло дней', String(elapsed));
-    dcell('Осталось дней', String(days - elapsed));
-    dcell('Отметок', String(total));
-    dcell('Выполнено', String(done));
-    dcell('Осталось отметок', String(rem));
-    var trUKind = trUnitForms(t.unit).kind,
-      trUVal = r2(days * t.perDay * t.amount);
-    dcell(trUKind === 'custom' ? ('Единиц, ' + t.unit) : 'Единиц', trUKind === 'custom' ? nfmt(trUVal) : trUnitsText(trUVal, t.unit));
-    dcell('Прогресс', pct + '%');
-    body.appendChild(dets);
+    function fstat(kind, label, val) {
+      var d = el('div', 'tr-fstat'),
+        h = el('span', 'tr-fh');
+      h.innerHTML = trFootIcon(kind);
+      h.appendChild(el('span', 'tr-fl', label));
+      d.appendChild(h);
+      d.appendChild(el('b', 'tr-fv', String(val)));
+      return d
+    }
+    var foot = el('div', 'tr-foot');
+    foot.appendChild(fstat('done', 'Выполнено', done));
+    foot.appendChild(fstat('left', 'Осталось', rem));
+    foot.appendChild(fstat('prog', 'Прогресс', pct + '%'));
+    body.appendChild(foot);
     c.appendChild(body);
     return c
   }
@@ -5485,13 +5683,7 @@ body.pj-modal-open{overflow:hidden}
     var T = trackersData(),
       todayKey = iso(new Date()),
       f = el('div', 'trk');
-    var top = el('div', 'trk-top');
-    top.appendChild(el('h2', '', 'Трекер'));
-    top.appendChild(btn('trk-add', '＋ Новый трекер', function() { trForm = 'new'; trMenuOpen = '';
-      render();
-      var ti = document.getElementById('trTitle');
-      if (ti) ti.focus() }, 'Создать трекер'));
-    f.appendChild(top);
+    f.appendChild(el('h2', '', 'Трекер'));
 
     var editItem = trForm && trForm !== 'new' ? T.items.filter(function(x) { return x.id === trForm })[0] : null;
     if (trForm !== null && trForm !== 'new' && !editItem) trForm = null;
@@ -5521,6 +5713,10 @@ body.pj-modal-open{overflow:hidden}
     stat('Активных трекеров', String(activeList.length));
     stat('Выполнено сегодня', String(todayDone), ' из ' + todayPlan);
     stat('Общий прогресс', overall + '%');
+    stats.appendChild(btn('trk-add', '＋ Новый трекер', function() { trForm = 'new'; trMenuOpen = '';
+      render();
+      var ti = document.getElementById('trTitle');
+      if (ti) ti.focus() }, 'Создать трекер'));
     f.appendChild(stats);
 
     var seg = el('div', 'trk-seg'),
