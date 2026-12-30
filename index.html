@@ -945,7 +945,10 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .bdy-left-col,.bdy-right-col{display:grid;gap:14px;align-content:start;min-width:0}
 .bdy-toprow{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1fr);gap:14px;align-items:stretch}
 .bdy-kpi{display:flex;align-items:flex-start;gap:14px;min-width:0;padding:16px 18px;border-radius:20px}
-.bdy-kpi-goal{gap:14px}
+.bdy-kpi-top{display:flex;align-items:center;justify-content:space-between;gap:6px;height:17px;min-width:0}
+.bdy-kpi-top .bdy-kpi-l{flex:1;min-width:0;min-height:0;line-height:17px}
+.bdy-goal-edit{flex:none;height:20px;padding:0 7px;border-radius:7px;background:var(--fill);color:var(--ink);opacity:.72;font-size:11px;font-weight:650;line-height:20px;white-space:nowrap}
+.bdy-goal-edit:hover{background:var(--fill-2);opacity:1}
 .bdy-kpi-ico{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--ring) 17%,var(--card));color:color-mix(in srgb,var(--ring) 80%,var(--ink))}
 .bdy-kpi-goal .bdy-kpi-ico{width:38px;height:38px;border-radius:12px}
 .bdy-kpi-goal .bdy-kpi-ico svg{width:19px;height:19px}
@@ -954,10 +957,10 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .bdy-kpi-v{display:block;height:32px;color:var(--ink);font-size:26px;font-weight:700;line-height:32px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .bdy-kpi-c{display:block;min-height:16px;color:var(--mut);font-size:11.5px;line-height:16px}
 .bdy-goal-row{display:flex;align-items:center;gap:6px;min-width:0;height:32px}
-.bdy-goal-in{width:auto;flex:none;max-width:140px;height:32px;margin:0 -6px;padding:0 6px;border:1px solid transparent;border-radius:9px;background:var(--field-bg-soft);color:var(--ink);font-size:22px;font-weight:700;line-height:30px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;outline:none}
+.bdy-goal-in{width:auto;flex:none;max-width:140px;height:32px;margin:0 -6px;padding:0 6px;border:1px solid transparent;border-radius:9px;background:var(--field-bg-soft);color:var(--ink);font-size:24px;font-weight:700;line-height:30px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;outline:none}
 .bdy-goal-in:hover{border-color:var(--field-line)}
 .bdy-goal-in:focus{border-color:var(--ring);background:var(--field-bg)}
-.bdy-goal-unit{color:var(--ink);font-size:20px;font-weight:700;line-height:32px;letter-spacing:-.02em}
+.bdy-goal-unit{color:var(--ink);font-size:21px;font-weight:700;line-height:32px;letter-spacing:-.02em}
 .bdy-goal-diff.good{color:var(--good);font-weight:600}
 
 /* 2. Горизонтальный календарь активности */
@@ -1007,38 +1010,40 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .bdy-tbl{width:100%;min-width:826px;border-collapse:separate;border-spacing:0;table-layout:fixed}
 .bdy-tbl th{padding:2px 2px 7px;border-bottom:1px solid var(--line);color:var(--mut);font-size:11px;font-weight:600;line-height:1.25;text-align:center;vertical-align:bottom}
 .bdy-tbl th:first-child,.bdy-tbl td:first-child{position:sticky;left:0;z-index:1;background:var(--card);text-align:left}
-.bdy-tbl td{height:44px;padding:2px 3px;border-bottom:1px solid var(--line-soft);text-align:center;vertical-align:middle}
+.bdy-tbl td{height:44px;padding:2px 2px;border-bottom:1px solid var(--line-soft);text-align:center;vertical-align:middle}
 .bdy-th{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:34px}
 .bdy-tbl th:first-child .bdy-th{align-items:flex-start;padding-left:4px}
-.bdy-t{display:block;font-size:11px;font-weight:650;line-height:13px;white-space:normal;overflow-wrap:anywhere;color:var(--ink)}
-.bdy-th small{display:block;height:13px;font-size:10px;font-weight:400;line-height:13px}
+.bdy-t{display:block;font-size:11px;font-weight:650;line-height:12px;white-space:normal;overflow-wrap:anywhere;color:var(--ink)}
+.bdy-th small{display:block;height:12px;font-size:10px;font-weight:400;line-height:12px}
 .bdy-c{display:flex;flex-direction:column;align-items:center;justify-content:center;height:38px}
 .bdy-in{width:100%;max-width:64px;min-width:0;height:24px;padding:0 2px;border:0;border-radius:6px;background:transparent;color:var(--ink);font-size:12.5px;text-align:center;outline:none}
 .bdy-in:hover,.bdy-in:focus{background:var(--fill)}
 .bdy-date{max-width:100px;padding-left:4px;text-align:left}
 .bdy-d{display:block;height:12px;color:var(--mut);font-size:10.5px;line-height:12px;font-variant-numeric:tabular-nums}
 .bdy-lost{display:block;height:22px;font-weight:600;line-height:22px;font-variant-numeric:tabular-nums}
-.bdy-tbl .bdy-x{margin:0 auto;background:none;opacity:0}
+.bdy-tbl .bdy-x{width:22px;height:26px;margin:0 auto;background:none;opacity:0}
 .bdy-tbl tr:hover .bdy-x,.bdy-tbl .bdy-x:focus-visible{opacity:1}
 .bdy-empty{height:auto!important;padding:18px 18px!important;color:var(--mut);text-align:center;line-height:1.5}
 
 /* Таблицы замеров: единая сетка заголовков и ячеек */
 .bdy-wtbl,.bdy-mtbl{min-width:var(--tbl-min,0px)}
 .bdy-tbl tbody td{border-left:0}
-.bdy-wtbl thead th{height:48px;padding:0 2px 8px;vertical-align:bottom}
-.bdy-wtbl .bdy-th{min-height:34px;justify-content:flex-end}
-.bdy-wtbl th:first-child .bdy-th{padding-left:4px}
+.bdy-wtbl thead th{height:52px;padding:6px 2px 8px;vertical-align:top}
+.bdy-wtbl .bdy-th{height:38px;min-height:38px;justify-content:space-between}
+.bdy-wtbl th:first-child .bdy-th{justify-content:flex-end;align-items:flex-start;padding-left:4px}
+.bdy-wtbl th:first-child .bdy-th small{display:none}
+.bdy-wtbl th:first-child .bdy-t{color:var(--mut);font-weight:600;font-size:11.5px}
 .bdy-mtbl th{padding:0 2px;vertical-align:middle}
 .bdy-mtbl .bdy-mth-date{text-align:left;vertical-align:bottom;padding:0 2px 8px 4px}
-.bdy-mtbl .bdy-mth-date .bdy-t{color:var(--mut);font-weight:600;font-size:11.5px;line-height:13px}
+.bdy-mtbl .bdy-mth-date .bdy-t{color:var(--mut);font-weight:600;font-size:11.5px;line-height:12px}
 .bdy-mtbl .bdy-t{white-space:normal;line-height:12px;font-size:11px;font-weight:650;letter-spacing:-.01em;overflow-wrap:normal;word-break:normal;color:var(--ink)}
 .bdy-mtbl thead tr:first-child th{height:22px}
-.bdy-mtbl .bdy-mth-single{height:48px;vertical-align:middle}
-.bdy-mth-single-w{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.bdy-mtbl .bdy-mth-single{height:52px;padding:6px 2px 8px;vertical-align:top}
+.bdy-mth-single-w{display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:38px}
 .bdy-t-u{display:block;color:var(--mut);font-size:10px;font-weight:400;line-height:12px}
-.bdy-mtbl .bdy-mth-grp{padding:6px 2px 0;height:22px;vertical-align:bottom;border-bottom:0}
-.bdy-mtbl .bdy-mth-sub{height:26px;padding:1px 2px 8px;vertical-align:top;border-bottom:1px solid var(--line)}
-.bdy-sub-t{display:block;color:var(--mut);font-size:10px;font-weight:600;line-height:13px;white-space:nowrap}
+.bdy-mtbl .bdy-mth-grp{padding:6px 2px 0;height:22px;vertical-align:top;border-bottom:0}
+.bdy-mtbl .bdy-mth-sub{height:30px;padding:10px 2px 8px;vertical-align:top;border-bottom:1px solid var(--line)}
+.bdy-sub-t{display:block;color:var(--mut);font-size:10px;font-weight:600;line-height:12px;white-space:nowrap}
 .bdy-mtbl .bdy-in{max-width:100%}
 .bdy-mtbl .bdy-c{height:38px}
 .bdy-mtbl .bdy-d{font-variant-numeric:tabular-nums}
@@ -1193,9 +1198,15 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 @media(max-width:1000px){
   .st-grid{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:1100px){
+@media(max-width:1279px){
   .bdy-grid{grid-template-columns:minmax(0,1fr)}
   .bdy-cal-card{width:100%;max-width:460px;margin:0 auto}
+}
+@media(max-width:840px){
+  .bdy-toprow{grid-template-columns:minmax(0,1fr);gap:10px}
+}
+@media(min-width:761px) and (max-width:960px){
+  .bdy-wtbl .bdy-t,.bdy-mtbl .bdy-t{font-size:10px}
 }
 @media(max-width:900px){
   .bdy-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1293,11 +1304,12 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
   .bdy-kpi-l{font-size:11px;line-height:15px;min-height:15px}
   .bdy-kpi-v{height:28px;line-height:28px;font-size:21px}
   .bdy-kpi-c{font-size:10.5px;line-height:14px;min-height:14px}
+  .bdy-kpi-top{height:15px}
+  .bdy-kpi-top .bdy-kpi-l{line-height:15px}
+  .bdy-goal-edit{height:18px;padding:0 7px;font-size:10.5px;line-height:18px}
   .bdy-goal-row{height:28px}
-  .bdy-goal-in{font-size:19px;height:28px;line-height:26px}
-  .bdy-kpi-goal .bdy-goal-in{font-size:19px;height:28px;line-height:26px}
-  .bdy-goal-unit{font-size:18px;line-height:28px}
-  .bdy-kpi-goal .bdy-goal-unit{font-size:18px}
+  .bdy-goal-in{font-size:21px;height:28px;line-height:26px}
+  .bdy-goal-unit{font-size:19px;line-height:28px}
   .bdy-head{min-height:32px;margin-bottom:8px}
   .bdy-tile{padding:14px}
   .bdy-tbl th:first-child,.bdy-tbl td:first-child{position:static}
@@ -1325,7 +1337,6 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
   .set-form input{flex-basis:100%}
 }
 @media(max-width:560px){
-  .bdy-toprow{grid-template-columns:minmax(0,1fr)}
   .stats-ring-wrap{width:120px;height:120px}
   .stats-mini-bars{height:100px}
   .focus-period-nav{width:100%;justify-content:space-between}
@@ -2815,7 +2826,8 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
     { key: 'calf', name: 'Икра', cols: ['calf_l', 'calf_r'], w: 1.2 }
   ];
   var bdyOpenCols = '',
-    bdyCalEdit = false;
+    bdyCalEdit = false,
+    bdyGoalEdit = false;
 
   function bdyCalDef() { return { title: 'Календарь активности', color: '', cats: [{ id: 'gym', name: 'Зал', color: '', sign: '' }, { id: 'sport', name: 'Другое', color: '', sign: '' }] } }
 
@@ -2943,12 +2955,15 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 
     function monthNav() {
       var nv = el('div', 'bdy-nav');
-      nv.appendChild(btn('arr', '‹', function() { bodyMon = new Date(y, mo - 1, 1);
+      nv.appendChild(btn('arr', '‹', function() { bdyGoalEdit = false;
+        bodyMon = new Date(y, mo - 1, 1);
         render() }, 'Предыдущий месяц'));
       nv.appendChild(btn('bdy-month', BMN[mo] + ' ' + y, function() { var n = new Date();
+        bdyGoalEdit = false;
         bodyMon = new Date(n.getFullYear(), n.getMonth(), 1);
         render() }, 'Перейти к текущему месяцу'));
-      nv.appendChild(btn('arr', '›', function() { bodyMon = new Date(y, mo + 1, 1);
+      nv.appendChild(btn('arr', '›', function() { bdyGoalEdit = false;
+        bodyMon = new Date(y, mo + 1, 1);
         render() }, 'Следующий месяц'));
       return nv
     }
@@ -2977,18 +2992,46 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
       gB = el('div', 'bdy-kpi-b');
     gCard.dataset.kpi = 'goal';
     gIco.innerHTML = bdyIco('target');
-    gB.appendChild(el('label', 'bdy-kpi-l', 'Цель по весу на ' + BMN[mo].toLowerCase() + ' ' + y));
-    var gRow = el('div', 'bdy-goal-row'),
-      gi = bi('text', nfmt(goal), 'Цель по весу на месяц, кг', 'bdy-goal-in');
-    gi.id = 'bdyGoal';
-    gi.setAttribute('inputmode', 'decimal');
-    gi.placeholder = '—';
-    gi.style.width = Math.max(56, Math.round(15.5 * nfmt(goal).length) + 24) + 'px';
-    gi.addEventListener('change', function() { setGoal('fact', bnum(gi.value)) });
-    gi.addEventListener('keydown', function(e) { if (e.key === 'Enter') gi.blur() });
-    gRow.appendChild(gi);
-    gRow.appendChild(el('span', 'bdy-goal-unit', 'кг'));
-    gB.appendChild(gRow);
+    var hasGoal = typeof goal === 'number',
+      gEdit = !hasGoal || bdyGoalEdit,
+      gTop = el('div', 'bdy-kpi-top');
+    gTop.appendChild(el('label', 'bdy-kpi-l', 'Цель по весу на ' + BMN[mo].toLowerCase() + ' ' + y));
+    if (gEdit) {
+      gB.appendChild(gTop);
+      var gRow = el('div', 'bdy-goal-row'),
+        gi = bi('text', nfmt(goal), 'Цель по весу на месяц, кг', 'bdy-goal-in');
+      gi.id = 'bdyGoal';
+      gi.setAttribute('inputmode', 'decimal');
+      gi.placeholder = '—';
+      gi.style.width = Math.max(58, Math.round(17 * nfmt(goal).length) + 26) + 'px';
+      var goalCommit = function() {
+        if (!gi.isConnected || !gEdit) return;
+        var nv = bnum(gi.value);
+        bdyGoalEdit = false;
+        if (nv !== goal) setGoal('fact', nv);
+        else render()
+      };
+      gi.addEventListener('change', goalCommit);
+      gi.addEventListener('blur', goalCommit);
+      gi.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') { e.preventDefault();
+          goalCommit() } else if (e.key === 'Escape' && hasGoal) { e.preventDefault();
+          gi.value = nfmt(goal);
+          bdyGoalEdit = false;
+          render() }
+      });
+      gRow.appendChild(gi);
+      gRow.appendChild(el('span', 'bdy-goal-unit', 'кг'));
+      gB.appendChild(gRow)
+    } else {
+      gTop.appendChild(btn('bdy-goal-edit', 'Изменить', function() { bdyGoalEdit = true;
+        render();
+        var inp = document.getElementById('bdyGoal');
+        if (inp) { inp.focus();
+          if (inp.select) inp.select() } }, 'Изменить цель по весу'));
+      gB.appendChild(gTop);
+      gB.appendChild(el('b', 'bdy-kpi-v', nfmt(goal) + ' кг'))
+    }
     var gDiffTxt = 'Укажите цель на месяц',
       gDiffCls = '';
     if (typeof goal === 'number' && last) {
@@ -3251,7 +3294,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
     pctCol(cg, 12.5);
     topVis.forEach(function(k) { pctCol(cg, 84 * (BCOLS_W[k] || 0.85) / topWsum) });
     pctCol(cg, 3.5);
-    tb.style.setProperty('--tbl-min', (128 + topVis.length * 58) + 'px');
+    tb.style.setProperty('--tbl-min', (132 + topVis.length * 58) + 'px');
     tb.appendChild(cg);
     var th = el('thead'),
       tr = el('tr');
@@ -3366,7 +3409,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
       var colPct = visKeys.length ? 84 / visKeys.length : 0;
       visKeys.forEach(function() { pctCol(mcg, colPct) });
       pctCol(mcg, 3.5);
-      mtb.style.setProperty('--tbl-min', (128 + visKeys.length * 52) + 'px');
+      mtb.style.setProperty('--tbl-min', (128 + visKeys.length * 45) + 'px');
       mtb.appendChild(mcg);
       var mth = el('thead'),
         mtr1 = el('tr'),
@@ -5955,7 +5998,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
   function render() {
     closePop();
     closeDtp();
-    if (tab !== 'body') { bdyOpenCols = ''; bdyCalEdit = false }
+    if (tab !== 'body') { bdyOpenCols = ''; bdyCalEdit = false; bdyGoalEdit = false }
     pjPostDocOff();
     pjMenuDocOff();
     if (tab !== 'settings' && !tabList().some(function(t) { return t[0] === tab })) tab = tabList()[0] ? tabList()[0][0] : 'settings';
