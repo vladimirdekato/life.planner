@@ -1009,10 +1009,10 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .bdy-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .bdy-tbl{width:100%;min-width:826px;border-collapse:separate;border-spacing:0;table-layout:fixed}
 .bdy-tbl th{padding:2px 2px 7px;border-bottom:1px solid var(--line);color:var(--mut);font-size:11px;font-weight:600;line-height:1.25;text-align:center;vertical-align:bottom}
-.bdy-tbl th:first-child,.bdy-tbl td:first-child{position:sticky;left:0;z-index:1;background:var(--card);text-align:left}
+.bdy-tbl thead tr:first-child th:first-child,.bdy-tbl td:first-child{position:sticky;left:0;z-index:1;background:var(--card);text-align:left}
 .bdy-tbl td{height:44px;padding:2px 2px;border-bottom:1px solid var(--line-soft);text-align:center;vertical-align:middle}
 .bdy-th{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:34px}
-.bdy-tbl th:first-child .bdy-th{align-items:flex-start;padding-left:4px}
+.bdy-tbl thead tr:first-child th:first-child .bdy-th{align-items:flex-start;padding-left:4px}
 .bdy-t{display:block;font-size:11px;font-weight:650;line-height:12px;white-space:normal;overflow-wrap:anywhere;color:var(--ink)}
 .bdy-th small{display:block;height:12px;font-size:10px;font-weight:400;line-height:12px}
 .bdy-c{display:flex;flex-direction:column;align-items:center;justify-content:center;height:38px}
@@ -1044,6 +1044,11 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
 .bdy-mtbl .bdy-mth-grp{padding:6px 2px 0;height:22px;vertical-align:top;border-bottom:0}
 .bdy-mtbl .bdy-mth-sub{height:30px;padding:10px 2px 8px;vertical-align:top;border-bottom:1px solid var(--line)}
 .bdy-sub-t{display:block;color:var(--mut);font-size:10px;font-weight:600;line-height:12px;white-space:nowrap}
+/* Пары «Лево | Право»: содержимое прижато к центру пары — единый компактный столбец под заголовком */
+.bdy-mtbl th.bdy-pair-l,.bdy-mtbl td.bdy-pair-l{padding-left:2px;padding-right:5px;text-align:right}
+.bdy-mtbl th.bdy-pair-r,.bdy-mtbl td.bdy-pair-r{padding-left:5px;padding-right:2px;text-align:left}
+.bdy-mtbl td.bdy-pair-l .bdy-in,.bdy-mtbl td.bdy-pair-r .bdy-in{padding:0;text-align:inherit}
+.bdy-mtbl td.bdy-pair-l .bdy-d,.bdy-mtbl td.bdy-pair-r .bdy-d{width:100%;text-align:inherit}
 .bdy-mtbl .bdy-in{max-width:100%}
 .bdy-mtbl .bdy-c{height:38px}
 .bdy-mtbl .bdy-d{font-variant-numeric:tabular-nums}
@@ -1312,7 +1317,7 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
   .bdy-goal-unit{font-size:19px;line-height:28px}
   .bdy-head{min-height:32px;margin-bottom:8px}
   .bdy-tile{padding:14px}
-  .bdy-tbl th:first-child,.bdy-tbl td:first-child{position:static}
+  .bdy-tbl thead tr:first-child th:first-child,.bdy-tbl td:first-child{position:static}
   .bdy-wtbl{min-width:max(var(--tbl-min,0px),880px)}
   .bdy-mtbl{min-width:max(var(--tbl-min,0px),940px)}
   .bdy-grid{grid-template-columns:minmax(0,1fr)}
@@ -3436,9 +3441,10 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
           thg.appendChild(el('span', 'bdy-t', g.name + ', см'));
           mtr1.appendChild(thg);
           vg.cols.forEach(function(k) {
-            var sub = el('th', 'bdy-mth-sub');
+            var isL = k.indexOf('_l') > 0,
+              sub = el('th', 'bdy-mth-sub ' + (isL ? 'bdy-pair-l' : 'bdy-pair-r'));
             sub.setAttribute('data-col', k);
-            sub.appendChild(el('span', 'bdy-sub-t', k.indexOf('_l') > 0 ? 'Лево' : 'Право'));
+            sub.appendChild(el('span', 'bdy-sub-t', isL ? 'Лево' : 'Право'));
             mtr2.appendChild(sub)
           })
         }
@@ -3475,7 +3481,10 @@ nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-width:0}
             dl = el('span', 'bdy-d');
           for (var j = mi - 1; j >= 0; j--) { var pv = bdyMeasVal(mRows[j], k); if (pv !== null) { prev = pv; break } }
           if (prev !== null && val !== null) { var dv = r2(val - prev); if (dv !== 0) dl.textContent = (dv > 0 ? '+' : '−') + nfmt(Math.abs(dv)) }
-          row.appendChild(cell(inp, dl))
+          var mtd = cell(inp, dl);
+          if (/_l$/.test(k)) mtd.classList.add('bdy-pair-l');
+          else if (/_r$/.test(k)) mtd.classList.add('bdy-pair-r');
+          row.appendChild(mtd)
         });
         var xc = el('td');
         xc.appendChild(btn('bdy-x', '×', function() { B.meas = B.meas.filter(function(z) { return z !== r });
