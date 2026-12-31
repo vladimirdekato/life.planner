@@ -3637,6 +3637,57 @@ body{
 
 /* Сегодня в календаре проекта: без заливки, но точки публикаций — цветом проекта */
 .pj-mday.is-today.has-ev:not(.is-sel) .pj-pdot{background:var(--pc,var(--accent))!important;opacity:1!important}
+
+/* ===== Попапы: плотный фон без прозрачности на всех ширинах (и десктоп, и мобильный) ===== */
+.pj-modal,
+.pop,
+.dtp,
+.pj-menu-pop,
+.pj-post-menu,
+.bdy-cols-pop,
+.tr-menu-pop,
+.kanban-board-menu,
+.ed{
+  background:var(--popup-bg)!important;
+  background-image:none!important;
+  border-color:var(--popup-line)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  opacity:1!important;
+}
+.pj-modal-bg{
+  background:rgba(20,16,35,.52)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+
+/* ===== Календарь проектов: «сегодня» всегда только с обводкой (даже если выбран) ===== */
+.pj-cal-shell .pj-cell.is-today,
+.pj-cal-card .pj-cell.is-today,
+.pj-pcard .pj-mday.is-today,
+.pj-mday.is-today,
+.pj-yday.is-today,
+.pj-wday.is-today{
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:inset 0 0 0 2px var(--accent)!important;
+  color:var(--ink)!important;
+  font-weight:700!important;
+}
+.pj-cal-shell .pj-cell.is-today:hover,
+.pj-cal-card .pj-cell.is-today:hover,
+.pj-pcard .pj-mday.is-today:hover,
+.pj-mday.is-today:hover,
+.pj-yday.is-today:hover{background:transparent!important;filter:none!important}
+.pj-cal-shell .pj-cell.is-today .pj-dnum,
+.pj-cal-card .pj-cell.is-today .pj-dnum,
+.pj-pcard .pj-mday.is-today .pj-mday-n,
+.pj-mday.is-today .pj-mday-n{color:var(--ink)!important;background:transparent!important;box-shadow:none!important}
+.pj-cal-shell .pj-cell.is-today .pj-gdot,
+.pj-yday.is-today .pj-gdot{background:var(--dot-c,currentColor)!important;opacity:.9!important;box-shadow:none!important}
+.pj-pcard .pj-mday.is-today .pj-pdot,
+.pj-mday.is-today .pj-pdot{background:var(--pc,var(--accent))!important;opacity:1!important;box-shadow:none!important}
+.pj-wday.is-today .pj-wdnum{background:transparent!important;color:var(--ink)!important;box-shadow:none!important}
 </style>
 </head>
 <body>
@@ -8582,8 +8633,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       if (list.length) {
         pjApplyEventFill(cell, list);
         var dw = el('div', 'pj-gdots');
-        list.forEach(function(g) { var dot = el('i', 'pj-gdot');
-          dot.style.background = pjColor(g.color || (g.rep && g.rep.color), '#8E8E93');
+        list.forEach(function(g) { var dot = el('i', 'pj-gdot'), dc = pjColor(g.color || (g.rep && g.rep.color), '#8E8E93');
+          dot.style.setProperty('--dot-c', dc);
+          dot.style.background = dc;
           dw.appendChild(dot) });
         cell.appendChild(dw)
       }
@@ -8620,8 +8672,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         b.appendChild(el('span', '', String(day)));
         if (list.length) {
           var dw = el('div', 'pj-gdots pj-gdots-sm');
-          list.forEach(function(g) { var dot = el('i', 'pj-gdot');
-            dot.style.background = pjColor(g.color || (g.rep && g.rep.color), '#8E8E93');
+          list.forEach(function(g) { var dot = el('i', 'pj-gdot'), dc = pjColor(g.color || (g.rep && g.rep.color), '#8E8E93');
+            dot.style.setProperty('--dot-c', dc);
+            dot.style.background = dc;
             dw.appendChild(dot) });
           b.appendChild(dw)
         }
