@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Порядок в голове</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="description" content="Личный планер: сегодня, фокусировка и цели, мои заметки, состояние, тело и итоги.">
 <style>
 /* ============================================================
@@ -3514,6 +3514,71 @@ body{
     opacity:1 !important;
   }
   :root[data-theme="dark"] .settings-gear.avatar-gear{border-color:rgba(255,255,255,.24) !important}
+}
+
+/* ================= 18. Мобильные правки: непрозрачные поповеры, масштаб, заметки, трекер ================= */
+:root,
+:root[data-theme="light"]{
+  --popup-bg:#FFFFFF;
+  --popup-line:rgba(104,118,180,.24);
+}
+:root[data-theme="dark"]{
+  --popup-bg:#191D34;
+  --popup-line:rgba(255,255,255,.13);
+}
+
+@media(max-width:760px){
+  /* Страница открывается ровно под экран телефона, без увеличения/горизонтального скролла */
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  html,body,#plannerwrap,.wrap,#view{
+    width:100%;max-width:100%;overflow-x:hidden;
+    touch-action:manipulation !important;
+    -webkit-overflow-scrolling:touch;
+  }
+
+  /* Все всплывающие окна, меню, пикеры и выпадающие списки — плотные, без прозрачности */
+  .pj-modal,
+  .pop,
+  .dtp,
+  .pj-menu-pop,
+  .pj-post-menu,
+  .bdy-cols-pop,
+  .tr-menu-pop,
+  .kanban-board-menu,
+  .pj-list,
+  .ed{
+    background:var(--popup-bg) !important;
+    border-color:var(--popup-line) !important;
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+    opacity:1 !important;
+  }
+  .pj-modal-bg{
+    background:rgba(20,16,35,.52) !important;
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+  }
+  .pj-list{box-shadow:0 18px 44px rgba(20,30,80,.22) !important}
+
+  /* Заметки: горизонтальная прокрутка колонок пальцем работает в обе стороны */
+  .kanban-grid{
+    touch-action:pan-x pan-y !important;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;
+  }
+  .kanban-column{scroll-snap-align:start;scroll-snap-stop:always}
+
+  /* Трекер: у текущего дня нет обводки */
+  .tr-day.today{
+    background:transparent !important;
+    box-shadow:none !important;
+  }
+}
+
+/* Единый отступ между карточкой приветствия и следующим блоком на мобильном */
+@media(max-width:760px){
+  .today-view>.hero{margin-bottom:12px}
 }
 </style>
 </head>
@@ -9339,7 +9404,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
   /* ---------- Мобильная оболочка: 4 хаба + «Все»/настройки ---------- */
   var MOBILE_HUBS = [
-    { id: 'plan', title: 'План', icon: 'plan', label: 'План', tabs: ['today', 'focus', 'tasks'], labels: { today: 'Сегодня', focus: 'Фокус', tasks: 'Заметки' } },
+    { id: 'plan', title: 'Сегодня', icon: 'plan', label: 'Сегодня', tabs: ['today', 'focus', 'tasks'], labels: { today: 'Сегодня', focus: 'Фокус', tasks: 'Заметки' } },
     { id: 'projects', title: 'Проекты', icon: 'projects', label: 'Проекты', tabs: ['projects'], labels: { projects: 'Проекты' } },
     { id: 'health', title: 'Здоровье', icon: 'health', label: 'Здоровье', tabs: ['mood', 'body', 'tracker'], labels: { mood: 'Состояние', body: 'Тело', tracker: 'Трекер' } },
     { id: 'settings', title: 'Настройки', icon: 'settings', label: 'Настройки', tabs: ['settings'], labels: { settings: 'Настройки' } }
@@ -9381,7 +9446,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (tab === 'stats') return { title: 'Итоги', sub: 'Статистика и выводы' };
     if (tab === 'settings') return { title: 'Настройки', sub: settingsView === 'editor' ? 'Настройка планера' : 'Итоги и управление планером' };
     var h = hubForTab(tab);
-    if (h && h.id === 'plan') { var dt = new Date(); return { title: 'План', sub: DN[(dt.getDay() + 6) % 7].toLowerCase() + ', ' + dt.getDate() + ' ' + MG[dt.getMonth()] } }
+    if (h && h.id === 'plan') { var dt = new Date(); return { title: 'Сегодня', sub: DN[(dt.getDay() + 6) % 7].toLowerCase() + ', ' + dt.getDate() + ' ' + MG[dt.getMonth()] } }
     if (h && h.id === 'projects') return { title: 'Проекты', sub: 'Публикации и календарь' };
     if (h && h.id === 'health') return { title: 'Здоровье', sub: 'Состояние · Тело · Трекер' };
     var lbl = tab === 'settings' ? 'Настройки' : (tabList().filter(function(t) { return t[0] === tab })[0] || ['', 'Порядок в голове'])[1];
