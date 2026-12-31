@@ -3760,10 +3760,15 @@ body{
 .pj-mday.is-today.has-ev:not(.is-sel) .pj-pdot,
 .pj-mday.is-sel.has-ev .pj-pdot{background:currentColor!important;opacity:.8!important;box-shadow:none!important}
 
-/* Статус синхронизации — компактно под кнопками «Экспорт» и «Выйти» */
-.cloudbar{display:grid;grid-template-columns:auto auto;column-gap:6px;row-gap:1px;align-items:center;justify-items:end;flex:none;width:max-content;max-width:150px}
+/* Статус синхронизации — компактно и по центру под кнопками «Экспорт» и «Выйти» */
+.cloudbar{display:grid;grid-template-columns:auto auto;column-gap:6px;row-gap:2px;align-items:center;justify-items:center;flex:none;width:max-content;max-width:none}
 .cloudbar button{grid-row:1;padding:6px 10px;border-radius:10px;font-size:11.5px;line-height:1.2}
-.cloudbar span{grid-column:1/-1;grid-row:2;display:block;min-width:0;max-width:150px;width:100%;text-align:right;font-size:10px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cloudbar span{grid-column:1/-1;grid-row:2;display:block;width:0;min-width:100%;max-width:none;margin:0;text-align:center;font-size:10px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Одинаковая ширина контента на всех вкладках: место под вертикальную прокрутку зарезервировано всегда */
+@media(min-width:761px){
+  html{overflow-y:scroll;scrollbar-gutter:stable}
+}
 </style>
 </head>
 <body>
