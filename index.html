@@ -3370,6 +3370,151 @@ body{
 .set-name-form{margin-bottom:4px}
 
 .set-name-cap{margin:2px 0 -4px}
+
+/* ================= 17. Мобильное приложение: 4 хаба + настройки ================= */
+.mtabbar{display:none}
+.hub-seg,.hub-back,.m-hub{display:none}
+.set-account-actions,.set-cloud-state{display:none}
+
+@media(max-width:760px){
+  .wrap{padding:calc(10px + env(safe-area-inset-top,0px)) 14px calc(106px + env(safe-area-inset-bottom,0px))}
+  nav{flex-wrap:nowrap;align-items:center;gap:8px;margin:0 0 12px;min-height:40px}
+  .mobile-nav{display:block;flex:1 1 auto;min-width:0;position:static}
+  .mh-title{font-size:24px;font-weight:700;letter-spacing:-.035em;line-height:1.1;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mh-sub{font-size:11px;font-weight:500;line-height:1.3;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  nav>.tabs{display:none!important}
+  nav>.cloudbar{display:none!important}
+  nav>.settings-gear{order:0;flex:none;width:38px!important;height:38px!important;border-radius:50%!important;padding:0!important;display:grid!important;place-items:center!important;font-size:15px!important;font-weight:700!important}
+  nav>.themebtn{order:0;flex:none;width:36px!important;min-width:36px!important;height:36px!important;padding:0!important;border-radius:50%!important;font-size:16px!important;display:grid;place-items:center}
+  .settings-gear.avatar-gear{background:var(--grad)!important;color:#fff!important;border:1px solid rgba(255,255,255,.78)!important;box-shadow:var(--grad-shadow)!important}
+  :root[data-theme="dark"] .settings-gear.avatar-gear{border-color:rgba(255,255,255,.24)!important}
+
+  /* нижняя панель: 4 хаба */
+  .mtabbar{
+    display:flex;position:fixed;z-index:85;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom,0px));
+    height:64px;align-items:center;justify-content:space-around;gap:2px;padding:5px 6px;border-radius:32px;
+    background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.7));
+    border:1px solid var(--glass-border);
+    box-shadow:0 16px 36px rgba(56,72,165,.22),var(--glass-hi);
+    -webkit-backdrop-filter:blur(24px) saturate(165%);
+    backdrop-filter:blur(24px) saturate(165%);
+  }
+  :root[data-theme="dark"] .mtabbar{
+    background:linear-gradient(180deg,rgba(26,31,55,.9),rgba(16,20,38,.76));
+    border-color:rgba(255,255,255,.12);
+    box-shadow:0 18px 40px rgba(0,0,0,.45),var(--glass-hi);
+  }
+  .m-tab{
+    flex:1 1 0;min-width:0;height:50px;padding:5px 3px 4px;border-radius:17px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    color:var(--mut);font-size:10px;font-weight:600;line-height:1;letter-spacing:-.01em;
+    border:1px solid transparent;background:transparent;white-space:nowrap;overflow:hidden;
+    transition:background .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .12s ease;
+  }
+  .m-tab .m-tab-ico{display:grid;place-items:center;flex:none;width:22px;height:22px}
+  .m-tab .m-tab-ico svg{display:block;width:22px;height:22px}
+  .m-tab>span:last-child{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;line-height:1.05}
+  .m-tab.on{
+    background:var(--pill-bg);color:#4C58F2;border-color:var(--pill-border);
+    box-shadow:var(--pill-shadow);
+  }
+  :root[data-theme="dark"] .m-tab.on{color:#B4C2FF}
+  .m-tab:active{transform:scale(.975)}
+
+  /* сегменты внутри хаба «План» / «Здоровье» */
+  .hub-seg{
+    display:flex;align-items:center;gap:3px;padding:3px;margin:0 0 12px;border-radius:16px;
+    background:var(--seg-bg);border:1px solid var(--seg-border);box-shadow:var(--seg-shadow);
+    -webkit-backdrop-filter:blur(18px) saturate(150%);
+    backdrop-filter:blur(18px) saturate(150%);
+  }
+  .hub-seg button{
+    flex:1 1 0;min-width:0;padding:8px 6px;border-radius:12px;
+    color:var(--mut);font-size:13px;font-weight:600;line-height:1.15;white-space:nowrap;text-align:center;
+  }
+  .hub-seg button:hover{color:var(--ink)}
+  .hub-seg button[aria-pressed="true"]{
+    background:var(--pill-bg);color:var(--pill-ink);
+    border:1px solid var(--pill-border);box-shadow:var(--pill-shadow);
+  }
+  .hub-back{
+    display:inline-flex;align-items:center;gap:5px;align-self:flex-start;
+    margin:0 0 12px;padding:8px 12px;border-radius:12px;
+    background:var(--ctl-bg);color:var(--ink);border:1px solid var(--ctl-border);box-shadow:var(--ctl-shadow);
+    font-size:13px;font-weight:600;line-height:1.2;
+  }
+
+  /* экран «Настройки»: карточка «Итоги» + «Настроить планер» */
+  .m-hub{display:grid;gap:12px}
+  .m-hub-card,.m-hub-row{
+    width:100%;min-width:0;text-align:left;color:var(--ink);
+    background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(255,255,255,.64));
+    border:1px solid var(--glass-border);border-radius:24px;
+    box-shadow:var(--shadow),var(--glass-hi);
+    -webkit-backdrop-filter:var(--glass-blur);
+    backdrop-filter:var(--glass-blur);
+  }
+  :root[data-theme="dark"] .m-hub-card,:root[data-theme="dark"] .m-hub-row{
+    background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.022)),var(--card);
+    border-color:var(--glass-border);
+    box-shadow:var(--shadow),var(--glass-hi);
+  }
+  .m-hub-card{display:flex;align-items:center;gap:11px;padding:15px;border-radius:24px}
+  .m-hub-results{display:block;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(236,240,255,.78) 60%,rgba(238,226,255,.68))}
+  :root[data-theme="dark"] .m-hub-results{background:linear-gradient(135deg,rgba(91,108,245,.16),rgba(255,255,255,.03) 60%,rgba(192,82,232,.10)),var(--card)}
+  .m-hub-top{display:flex;align-items:center;gap:11px}
+  .m-hub-ico{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none;color:#fff;background:var(--grad);box-shadow:var(--grad-shadow)}
+  .m-hub-ico svg{display:block;width:22px;height:22px}
+  .m-hub-titles{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+  .m-hub-titles b{font-size:17px;font-weight:700;letter-spacing:-.025em;line-height:1.2;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .m-hub-titles small{font-size:11px;font-weight:500;line-height:1.3;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .m-hub-arrow{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ctl-bg);border:1px solid var(--ctl-border);color:#4C58F2}
+  :root[data-theme="dark"] .m-hub-arrow{color:var(--ring)}
+  .m-hub-body{display:flex;align-items:center;gap:14px;margin-top:12px}
+  .m-hub-ring{position:relative;flex:none;width:72px;height:72px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:conic-gradient(#4C7DFF calc(var(--p,0) * 1%),rgba(118,130,185,.16) 0)}
+  .m-hub-ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--ring-hole)}
+  .m-hub-ring b,.m-hub-ring small{position:relative;z-index:1}
+  .m-hub-ring b{font-size:17px;font-weight:700;letter-spacing:-.03em;line-height:1}
+  .m-hub-ring small{font-size:10px;color:var(--mut);margin-top:2px;line-height:1.1}
+  .m-hub-info{flex:1;min-width:0}
+  .m-hub-line{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;font-size:11px;color:var(--mut);font-weight:500}
+  .m-hub-line b{color:var(--ink);font-weight:600;font-size:11px;white-space:nowrap}
+  .m-hub-bars{height:34px;display:flex;align-items:flex-end;gap:4px}
+  .m-hub-bars i{flex:1;min-width:2px;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,#6E7CFF,#5B5BF5);opacity:.9}
+  .m-hub-settings{background:linear-gradient(135deg,rgba(76,125,255,.14),rgba(192,82,232,.10)),var(--card)}
+  :root[data-theme="dark"] .m-hub-settings{background:linear-gradient(135deg,rgba(76,125,255,.18),rgba(192,82,232,.12)),var(--card)}
+  .m-hub-settings .m-hub-arrow,.m-hub-row .m-hub-arrow{display:none}
+  .m-hub-row{display:flex;align-items:center;gap:10px;padding:12px 13px;border-radius:20px}
+  .m-hub-row-ico{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--ctl-bg);border:1px solid var(--glass-border);color:#4C58F2}
+  :root[data-theme="dark"] .m-hub-row-ico{color:var(--ring)}
+  .m-hub-avatar{background:var(--grad)!important;border-color:transparent!important;color:#fff!important;font-size:14px;font-weight:700;line-height:1}
+  .m-hub-val{margin-left:auto;flex:none;font-size:11px;font-weight:600;color:var(--mut);white-space:nowrap}
+  .m-hub-hint{font-size:11px;line-height:1.45;color:var(--mut);padding:0 4px}
+  .m-hub-row .m-hub-titles b{font-size:14px;font-weight:700}
+  .m-hub-row .m-hub-titles small{font-size:11px}
+  .m-hub-row .m-hub-arrow{display:grid;width:26px;height:26px;margin-left:auto}
+  .m-hub-row .m-hub-val+.m-hub-arrow{display:none}
+
+  /* экспорт/выход в настройках аккаунта на мобильном */
+  .set-account-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .set-cloud-state{display:block;font-size:11px;line-height:1.35;color:var(--mut);margin-top:2px}
+  .set-cloud-state.err{color:var(--bad)}
+  .set-account-actions .set-signout{color:var(--bad)}
+}
+
+/* Аватар в шапке на мобильном — градиентный круг с инициалом */
+@media(max-width:760px){
+  :root .settings-gear.avatar-gear,
+  :root[data-theme="light"] .settings-gear.avatar-gear,
+  :root[data-theme="dark"] .settings-gear.avatar-gear{
+    background:var(--grad) !important;
+    color:#fff !important;
+    border:1px solid rgba(255,255,255,.8) !important;
+    box-shadow:var(--grad-shadow) !important;
+    opacity:1 !important;
+  }
+  :root[data-theme="dark"] .settings-gear.avatar-gear{border-color:rgba(255,255,255,.24) !important}
+}
 </style>
 </head>
 <body>
@@ -3500,6 +3645,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var mt = ms.querySelector('.mns-text');
       if (mt) mt.textContent = message;
       ms.title = detail || message }
+    var sc = document.querySelector('.set-cloud-state');
+    if (sc) { sc.textContent = message; sc.classList.toggle('err', !!isError); sc.title = detail || message }
   }
 
   function save() {
@@ -9140,7 +9287,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     ni.maxLength = 40;
     ni.autocomplete = 'name';
     function saveProfileName() { var v = ni.value.trim(); S.profileName = v; save();
-      nmsg.textContent = v ? 'Имя сохранено' : 'Приветствие без имени'; nmsg.className = 'set-msg'; }
+      nmsg.textContent = v ? 'Имя сохранено' : 'Приветствие без имени'; nmsg.className = 'set-msg';
+      var ag = document.getElementById('settingsgear'); if (ag && ag.classList.contains('avatar-gear')) ag.textContent = (v ? v.charAt(0) : 'П').toUpperCase(); }
     ni.addEventListener('change', saveProfileName);
     ni.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); saveProfileName(); } });
     nf.appendChild(ni);
@@ -9178,8 +9326,143 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     pf.appendChild(btn('bdy-add', 'Сменить пароль', change));
     ac.appendChild(pf);
     ac.appendChild(msg);
+    var accActs = el('div', 'set-account-actions');
+    accActs.appendChild(btn('bdy-ghost', 'Экспорт', function() { var cb = document.getElementById('cloudbar'); if (!cb) return; var b = [].filter.call(cb.querySelectorAll('button'), function(x) { return x.textContent === 'Экспорт' })[0]; if (b) b.click() }, 'Скачать резервную копию'));
+    accActs.appendChild(btn('bdy-ghost set-signout', 'Выйти', function() { var cb = document.getElementById('cloudbar'); if (!cb) return; var b = [].filter.call(cb.querySelectorAll('button'), function(x) { return x.textContent === 'Выйти' })[0]; if (b) b.click() }, 'Выйти из аккаунта'));
+    ac.appendChild(accActs);
+    var cst = el('span', 'set-cloud-state' + (cloudStatusErr ? ' err' : ''), cloudStatusMsg);
+    cst.title = cloudStatusMsg;
+    ac.appendChild(cst);
     f.appendChild(ac);
     return f
+  }
+
+  /* ---------- Мобильная оболочка: 4 хаба + «Все»/настройки ---------- */
+  var MOBILE_HUBS = [
+    { id: 'plan', title: 'План', icon: 'plan', label: 'План', tabs: ['today', 'focus', 'tasks'], labels: { today: 'Сегодня', focus: 'Фокус', tasks: 'Заметки' } },
+    { id: 'projects', title: 'Проекты', icon: 'projects', label: 'Проекты', tabs: ['projects'], labels: { projects: 'Проекты' } },
+    { id: 'health', title: 'Здоровье', icon: 'health', label: 'Здоровье', tabs: ['mood', 'body', 'tracker'], labels: { mood: 'Состояние', body: 'Тело', tracker: 'Трекер' } },
+    { id: 'settings', title: 'Настройки', icon: 'settings', label: 'Настройки', tabs: ['settings'], labels: { settings: 'Настройки' } }
+  ];
+  var planLast = 'today', healthLast = 'mood', settingsView = 'hub';
+  function isMobileView() { return !!(window.matchMedia && window.matchMedia('(max-width:760px)').matches) }
+  function hubById(id) { return MOBILE_HUBS.filter(function(h) { return h.id === id })[0] || null }
+  function hubForTab(t) {
+    if (t === 'stats') return hubById('settings');
+    for (var i = 0; i < MOBILE_HUBS.length; i++) { if (MOBILE_HUBS[i].tabs.indexOf(t) >= 0) return MOBILE_HUBS[i] }
+    return null
+  }
+  function visibleHubTabs(h) {
+    if (!h) return [];
+    if (h.id === 'settings') return ['settings'];
+    var vis = tabList().map(function(t) { return t[0] });
+    return h.tabs.filter(function(id) { return vis.indexOf(id) >= 0 })
+  }
+  function visibleHubs() { return MOBILE_HUBS.filter(function(h) { return h.id === 'settings' || visibleHubTabs(h).length > 0 }) }
+  var M_ICONS = {
+    plan: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5.2 9.5V20h13.6V9.5"/><path d="M9.5 20v-5.4h5V20"/>',
+    projects: '<path d="M3.5 7.6a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v6.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>',
+    health: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
+    settings: '<circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l1.5-1.1-1.8-3.1-1.8.7a7.5 7.5 0 0 0-2.6-1.5L14.3 3h-3.6l-.4 2.5a7.5 7.5 0 0 0-2.6 1.5l-1.8-.7-1.8 3.1 1.5 1.1a7.8 7.8 0 0 0 0 3l-1.5 1.1 1.8 3.1 1.8-.7a7.5 7.5 0 0 0 2.6 1.5l.4 2.5h3.6l.4-2.5a7.5 7.5 0 0 0 2.6-1.5l1.8.7 1.8-3.1z"/>',
+    stats: '<path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15.5l3.2-4.2 2.8 1.9 4.2-6.2"/>',
+    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/>'
+  };
+  function mSvg(name, size) { return '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (M_ICONS[name] || '') + '</svg>' }
+  function mIcon(cls, name, size) { var s = el('span', cls); s.innerHTML = mSvg(name, size); return s }
+  function profileInitial() { var n = (S.profileName == null ? 'Владимир' : String(S.profileName)).trim(); return (n ? n.charAt(0) : 'П').toUpperCase() }
+  function openMobileHub(id) {
+    if (id === 'plan') { var vt = visibleHubTabs(hubById('plan')); var t = vt.indexOf(planLast) >= 0 ? planLast : vt[0]; if (tab === t) { window.scrollTo({ top: 0, behavior: 'smooth' }); return } setTab(t); return }
+    if (id === 'health') { var vh = visibleHubTabs(hubById('health')); var t2 = vh.indexOf(healthLast) >= 0 ? healthLast : vh[0]; if (tab === t2) { window.scrollTo({ top: 0, behavior: 'smooth' }); return } setTab(t2); return }
+    if (id === 'projects') { if (tab === 'projects') { window.scrollTo({ top: 0, behavior: 'smooth' }); return } setTab('projects'); return }
+    if (id === 'settings') { settingsView = 'hub'; if (tab === 'settings') { render(); window.scrollTo(0, 0) } else setTab('settings'); return }
+  }
+  function mobileHeaderInfo() {
+    if (tab === 'stats') return { title: 'Итоги', sub: 'Статистика и выводы' };
+    if (tab === 'settings') return { title: 'Настройки', sub: settingsView === 'editor' ? 'Настройка планера' : 'Итоги и управление планером' };
+    var h = hubForTab(tab);
+    if (h && h.id === 'plan') { var dt = new Date(); return { title: 'План', sub: DN[(dt.getDay() + 6) % 7].toLowerCase() + ', ' + dt.getDate() + ' ' + MG[dt.getMonth()] } }
+    if (h && h.id === 'projects') return { title: 'Проекты', sub: 'Публикации и календарь' };
+    if (h && h.id === 'health') return { title: 'Здоровье', sub: 'Состояние · Тело · Трекер' };
+    var lbl = tab === 'settings' ? 'Настройки' : (tabList().filter(function(t) { return t[0] === tab })[0] || ['', 'Порядок в голове'])[1];
+    return { title: lbl, sub: '' }
+  }
+  function vSettingsHub() {
+    var f = el('div', 'm-hub');
+    var now = new Date(), y = now.getFullYear(), mo = now.getMonth(), dim = new Date(y, mo + 1, 0).getDate();
+    var total = 0, done = 0, activeDays = 0, dayDone = [];
+    for (var d = 1; d <= dim; d++) { var st = dayStat(iso(new Date(y, mo, d))); total += st.t; done += st.d; if (st.d > 0) activeDays++; dayDone.push(st.d) }
+    var pct = total ? Math.round(done / total * 100) : 0;
+    var res = btn('m-hub-card m-hub-results', '', function() { setTab('stats'); window.scrollTo(0, 0); }, 'Открыть итоги');
+    var top = el('div', 'm-hub-top');
+    top.appendChild(mIcon('m-hub-ico', 'stats', 22));
+    var titles = el('span', 'm-hub-titles');
+    titles.appendChild(el('b', '', 'Итоги'));
+    titles.appendChild(el('small', '', 'Месяц · ' + MN[mo].toLowerCase() + ' ' + y));
+    top.appendChild(titles);
+    top.appendChild(mIcon('m-hub-arrow', 'arrow', 18));
+    res.appendChild(top);
+    var body = el('div', 'm-hub-body');
+    var ring = el('div', 'm-hub-ring');
+    ring.style.setProperty('--p', pct);
+    ring.appendChild(el('b', '', pct + '%'));
+    ring.appendChild(el('small', '', 'месяц'));
+    body.appendChild(ring);
+    var info = el('div', 'm-hub-info');
+    var line = el('div', 'm-hub-line');
+    line.appendChild(el('span', '', 'Выполнено'));
+    line.appendChild(el('b', '', done + ' из ' + total + ' действий'));
+    info.appendChild(line);
+    var bars = el('div', 'm-hub-bars'), bavgs = [], B = 12, maxAvg = 0;
+    for (var b = 0; b < B; b++) { var a = Math.floor(b * dim / B) + 1, e = Math.floor((b + 1) * dim / B), sum = 0, cnt = 0; for (var dd = a; dd <= e; dd++) { sum += dayDone[dd - 1] || 0; cnt++ } var av = cnt ? sum / cnt : 0; bavgs.push(av); if (av > maxAvg) maxAvg = av }
+    bavgs.forEach(function(av) { var i = el('i'); i.style.height = Math.max(10, Math.round(maxAvg ? av / maxAvg * 100 : 10)) + '%'; bars.appendChild(i) });
+    info.appendChild(bars);
+    body.appendChild(info);
+    res.appendChild(body);
+    f.appendChild(res);
+    var set = btn('m-hub-card m-hub-settings', '', function() { settingsView = 'editor'; render(); window.scrollTo(0, 0); }, 'Настроить планер');
+    set.appendChild(mIcon('m-hub-ico', 'settings', 22));
+    var stt = el('span', 'm-hub-titles');
+    stt.appendChild(el('b', '', 'Настроить планер'));
+    stt.appendChild(el('small', '', 'Блоки, главные разделы, соцсети, аккаунт'));
+    set.appendChild(stt);
+    set.appendChild(mIcon('m-hub-arrow', 'arrow', 18));
+    f.appendChild(set);
+    var dark = curTheme() === 'dark';
+    var tr = btn('m-hub-row', '', function() { document.getElementById('theme').click(); render(); }, 'Переключить тему');
+    tr.appendChild(mIcon('m-hub-row-ico', 'sun', 19));
+    var tt = el('span', 'm-hub-titles');
+    tt.appendChild(el('b', '', 'Оформление'));
+    tt.appendChild(el('small', '', (dark ? 'Тёмная тема' : 'Светлая тема') + ' · авто'));
+    tr.appendChild(tt);
+    tr.appendChild(el('span', 'm-hub-val', dark ? 'Тёмная' : 'Светлая'));
+    f.appendChild(tr);
+    var pn = (S.profileName == null ? 'Владимир' : String(S.profileName)).trim();
+    var pr = btn('m-hub-row', '', function() { settingsView = 'editor'; render(); window.scrollTo(0, 0); setTimeout(function() { var n = document.querySelector('.set-name-form'); if (n && n.scrollIntoView) n.scrollIntoView({ block: 'center' }) }, 40) }, 'Профиль');
+    var av = el('span', 'm-hub-row-ico m-hub-avatar', profileInitial()); pr.appendChild(av);
+    var pt = el('span', 'm-hub-titles');
+    pt.appendChild(el('b', '', 'Профиль'));
+    pt.appendChild(el('small', '', 'Имя на главной: ' + (pn || 'не задано')));
+    pr.appendChild(pt);
+    pr.appendChild(mIcon('m-hub-arrow', 'arrow', 16));
+    f.appendChild(pr);
+    f.appendChild(el('div', 'm-hub-hint', 'Внутри «Настроить планер»: видимость вкладок, главные разделы внизу, справочники проектов, аккаунт и пароль.'));
+    return f
+  }
+  function renderMobileTabbar() {
+    var host = document.getElementById('plannerwrap') || document.body;
+    var bar = document.getElementById('mobile-tabbar');
+    if (!bar) { bar = el('nav', 'mtabbar'); bar.id = 'mobile-tabbar'; bar.setAttribute('aria-label', 'Основная навигация'); host.appendChild(bar) }
+    bar.textContent = '';
+    var activeHub = hubForTab(tab);
+    visibleHubs().forEach(function(h) {
+      var b = btn('m-tab' + (activeHub && activeHub.id === h.id ? ' on' : ''), '', function() { openMobileHub(h.id) }, h.label);
+      var ico = mIcon('m-tab-ico', h.icon, 22);
+      b.appendChild(ico);
+      b.appendChild(el('span', '', h.label));
+      if (activeHub && activeHub.id === h.id) b.setAttribute('aria-current', 'page');
+      bar.appendChild(b)
+    });
   }
 
   function render() {
@@ -9193,6 +9476,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (tab !== 'settings') { pjSetEdit = null; if (pjConfirm && (pjConfirm.kind === 'dict-del' || pjConfirm.kind === 'dict-reset')) pjConfirm = null }
     pjMenuOpen = '';
     if (tab !== 'settings' && !tabList().some(function(t) { return t[0] === tab })) tab = tabList()[0] ? tabList()[0][0] : 'settings';
+    if (tab === 'today' || tab === 'focus' || tab === 'tasks') planLast = tab;
+    if (tab === 'mood' || tab === 'body' || tab === 'tracker') healthLast = tab;
+    var mobileNow = isMobileView();
     var tb = document.getElementById('tabs');
     tb.textContent = '';
     themeLabel();
@@ -9201,54 +9487,73 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       mobileNav.id = 'mobile-nav';
       tb.parentNode.insertBefore(mobileNav, tb) }
     mobileNav.textContent = '';
-    var currentLabel = tab === 'settings' ? 'Настройки' : (tabList().filter(function(t) { return t[0] === tab })[0] || ['', 'Разделы'])[1];
-    var menuBtn = btn('mobile-nav-trigger', '☰  ' + currentLabel + '  ▾', function() {
-      var opened = mobileNav.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', opened ? 'true' : 'false');
-    });
-    menuBtn.setAttribute('aria-expanded', 'false');
-    mobileNav.appendChild(menuBtn);
-    var menu = el('div', 'mobile-nav-menu');
-    menu.setAttribute('role', 'menu');
-    tabList().forEach(function(t) { var b = btn('mobile-nav-item', t[1], function() { mobileNav.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-        setTab(t[0]) });
-      b.setAttribute('role', 'menuitem'); if (t[0] === tab) b.setAttribute('aria-current', 'page');
-      menu.appendChild(b) });
-    var cloudBarEl = document.getElementById('cloudbar');
-    if (cloudBarEl) {
-      menu.appendChild(el('div', 'mobile-nav-sep'));
-      var mStatus = el('div', 'mobile-nav-status' + (cloudStatusErr ? ' err' : ''));
-      mStatus.appendChild(el('i', 'mns-dot'));
-      mStatus.appendChild(el('span', 'mns-text', cloudStatusMsg));
-      var cStatus = document.getElementById('cloudstatus');
-      if (cStatus && cStatus.title) mStatus.title = cStatus.title;
-      menu.appendChild(mStatus);
-      [['Экспорт', ''], ['Выйти', ' mobile-nav-out']].forEach(function(act) {
-        menu.appendChild(btn('mobile-nav-act' + act[1], act[0], function() {
-          mobileNav.classList.remove('open');
-          menuBtn.setAttribute('aria-expanded', 'false');
-          var src = [].filter.call(cloudBarEl.querySelectorAll('button'), function(x) { return x.textContent === act[0] })[0];
-          if (src) src.click()
-        }))
-      })
-    }
-    mobileNav.appendChild(menu);
+    var mh = mobileHeaderInfo();
+    mobileNav.appendChild(el('div', 'mh-title', mh.title));
+    if (mh.sub) mobileNav.appendChild(el('div', 'mh-sub', mh.sub));
     tabList().forEach(function(t) { var b = btn('tab', t[1], function() { setTab(t[0]) }); if (t[0] === tab) b.setAttribute('aria-current', 'page');
       tb.appendChild(b) });
     var gear = document.getElementById('settingsgear');
-    if (gear) { gear.onclick = function() { setTab('settings') }; if (tab === 'settings') gear.setAttribute('aria-current', 'page');
-      else gear.removeAttribute('aria-current') }
+    if (gear) {
+      if (mobileNow) {
+        gear.textContent = profileInitial();
+        gear.classList.add('avatar-gear');
+        gear.setAttribute('aria-label', 'Профиль и настройки');
+        gear.title = 'Профиль и настройки';
+      } else {
+        gear.textContent = '⚙';
+        gear.classList.remove('avatar-gear');
+        gear.setAttribute('aria-label', 'Настройки');
+        gear.title = 'Настройки';
+      }
+      gear.onclick = function() { if (isMobileView()) { settingsView = 'hub'; if (tab === 'settings') { render(); window.scrollTo(0, 0) } else setTab('settings') } else setTab('settings') };
+      if (tab === 'settings') gear.setAttribute('aria-current', 'page'); else gear.removeAttribute('aria-current')
+    }
     view.textContent = '';
     var pw = document.getElementById('plannerwrap');
     if (pw) pw.classList.toggle('trk-wide', tab === 'tracker');
-    view.appendChild((({ today: vToday, focus: vFocus, tasks: vTasks, projects: vProjects, mood: vMood, body: vBody, tracker: vTracker, stats: vStats, settings: vSettings })[tab] || function() { return vPage(tab.slice(2)) })());
-    if (tab === 'projects' && window.matchMedia && window.matchMedia('(max-width:760px)').matches) {
-      var pjSubs = view.querySelector('.pj-subtabs'), pjGear = document.getElementById('settingsgear');
-      if (pjSubs && pjGear && pjGear.parentNode) pjGear.parentNode.insertBefore(pjSubs, pjGear);
-      var pjHeadEl = view.querySelector('.pj-head');
-      if (pjHeadEl && !pjHeadEl.querySelector('.pj-head-tools')) pjHeadEl.classList.add('pj-head-empty');
+    var hubNow = hubForTab(tab);
+    var viewNode;
+    if (tab === 'settings' && mobileNow && settingsView !== 'editor') viewNode = vSettingsHub();
+    else if (tab === 'settings') viewNode = vSettings();
+    else if (tab === 'projects') viewNode = vProjects();
+    else if (tab === 'stats') viewNode = vStats();
+    else if (tab === 'today') viewNode = vToday();
+    else if (tab === 'focus') viewNode = vFocus();
+    else if (tab === 'tasks') viewNode = vTasks();
+    else if (tab === 'mood') viewNode = vMood();
+    else if (tab === 'body') viewNode = vBody();
+    else if (tab === 'tracker') viewNode = vTracker();
+    else viewNode = vPage(tab.slice(2));
+    view.appendChild(viewNode);
+    if (mobileNow) {
+      if (hubNow && (hubNow.id === 'plan' || hubNow.id === 'health')) {
+        var vtabs = visibleHubTabs(hubNow);
+        if (vtabs.length > 1) {
+          var seg = el('div', 'hub-seg');
+          seg.setAttribute('role', 'tablist');
+          seg.setAttribute('aria-label', hubNow.title);
+          vtabs.forEach(function(id) {
+            var sb = btn('', hubNow.labels[id] || id, function() {
+              if (id === 'today' || id === 'focus' || id === 'tasks') planLast = id;
+              if (id === 'mood' || id === 'body' || id === 'tracker') healthLast = id;
+              setTab(id); window.scrollTo(0, 0)
+            });
+            sb.setAttribute('role', 'tab');
+            sb.setAttribute('aria-pressed', String(id === tab));
+            seg.appendChild(sb)
+          });
+          view.insertBefore(seg, view.firstChild)
+        }
+      }
+      if (tab === 'stats') {
+        var bck = btn('hub-back', '← Настройки', function() { settingsView = 'hub'; setTab('settings'); window.scrollTo(0, 0) }, 'Назад в настройки');
+        view.insertBefore(bck, view.firstChild)
+      } else if (tab === 'settings' && settingsView === 'editor') {
+        var bck2 = btn('hub-back', '← Настройки', function() { settingsView = 'hub'; render(); window.scrollTo(0, 0) }, 'Назад в настройки');
+        view.insertBefore(bck2, view.firstChild)
+      }
     }
+    renderMobileTabbar();
     try { if (tab === 'tracker') trLayout();
       if (tab === 'today') recSyncScroll(); } catch (e) { console.error('Ошибка раскладки:', e) }
     var pjModalEl = (tab === 'projects' || tab === 'settings') ? pjModalNode() : null;
@@ -9328,9 +9633,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   document.getElementById('theme').addEventListener('click', function() { var t = curTheme() === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', t); try { localStorage.setItem(TK, t) } catch (e) {} themeLabel() });
   window.addEventListener('resize', themeLabel);
+  var lastMobileMode = window.matchMedia && window.matchMedia('(max-width:760px)').matches;
   window.addEventListener('resize', function() { if (tab === 'tracker') trLayout(); if (tab === 'today') recSyncScroll();
-    if (tab === 'projects') { var isMob = window.matchMedia && window.matchMedia('(max-width:760px)').matches, inNav = !!document.querySelector('nav > .pj-subtabs');
-      if (!!isMob !== inNav) render() } });
+    var isMob = !!(window.matchMedia && window.matchMedia('(max-width:760px)').matches);
+    if (isMob !== lastMobileMode) { lastMobileMode = isMob; render() } });
   fromHash();
 
   // Облачная авторизация и синхронизация
