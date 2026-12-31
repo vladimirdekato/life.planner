@@ -3361,6 +3361,15 @@ body{
 :root[data-theme="light"] .greet-date{
   color:#5E668B !important;
 }
+
+/* ================= 16. Трекер одной ширины с остальными разделами, соц. сети без логотипов ================= */
+.wrap.trk-wide{max-width:1320px}
+.pj-net-dot{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;background:var(--mut);box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.pj-net-dot-sm{width:7px;height:7px}
+.pj-set-row .pj-net-dot{width:10px;height:10px}
+.set-name-form{margin-bottom:4px}
+
+.set-name-cap{margin:2px 0 -4px}
 </style>
 </head>
 <body>
@@ -3422,8 +3431,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   ];
   var KEY = 'life-planner-v1',
     DH = ['Чтение', 'Зарядка/разминка/Осанка', '30 минут на разбор контента', 'Привычка 4'].map(function(n, i) { return { id: 'h' + i, name: n } }),
-    S = { tasks: {}, focus: {}, goals: [], money: [], habits: DH.slice(), habitsByMonth: {}, hlog: {}, daily: [], wish: [], dchk: {}, mood: { rating: {}, health: {}, anx: {} }, mdefs: defMood(), palettes: defPal(), palActive: 'std', custom: [], plans: { weekly: [], monthly: [] }, taskBoard: { days: {}, someday: [], media: [], finishing: [] }, schedule: { days: {} }, body: { rows: [] }, notes: { days: {}, someday: '' }, pages: [], hiddenTabs: {}, projects: { list: [] }, trackers: { items: [] } };
-  try { var r = localStorage.getItem(KEY); if (r) { var p = JSON.parse(r); if (p) S = { tasks: p.tasks || {}, focus: p.focus || {}, goals: p.goals || [], money: p.money || [], habits: migH(p), habitsByMonth: p.habitsByMonth || {}, hlog: migL(p), mood: migM(p), mdefs: p.mdefs || defMood(), palettes: p.palettes || defPal(), palActive: p.palActive || 'std', custom: p.custom || [], daily: p.daily || [], wish: p.wish || [], dchk: p.dchk || {}, recurring: p.recurring || { items: [], checks: {} }, plans: p.plans || { weekly: [], monthly: [] }, taskBoard: p.taskBoard || { days: {}, someday: [], media: [], finishing: [] }, schedule: p.schedule || { days: {} }, body: p.body || { rows: [] }, notes: p.notes || { days: {}, someday: '' }, pages: p.pages || [], hiddenTabs: p.hiddenTabs || {}, projects: p.projects || { list: [] }, trackers: p.trackers || { items: [] } } } } catch (e) {}
+    S = { tasks: {}, focus: {}, goals: [], money: [], habits: DH.slice(), habitsByMonth: {}, hlog: {}, daily: [], wish: [], dchk: {}, mood: { rating: {}, health: {}, anx: {} }, mdefs: defMood(), palettes: defPal(), palActive: 'std', custom: [], plans: { weekly: [], monthly: [] }, taskBoard: { days: {}, someday: [], media: [], finishing: [] }, schedule: { days: {} }, body: { rows: [] }, notes: { days: {}, someday: '' }, pages: [], hiddenTabs: {}, profileName: 'Владимир', projects: { list: [] }, trackers: { items: [] } };
+  try { var r = localStorage.getItem(KEY); if (r) { var p = JSON.parse(r); if (p) S = { tasks: p.tasks || {}, focus: p.focus || {}, goals: p.goals || [], money: p.money || [], habits: migH(p), habitsByMonth: p.habitsByMonth || {}, hlog: migL(p), mood: migM(p), mdefs: p.mdefs || defMood(), palettes: p.palettes || defPal(), palActive: p.palActive || 'std', custom: p.custom || [], daily: p.daily || [], wish: p.wish || [], dchk: p.dchk || {}, recurring: p.recurring || { items: [], checks: {} }, plans: p.plans || { weekly: [], monthly: [] }, taskBoard: p.taskBoard || { days: {}, someday: [], media: [], finishing: [] }, schedule: p.schedule || { days: {} }, body: p.body || { rows: [] }, notes: p.notes || { days: {}, someday: '' }, pages: p.pages || [], hiddenTabs: p.hiddenTabs || {}, profileName: (typeof p.profileName === 'string' ? p.profileName : 'Владимир'), projects: p.projects || { list: [] }, trackers: p.trackers || { items: [] } } } } catch (e) {}
 
   function oldH(p) { return p.habits && p.habits.length && typeof p.habits[0] === 'string' }
 
@@ -3973,7 +3982,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       a = el('div');
     var now = new Date();
     a.className = 'greet';
-    a.appendChild(el('div', 'big', 'Привет, Владимир'));
+    var profName = (S.profileName == null ? 'Владимир' : String(S.profileName)).trim();
+    a.appendChild(el('div', 'big', profName ? 'Привет, ' + profName : 'Привет'));
     var dateLine = el('div', 'greet-date');
     if (k === iso(now)) dateLine.appendChild(el('span', 'today-date-label', 'Сегодня'));
     dateLine.appendChild(el('span', '', DN[(now.getDay() + 6) % 7].toLowerCase() + ', ' + now.getDate() + ' ' + MG[now.getMonth()] + ' ' + now.getFullYear() + ' года'));
@@ -7953,9 +7963,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   function pjDefFmt() { var L = pjFmts(); return L.indexOf('Пост') >= 0 ? 'Пост' : L[0] }
   function pjNetIcon(net, small) {
     var obj = typeof net === 'string' ? pjNetByName(net) : net,
-      b = el('span', 'pj-nicon' + (small ? ' pj-nicon-sm' : ''), pjIconLabel(obj.icon));
-    b.style.setProperty('--nib', pjColor(obj.color, '#8E8E93'));
-    b.style.setProperty('--nik', bdyFg(pjColor(obj.color, '#8E8E93')));
+      b = el('i', 'pj-net-dot' + (small ? ' pj-net-dot-sm' : ''));
+    b.style.background = pjColor(obj.color, '#8E8E93');
     b.title = obj.name || '';
     return b
   }
@@ -8977,8 +8986,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     list.forEach(function(item) {
       var row = el('div', 'pj-set-row'), used = 0;
       pjEachPlacement(function(pl) { if (kind === 'net' ? pl.network === item.name : kind === 'fmt' ? pl.format === item.name : pl.status === item.id) used++ });
-      if (kind === 'net') row.appendChild(pjNetIcon(item));
-      else row.appendChild(pjDictDot(item.color));
+      row.appendChild(pjDictDot(item.color));
       row.appendChild(el('span', 'pj-set-name', item.name));
       if (used) { var u = el('span', 'pj-set-used', String(used));
         u.title = 'Используется в площадках: ' + used;
@@ -9034,34 +9042,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     colorRow.appendChild(code);
     fColor.appendChild(colorRow);
     form.appendChild(fColor);
-    var isel = null;
-    if (kind === 'net') {
-      var fIco = el('div', 'pj-field');
-      fIco.appendChild(el('span', 'pj-label', 'Иконка'));
-      var icoRow = el('div', 'pj-icon-row');
-      preview = el('span', 'pj-nicon pj-nicon-lg', pjIconLabel(e.icon));
-      preview.style.setProperty('--nib', pjColor(e.color, PJ_COLORS[0]));
-      preview.style.setProperty('--nik', bdyFg(pjColor(e.color, PJ_COLORS[0])));
-      icoRow.appendChild(preview);
-      isel = document.createElement('select');
-      isel.className = 'pj-sel';
-      isel.setAttribute('aria-label', 'Иконка соц. сети');
-      PJ_ICONS.forEach(function(ic) { var op = document.createElement('option');
-        op.value = ic[0];
-        op.textContent = ic[1] + ' · ' + (PJ_ICON_NAMES[ic[0]] || ic[1]);
-        isel.appendChild(op) });
-      isel.value = PJ_ICONS.some(function(ic) { return ic[0] === e.icon }) ? e.icon : 'chat';
-      isel.addEventListener('change', function() { e.icon = isel.value;
-        e.iconTouched = true;
-        preview.textContent = pjIconLabel(e.icon) });
-      icoRow.appendChild(isel);
-      fIco.appendChild(icoRow);
-      form.appendChild(fIco)
-    }
     ni.addEventListener('input', function() { e.name = ni.value;
-      ni.classList.remove('bad');
-      if (kind === 'net' && !e.iconTouched && isel) { e.icon = pjGuessIcon(e.name); isel.value = e.icon;
-        preview.textContent = pjIconLabel(e.icon) } });
+      ni.classList.remove('bad') });
     var err = el('p', 'pj-err');
     err.hidden = true;
     form.appendChild(err);
@@ -9138,50 +9120,6 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       bl.appendChild(r) });
     bc.appendChild(bl);
     f.appendChild(bc);
-    var pc = el('section', 'card set-card');
-    pc.appendChild(el('h3', '', 'Мои блоки'));
-    pc.appendChild(el('p', 'bdy-mut', 'Создавай собственные блоки — списки дел или заметки. Их можно переименовать и удалить.'));
-    if (!S.pages.length) pc.appendChild(el('p', 'bdy-mut', 'Пользовательских блоков пока нет.'));
-    S.pages.forEach(function(p) {
-      var r = el('div', 'set-row'),
-        ti = bi('text', p.title, 'Название страницы');
-      ti.maxLength = 30;
-      ti.addEventListener('change', function() { p.title = ti.value.trim() || p.title;
-        save();
-        render() });
-      r.appendChild(ti);
-      r.appendChild(el('span', 'set-type', p.type === 'list' ? 'Список' : 'Заметки'));
-      r.appendChild(btn('bdy-ghost', pageDel === p.id ? 'Точно удалить?' : 'Удалить', function() { if (pageDel === p.id) { S.pages = S.pages.filter(function(z) { return z !== p });
-          pageDel = null;
-          save();
-          render() } else { pageDel = p.id;
-          render() } }, 'Удалить страницу ' + p.title));
-      pc.appendChild(r)
-    });
-    var af = el('div', 'set-form'),
-      ni = bi('text', '', 'Название новой страницы'),
-      ts = document.createElement('select');
-    ni.placeholder = 'Название страницы';
-    ni.maxLength = 30;
-    ts.setAttribute('aria-label', 'Тип страницы');
-    [
-      ['notes', 'Заметки (текст)'],
-      ['list', 'Список дел']
-    ].forEach(function(o) { var op = el('option', '', o[1]);
-      op.value = o[0];
-      ts.appendChild(op) });
-
-    function addPage() { var v = ni.value.trim(); if (!v) { ni.focus(); return } var np = { id: uid(), title: v, type: ts.value }; if (np.type === 'list') np.items = [];
-      else np.text = '';
-      S.pages.push(np);
-      save();
-      render() }
-    ni.addEventListener('keydown', function(e) { if (e.key === 'Enter') addPage() });
-    af.appendChild(ni);
-    af.appendChild(ts);
-    af.appendChild(btn('bdy-add', 'Добавить блок', addPage));
-    pc.appendChild(af);
-    f.appendChild(pc);
     /* Настройка проектов: справочники соц. сетей, форматов и статусов */
     var pjc = el('section', 'card set-card pj-set-card');
     pjc.appendChild(el('h3', '', 'Настройка проектов'));
@@ -9195,6 +9133,21 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var ac = el('section', 'card set-card');
     ac.appendChild(el('h3', '', 'Аккаунт'));
     ac.appendChild(el('p', 'bdy-mut', cloudUser && cloudUser.email ? 'Вы вошли как ' + cloudUser.email : 'Вход не выполнен: данные хранятся только в этом браузере.'));
+    var nf = el('div', 'set-form set-name-form'),
+      ni = bi('text', S.profileName == null ? '' : S.profileName, 'Имя для приветствия на главной'),
+      nmsg = el('span', 'set-msg');
+    ni.placeholder = 'Твоё имя';
+    ni.maxLength = 40;
+    ni.autocomplete = 'name';
+    function saveProfileName() { var v = ni.value.trim(); S.profileName = v; save();
+      nmsg.textContent = v ? 'Имя сохранено' : 'Приветствие без имени'; nmsg.className = 'set-msg'; }
+    ni.addEventListener('change', saveProfileName);
+    ni.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); saveProfileName(); } });
+    nf.appendChild(ni);
+    nf.appendChild(btn('bdy-add', 'Сохранить имя', saveProfileName));
+    ac.appendChild(el('p', 'bdy-mut set-name-cap', 'Имя на главной'));
+    ac.appendChild(nf);
+    ac.appendChild(nmsg);
     var pf = el('div', 'set-form'),
       p1 = bi('password', '', 'Новый пароль'),
       p2i = bi('password', '', 'Повторите пароль'),
@@ -9392,7 +9345,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
   function normalizeState(p) {
     p = p || {};
-    return { tasks: p.tasks || {}, focus: p.focus || {}, goals: p.goals || [], money: p.money || [], habits: migH(p), habitsByMonth: p.habitsByMonth || {}, hlog: migL(p), mood: migM(p), mdefs: p.mdefs || defMood(), palettes: p.palettes || defPal(), palActive: p.palActive || 'std', custom: p.custom || [], daily: p.daily || [], wish: p.wish || [], dchk: p.dchk || {}, plans: p.plans || { weekly: [], monthly: [] }, taskBoard: p.taskBoard || { days: {}, someday: [], media: [], finishing: [] }, schedule: p.schedule || { days: {} }, body: p.body || { rows: [] }, notes: p.notes || { days: {}, someday: '' }, pages: p.pages || [], hiddenTabs: p.hiddenTabs || {}, recurring: p.recurring || { items: [], checks: {} }, projects: p.projects || { list: [] }, trackers: p.trackers || { items: [] } };
+    return { tasks: p.tasks || {}, focus: p.focus || {}, goals: p.goals || [], money: p.money || [], habits: migH(p), habitsByMonth: p.habitsByMonth || {}, hlog: migL(p), mood: migM(p), mdefs: p.mdefs || defMood(), palettes: p.palettes || defPal(), palActive: p.palActive || 'std', custom: p.custom || [], daily: p.daily || [], wish: p.wish || [], dchk: p.dchk || {}, plans: p.plans || { weekly: [], monthly: [] }, taskBoard: p.taskBoard || { days: {}, someday: [], media: [], finishing: [] }, schedule: p.schedule || { days: {} }, body: p.body || { rows: [] }, notes: p.notes || { days: {}, someday: '' }, pages: p.pages || [], hiddenTabs: p.hiddenTabs || {}, profileName: (typeof p.profileName === 'string' ? p.profileName : 'Владимир'), recurring: p.recurring || { items: [], checks: {} }, projects: p.projects || { list: [] }, trackers: p.trackers || { items: [] } };
   }
 
   function setAppVisible(on) { if (authScreen) authScreen.style.display = on ? 'none' : 'grid'; if (plannerWrap) plannerWrap.style.display = on ? 'block' : 'none' }
