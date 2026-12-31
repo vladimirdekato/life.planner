@@ -3716,6 +3716,54 @@ body{
 .pj-pcard .pj-mday.is-sel .pj-pdot,
 .pj-mday.is-sel .pj-pdot{background:var(--pc,var(--accent))!important;opacity:1!important;box-shadow:none!important}
 .pj-wday.is-sel .pj-wdnum{background:transparent!important;color:var(--ink)!important;box-shadow:none!important}
+
+/* ===== Календари проектов: общий календарь — только точки, календарь проекта — заливка + обводка ===== */
+/* Общий календарь: у дней с публикациями заливки нет, остаются только цветные точки */
+.pj-cal-shell .pj-cell.has-ev:not(.is-sel):not(.is-today),
+.pj-yday.has-ev:not(.is-sel):not(.is-today){
+  background:transparent!important;
+  background-image:none!important;
+  color:var(--ink)!important;
+  font-weight:500!important;
+  box-shadow:none!important;
+}
+.pj-cal-shell .pj-cell.has-ev:not(.is-sel):not(.is-today):hover,
+.pj-yday.has-ev:not(.is-sel):not(.is-today):hover{background:var(--fill)!important;filter:none!important}
+.pj-cal-shell .pj-cell.has-ev:not(.is-sel):not(.is-today) .pj-gdot,
+.pj-cal-shell .pj-cell.is-sel .pj-gdot,
+.pj-cal-shell .pj-cell.is-today .pj-gdot,
+.pj-yday.has-ev:not(.is-sel):not(.is-today) .pj-gdot,
+.pj-yday.is-sel .pj-gdot,
+.pj-yday.is-today .pj-gdot{background:var(--dot-c,currentColor)!important;opacity:.9!important;box-shadow:none!important}
+.pj-cal-shell .pj-cell.has-ev:not(.is-sel):not(.is-today) .pj-dnum{color:var(--ink)!important}
+
+/* Календарь проекта: публикации — заливка цветом проекта; выбранный день и «сегодня» — обводка поверх заливки */
+.pj-pcard .pj-mday.has-ev,
+.pj-mday.has-ev,
+.pj-pcard .pj-mday.is-sel.has-ev,
+.pj-pcard .pj-mday.is-today.has-ev{
+  background:var(--pc-bg,var(--pc,var(--accent)))!important;
+  color:var(--pc-ink,#fff)!important;
+  font-weight:600!important;
+}
+.pj-pcard .pj-mday.has-ev:hover,
+.pj-pcard .pj-mday.is-sel.has-ev:hover,
+.pj-pcard .pj-mday.is-today.has-ev:hover{background:var(--pc-bg,var(--pc,var(--accent)))!important;filter:brightness(.95)!important}
+.pj-pcard .pj-mday.has-ev .pj-mday-n{color:inherit!important;background:transparent!important;box-shadow:none!important}
+.pj-pcard .pj-mday.has-ev .pj-pdot{background:currentColor!important;opacity:.8!important;box-shadow:none!important}
+.pj-pcard .pj-mday.is-today,
+.pj-pcard .pj-mday.is-sel{box-shadow:inset 0 0 0 2px var(--accent)!important;font-weight:700!important}
+
+/* Точки на залитых днях календаря проекта (включая выбранный/сегодня) — контрастные, цветом текста */
+.pj-pcard .pj-mday.is-today.has-ev .pj-pdot,
+.pj-pcard .pj-mday.is-sel.has-ev .pj-pdot,
+.pj-mday.is-today.has-ev:not(.is-sel) .pj-pdot,
+.pj-mday.is-sel.has-ev .pj-pdot{background:currentColor!important;opacity:.8!important;box-shadow:none!important}
+
+/* Статус синхронизации — компактно под кнопками «Экспорт» и «Выйти» */
+.cloudbar{display:grid;grid-template-columns:auto auto;column-gap:6px;row-gap:1px;align-items:center;justify-items:end;flex:none;width:max-content;max-width:150px}
+.cloudbar button{grid-row:1;padding:6px 10px;border-radius:10px;font-size:11.5px;line-height:1.2}
+.cloudbar span{grid-column:1/-1;grid-row:2;display:block;min-width:0;max-width:150px;width:100%;text-align:right;font-size:10px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -3795,12 +3843,21 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     cloudClient = null,
     cloudUser = null,
     cloudReady = false,
-    cloudTimer = null,
-    cloudSaving = false,
-    cloudSaveAgain = false,
     cloudChannel = null,
     lastCloudUpdatedAt = '',
-    loadingUserId = null;
+    loadingUserId = null,
+    syncMeta = null,
+    syncBase = null,
+    syncRunning = false,
+    syncAgain = false,
+    syncTimer = null,
+    syncTimerDue = 0,
+    syncRetryTimer = null,
+    syncLoadedOnce = false,
+    syncNeedPull = false,
+    pendingRemoteRow = null,
+    syncRetryDelay = 5000,
+    syncPeriodicTimer = null;
 
   function cloudSafe(v) {
     return String(v == null ? '' : v).replace(/eyJ[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}/g, '[токен скрыт]').replace(/Bearer\s+[A-Za-z0-9._\-]+/gi, 'Bearer [скрыт]')
@@ -3852,34 +3909,306 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) {}
-    if (!cloudReady || !cloudUser || !cloudClient) return;
-    clearTimeout(cloudTimer);
+    markSyncDirty();
+    if (!cloudClient || !cloudUser) return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      syncNeedPull = true;
+      setOfflineStatus();
+      ensureRetry(5000);
+      return
+    }
     setCloudStatus('Сохранение…');
-    cloudTimer = setTimeout(function() {
-      cloudTimer = null;
-      if (cloudSaving) { cloudSaveAgain = true; return }
-      cloudSaving = true;
-      (async function() {
-        try {
-          var now = new Date().toISOString(),
-            payload = JSON.parse(JSON.stringify(S));
-          var res = await Promise.race([
-            cloudClient.from('planner_data').upsert({ user_id: cloudUser.id, data: payload, updated_at: now }, { onConflict: 'user_id' }),
-            new Promise(function(_, reject) { setTimeout(function() { var er = new Error('запрос сохранения не завершился за 15 секунд'); er.isTimeout = true; reject(er) }, CLOUD_TIMEOUT) })
-          ]);
-          if (res.error) throw res.error;
-          lastCloudUpdatedAt = now;
-          setCloudStatus('Синхронизировано');
-        } catch (e) {
-          var full = cloudErrText(e);
-          console.error('Ошибка сохранения в облако:', full, e && (e.stack || e));
-          setCloudStatus('Ошибка синхронизации: ' + cloudErrText(e, true), true, 'Данные сохранены локально. ' + full);
-        } finally {
-          cloudSaving = false;
-          if (cloudSaveAgain) { cloudSaveAgain = false; save() }
-        }
-      })();
-    }, 500);
+    scheduleCloudSync(500)
+  }
+
+  /* ===================== Офлайн-режим и умная синхронизация ===================== */
+  var SYNC_META_KEY = 'life-planner-sync-v1',
+    SYNC_BASE_KEY = 'life-planner-sync-base-v1';
+  syncMeta = loadSyncMeta();
+
+  function cloudClone(v) { return v === undefined ? undefined : JSON.parse(JSON.stringify(v)) }
+  function isPlainObj(v) { return !!v && typeof v === 'object' && !Array.isArray(v) }
+  function hasOwn(o, k) { return !!o && Object.prototype.hasOwnProperty.call(o, k) }
+  function sameValue(a, b) {
+    if (a === b) return true;
+    if (typeof a !== typeof b) return false;
+    if (a === null || b === null) return false;
+    if (typeof a !== 'object') return false;
+    var aa = Array.isArray(a), ba = Array.isArray(b);
+    if (aa !== ba) return false;
+    if (aa) { if (a.length !== b.length) return false;
+      for (var i = 0; i < a.length; i++) if (!sameValue(a[i], b[i])) return false;
+      return true }
+    var ka = Object.keys(a), kb = Object.keys(b);
+    if (ka.length !== kb.length) return false;
+    for (var j = 0; j < ka.length; j++) { var k = ka[j]; if (!hasOwn(b, k) || !sameValue(a[k], b[k])) return false }
+    return true
+  }
+  function isKeyedList(a) { return Array.isArray(a) && a.every(function(x) { return isPlainObj(x) && x.id !== undefined && x.id !== null }) }
+  function keyedListMode(base, local, remote) {
+    var arrs = [local, remote, base].filter(function(a) { return Array.isArray(a) && a.length > 0 });
+    if (!arrs.length) return true;
+    return arrs.every(isKeyedList)
+  }
+  function keyedMap(arr) { var m = {}; (arr || []).forEach(function(x) { if (isPlainObj(x) && x.id !== undefined && x.id !== null) m[String(x.id)] = x }); return m }
+  function mergeKeyedLists(base, local, remote) {
+    var bm = keyedMap(base), lm = keyedMap(local), rm = keyedMap(remote), out = [], used = {};
+    (local || []).forEach(function(it) {
+      var id = String(it.id); if (used[id]) return; used[id] = 1;
+      var inB = hasOwn(bm, id), inR = hasOwn(rm, id);
+      if (inR) {
+        var mv = mergeValues(inB ? bm[id] : undefined, it, rm[id]);
+        if (mv !== undefined) out.push(mv)
+      } else if (!inB) { out.push(cloudClone(it)) } else if (!sameValue(it, bm[id])) { out.push(cloudClone(it)) }
+    });
+    (remote || []).forEach(function(it) {
+      var id = String(it.id); if (used[id]) return; used[id] = 1;
+      var inB = hasOwn(bm, id);
+      if (!inB) out.push(cloudClone(it)); else if (!sameValue(it, bm[id])) out.push(cloudClone(it))
+    });
+    return out
+  }
+  function mergeObjects(base, local, remote) {
+    var out = {}, keys = [], seen = {};
+    [local, remote].forEach(function(o) { if (isPlainObj(o)) Object.keys(o).forEach(function(k) { if (!seen[k]) { seen[k] = 1; keys.push(k) } }) });
+    keys.forEach(function(k) {
+      var inL = hasOwn(local, k), inR = hasOwn(remote, k), inB = hasOwn(base, k);
+      var lv = local[k], rv = remote[k], bv = base ? base[k] : undefined;
+      if (inL && inR) {
+        var mv = mergeValues(inB ? bv : undefined, lv, rv);
+        if (mv !== undefined) out[k] = mv
+      } else if (inL) {
+        if (!inB || !sameValue(lv, bv)) out[k] = cloudClone(lv)
+      } else if (inR) {
+        if (!inB || !sameValue(rv, bv)) out[k] = cloudClone(rv)
+      }
+    });
+    return out
+  }
+  function mergeValues(base, local, remote) {
+    if (sameValue(local, remote)) return cloudClone(local);
+    var haveBase = base !== undefined;
+    var localSameBase = haveBase && sameValue(local, base),
+      remoteSameBase = haveBase && sameValue(remote, base);
+    if (haveBase && localSameBase) return cloudClone(remote);
+    if (haveBase && remoteSameBase) return cloudClone(local);
+    if (isPlainObj(local) && isPlainObj(remote)) return mergeObjects(haveBase && isPlainObj(base) ? base : undefined, local, remote);
+    if (Array.isArray(local) && Array.isArray(remote)) {
+      if (keyedListMode(base, local, remote)) return mergeKeyedLists(Array.isArray(base) ? base : [], local, remote);
+      var primLocal = local.every(function(x) { return x === null || typeof x !== 'object' }),
+        primRemote = remote.every(function(x) { return x === null || typeof x !== 'object' });
+      if (primLocal && primRemote) { var out = local.slice(); remote.forEach(function(x) { if (out.indexOf(x) < 0) out.push(x) }); return out }
+      return cloudClone(remote)
+    }
+    // Конфликт одного и того же значения: побеждает более свежее состояние (входящее из облака)
+    return cloudClone(remote)
+  }
+  function mergeStates(base, local, remote) { return normalizeState(mergeValues(base || undefined, local, remote)) }
+
+  function loadSyncMeta() {
+    try { var m = JSON.parse(localStorage.getItem(SYNC_META_KEY) || 'null'); if (m && typeof m === 'object') return { userId: m.userId || '', dirty: !!m.dirty, syncedAt: m.syncedAt || '', cloudUpdatedAt: m.cloudUpdatedAt || '' } } catch (e) {}
+    return { userId: '', dirty: false, syncedAt: '', cloudUpdatedAt: '' }
+  }
+  function writeSyncMeta() { try { localStorage.setItem(SYNC_META_KEY, JSON.stringify(syncMeta)) } catch (e) {} }
+  function readSyncBase() { try { var raw = localStorage.getItem(SYNC_BASE_KEY), b = raw ? JSON.parse(raw) : null; return b && typeof b === 'object' ? b : null } catch (e) { return null } }
+  function writeSyncBase(b) { try { if (b == null) localStorage.removeItem(SYNC_BASE_KEY); else localStorage.setItem(SYNC_BASE_KEY, JSON.stringify(b)) } catch (e) {} }
+  function markSyncDirty() { if (!syncMeta) syncMeta = loadSyncMeta(); if (!syncMeta.dirty) { syncMeta.dirty = true; writeSyncMeta() } }
+  function hasLocalState() { try { return !!localStorage.getItem(KEY) } catch (e) { return false } }
+  function currentStateNorm() { return normalizeState(cloudClone(S)) }
+  function applyStateLocal(state, doRender) {
+    S = normalizeState(cloudClone(state));
+    try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) {}
+    if (doRender !== false) { try { render() } catch (e) { console.error('Ошибка отрисовки после синхронизации:', e) } }
+  }
+  function setOfflineStatus() { setCloudStatus('Офлайн — изменения сохраняются на устройстве', false, 'Данные сохранены на устройстве. Синхронизация повторится автоматически, когда появится интернет.') }
+
+  function prepareSyncForUser(user) {
+    if (!user) return;
+    if (!syncMeta) syncMeta = loadSyncMeta();
+    if (syncMeta.userId !== user.id) {
+      syncMeta = { userId: user.id, dirty: false, syncedAt: '', cloudUpdatedAt: '' };
+      syncBase = null;
+      writeSyncBase(null);
+      writeSyncMeta()
+    } else {
+      syncBase = readSyncBase();
+      if (syncBase) { try { if (!sameValue(currentStateNorm(), syncBase)) syncMeta.dirty = true } catch (e) {} }
+    }
+    pendingRemoteRow = null;
+    syncLoadedOnce = false;
+    syncNeedPull = true
+  }
+
+  function cloudTimeout(promise, msg) {
+    return Promise.race([promise, new Promise(function(_, reject) { setTimeout(function() { var er = new Error(msg); er.isTimeout = true; reject(er) }, CLOUD_TIMEOUT) })])
+  }
+  async function fetchCloudRow() {
+    if (!cloudClient || !cloudUser) throw new Error('Нет подключения к аккаунту');
+    var res = await cloudTimeout(cloudClient.from('planner_data').select('data,updated_at').eq('user_id', cloudUser.id).maybeSingle(), 'чтение данных не завершилось за 15 секунд');
+    if (res && res.error) throw res.error;
+    return res && res.data && res.data.data ? res.data : null
+  }
+  async function pushCloudState(state, stamp) {
+    if (!cloudClient || !cloudUser) throw new Error('Нет подключения к аккаунту');
+    var payload = JSON.parse(JSON.stringify(state));
+    var res = await cloudTimeout(cloudClient.from('planner_data').upsert({ user_id: cloudUser.id, data: payload, updated_at: stamp }, { onConflict: 'user_id' }), 'запрос сохранения не завершился за 15 секунд');
+    if (res && res.error) throw res.error;
+    return stamp
+  }
+
+  function reconcileWithRemote(remoteRow) {
+    var localNorm = currentStateNorm();
+    var remote = remoteRow && remoteRow.data ? normalizeState(remoteRow.data) : null;
+    var remoteAt = remoteRow ? (remoteRow.updated_at || '') : '';
+    var base = syncBase && isPlainObj(syncBase) ? syncBase : null;
+    var dirty = !!(syncMeta && syncMeta.dirty) || !!(base && !sameValue(localNorm, base));
+    if (!remote) return { merged: localNorm, push: true, baseAfter: null, remote: null, remoteAt: '', dirty: true };
+    if (!base) {
+      if (!dirty) return { merged: remote, push: false, baseAfter: remote, remote: remote, remoteAt: remoteAt, dirty: false, fromRemote: true };
+      var m0 = mergeStates(undefined, localNorm, remote);
+      return { merged: m0, push: !sameValue(m0, remote), baseAfter: remote, remote: remote, remoteAt: remoteAt, dirty: true }
+    }
+    if (sameValue(remote, base)) {
+      if (!dirty) return { merged: remote, push: false, baseAfter: base, remote: remote, remoteAt: remoteAt, dirty: false, same: true };
+      return { merged: localNorm, push: true, baseAfter: base, remote: remote, remoteAt: remoteAt, dirty: true }
+    }
+    if (!dirty) return { merged: remote, push: false, baseAfter: remote, remote: remote, remoteAt: remoteAt, dirty: false, fromRemote: true };
+    var m = mergeStates(base, localNorm, remote);
+    return { merged: m, push: !sameValue(m, remote), baseAfter: remote, remote: remote, remoteAt: remoteAt, dirty: true, mergedFromBoth: true }
+  }
+
+  function clearRetry() { if (syncRetryTimer) { clearTimeout(syncRetryTimer); syncRetryTimer = null } }
+  function ensureRetry(delay) {
+    clearRetry();
+    if (!cloudClient || !cloudUser) return;
+    syncRetryTimer = setTimeout(function() { syncRetryTimer = null; performSync('retry') }, delay || syncRetryDelay)
+  }
+  function clearSyncTimer() { if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; syncTimerDue = 0 } }
+  function scheduleCloudSync(delay) {
+    if (!cloudClient || !cloudUser) return;
+    var d = delay == null ? 500 : delay, due = Date.now() + d;
+    if (syncTimer) { if (syncTimerDue <= due) return; clearTimeout(syncTimer) }
+    syncTimerDue = due;
+    syncTimer = setTimeout(function() { syncTimer = null; syncTimerDue = 0; performSync('save') }, d)
+  }
+
+  function ensureRealtimeChannel() {
+    if (!cloudClient || !cloudUser || typeof cloudClient.channel !== 'function') return;
+    if (cloudChannel && cloudChannel.__uid === cloudUser.id) return;
+    if (cloudChannel) { try { cloudClient.removeChannel(cloudChannel) } catch (e) {} cloudChannel = null }
+    var ch = cloudClient.channel('planner-sync-' + cloudUser.id).on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'planner_data', filter: 'user_id=eq.' + cloudUser.id }, function(payload) {
+      var row = payload && payload.new;
+      if (!row || !row.data || !row.updated_at) return;
+      if (row.updated_at === lastCloudUpdatedAt) return;
+      if (syncRunning) { pendingRemoteRow = row; return }
+      handleRemoteRow(row)
+    });
+    try { ch.subscribe() } catch (e) {}
+    try { ch.__uid = cloudUser.id } catch (e) {}
+    cloudChannel = ch
+  }
+
+  async function handleRemoteRow(row) {
+    if (!cloudUser || !row || !row.data) return;
+    var remote = normalizeState(row.data), remoteAt = row.updated_at || '';
+    var localNorm = currentStateNorm();
+    if (sameValue(localNorm, remote)) { syncBase = remote; writeSyncBase(remote); syncMeta.dirty = false; syncMeta.cloudUpdatedAt = remoteAt; writeSyncMeta(); lastCloudUpdatedAt = remoteAt; return }
+    var base = syncBase && isPlainObj(syncBase) ? syncBase : null;
+    var dirty = !!(syncMeta && syncMeta.dirty) || !!(base && !sameValue(localNorm, base));
+    if (!dirty) {
+      applyStateLocal(remote);
+      syncBase = remote; writeSyncBase(remote); syncMeta.dirty = false; syncMeta.cloudUpdatedAt = remoteAt; writeSyncMeta();
+      lastCloudUpdatedAt = remoteAt;
+      setCloudStatus('Обновлено с другого устройства');
+      return
+    }
+    var merged = mergeStates(base || undefined, localNorm, remote);
+    syncBase = remote; writeSyncBase(remote); syncMeta.dirty = true; writeSyncMeta();
+    if (!sameValue(merged, localNorm)) applyStateLocal(merged);
+    if (!sameValue(merged, remote)) {
+      setCloudStatus('Сохранение…');
+      await performSync('realtime-merge')
+    } else {
+      syncBase = merged; writeSyncBase(merged); syncMeta.dirty = false; syncMeta.cloudUpdatedAt = remoteAt; writeSyncMeta();
+      lastCloudUpdatedAt = remoteAt;
+      setCloudStatus('Обновлено с другого устройства')
+    }
+  }
+
+  function startPeriodicSync() {
+    if (syncPeriodicTimer) return;
+    syncPeriodicTimer = setInterval(function() {
+      if (document.hidden) return;
+      if (!cloudClient || !cloudUser || syncRunning) return;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+      syncNeedPull = true;
+      performSync('wake')
+    }, 30000)
+  }
+
+  async function performSync(reason) {
+    if (!cloudClient || !cloudUser) return false;
+    if (syncRunning) { syncAgain = true; return false }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) { syncNeedPull = true; setOfflineStatus(); ensureRetry(5000); return false }
+    syncRunning = true; syncAgain = false;
+    try {
+      var localNorm = currentStateNorm();
+      var base = syncBase && isPlainObj(syncBase) ? syncBase : null;
+      var dirty = !!(syncMeta && syncMeta.dirty) || !!(base && !sameValue(localNorm, base));
+      var needPull = syncNeedPull || !syncLoadedOnce || !base || reason === 'online' || reason === 'retry' || reason === 'wake' || reason === 'realtime-merge';
+      if (!needPull) {
+        if (!dirty) { setCloudStatus('Синхронизировано'); return true }
+        var stamp = new Date().toISOString();
+        await pushCloudState(localNorm, stamp);
+        lastCloudUpdatedAt = stamp;
+        syncBase = localNorm; writeSyncBase(syncBase);
+        syncMeta.dirty = !sameValue(currentStateNorm(), localNorm);
+        syncMeta.syncedAt = stamp; syncMeta.cloudUpdatedAt = stamp; writeSyncMeta();
+        syncLoadedOnce = true; syncNeedPull = false;
+        ensureRealtimeChannel(); startPeriodicSync();
+        if (syncMeta.dirty) { setCloudStatus('Сохранение…'); scheduleCloudSync(250) } else setCloudStatus('Синхронизировано');
+        if (pendingRemoteRow) { pendingRemoteRow = null; syncNeedPull = true; scheduleCloudSync(80) }
+        return true
+      }
+      var row = await fetchCloudRow();
+      var rec = reconcileWithRemote(row);
+      syncBase = rec.baseAfter; writeSyncBase(syncBase);
+      if (!sameValue(currentStateNorm(), rec.merged)) applyStateLocal(rec.merged);
+      if (!rec.push) {
+        syncBase = rec.merged; writeSyncBase(syncBase);
+        syncMeta.dirty = false; syncMeta.cloudUpdatedAt = rec.remoteAt || ''; writeSyncMeta();
+        if (rec.remoteAt) lastCloudUpdatedAt = rec.remoteAt;
+        syncLoadedOnce = true; syncNeedPull = false;
+        setCloudStatus(reason === 'realtime-merge' ? 'Обновлено с другого устройства' : 'Синхронизировано');
+        ensureRealtimeChannel(); startPeriodicSync(); clearRetry();
+        return true
+      }
+      syncMeta.dirty = true; writeSyncMeta();
+      var stamp2 = new Date().toISOString();
+      if (reason === 'online' || reason === 'retry' || reason === 'wake') setCloudStatus('Ожидает синхронизации');
+      await pushCloudState(rec.merged, stamp2);
+      lastCloudUpdatedAt = stamp2;
+      syncBase = rec.merged; writeSyncBase(syncBase);
+      syncMeta.dirty = !sameValue(currentStateNorm(), rec.merged);
+      syncMeta.syncedAt = stamp2; syncMeta.cloudUpdatedAt = stamp2; writeSyncMeta();
+      syncLoadedOnce = true; syncNeedPull = false;
+      ensureRealtimeChannel(); startPeriodicSync(); clearRetry();
+      if (syncMeta.dirty) { setCloudStatus('Сохранение…'); scheduleCloudSync(250) } else setCloudStatus('Синхронизировано');
+      if (pendingRemoteRow) { pendingRemoteRow = null; syncNeedPull = true; scheduleCloudSync(80) }
+      return true
+    } catch (e) {
+      var cls = cloudClassify(e);
+      var offline = (typeof navigator !== 'undefined' && navigator.onLine === false) || cls.kind === 'network' || cls.kind === 'timeout';
+      var full = cloudErrText(e);
+      syncNeedPull = true;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) setOfflineStatus();
+      else setCloudStatus('Ошибка синхронизации: ' + cloudErrText(e, true), true, 'Данные сохранены локально. ' + full);
+      ensureRetry(offline ? 5000 : 15000);
+      return false
+    } finally {
+      syncRunning = false;
+      if (syncAgain) { syncAgain = false; scheduleCloudSync(60) }
+    }
   }
 
   function pad(n) { return n < 10 ? '0' + n : '' + n }
@@ -9957,61 +10286,88 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       loadingUserId = user.id;
       cloudUser = user;
       cloudReady = false;
+      prepareSyncForUser(user);
       setAppVisible(false);
       authMessage('Загружаю данные из облака…');
+      var localExists = hasLocalState();
+      if (typeof navigator !== 'undefined' && navigator.onLine === false && localExists) {
+        openOfflineFallback(user);
+        return true
+      }
       try {
-        var result = await Promise.race([
-          cloudClient.from('planner_data').select('data,updated_at').eq('user_id', user.id).maybeSingle(),
-          new Promise(function(_, reject) { setTimeout(function() { var er = new Error('чтение данных не завершилось за 15 секунд'); er.isTimeout = true; reject(er) }, CLOUD_TIMEOUT) })
-        ]);
-        if (result.error) throw result.error;
-        var row = result.data && result.data.data ? result.data : null;
-        if (row) {
-          /* данные уже есть в облаке: используем их и НЕ отправляем обратно повторный upsert */
-          S = normalizeState(row.data);
-          lastCloudUpdatedAt = row.updated_at || '';
-        } else {
-          /* записи ещё нет — создаём её первым сохранением */
-          S = normalizeState(S);
+        var row = await fetchCloudRow();
+        var rec = reconcileWithRemote(row);
+        syncBase = rec.baseAfter; writeSyncBase(syncBase);
+        if (!sameValue(currentStateNorm(), rec.merged)) applyStateLocal(rec.merged, false);
+        if (rec.push) {
+          syncMeta.dirty = true; writeSyncMeta();
           var stamp = new Date().toISOString();
-          var put = await Promise.race([
-            cloudClient.from('planner_data').upsert({ user_id: user.id, data: S, updated_at: stamp }, { onConflict: 'user_id' }),
-            new Promise(function(_, reject) { setTimeout(function() { var er = new Error('сохранение начальных данных не завершилось за 15 секунд'); er.isTimeout = true; reject(er) }, CLOUD_TIMEOUT) })
-          ]);
-          if (put.error) throw put.error;
+          try {
+            await pushCloudState(rec.merged, stamp)
+          } catch (pushErr) {
+            var pcls = cloudClassify(pushErr), pfull = cloudErrText(pushErr);
+            var poffline = (typeof navigator !== 'undefined' && navigator.onLine === false) || pcls.kind === 'network' || pcls.kind === 'timeout';
+            cloudReady = true; loadingUserId = null;
+            syncLoadedOnce = false; syncNeedPull = true;
+            addAccountBar(); setAppVisible(true);
+            if (typeof navigator !== 'undefined' && navigator.onLine === false) setOfflineStatus();
+            else setCloudStatus('Ошибка синхронизации: ' + cloudErrText(pushErr, true), true, 'Данные сохранены локально. ' + pfull);
+            try { render() } catch (err2) { console.error('Ошибка отрисовки после загрузки:', err2) }
+            ensureRealtimeChannel(); startPeriodicSync(); ensureRetry(poffline ? 5000 : 15000);
+            return true
+          }
           lastCloudUpdatedAt = stamp;
+          syncBase = rec.merged; writeSyncBase(syncBase);
+          syncMeta.dirty = !sameValue(currentStateNorm(), rec.merged);
+          syncMeta.syncedAt = stamp; syncMeta.cloudUpdatedAt = stamp; writeSyncMeta()
+        } else {
+          syncBase = rec.merged; writeSyncBase(syncBase);
+          syncMeta.dirty = false; syncMeta.cloudUpdatedAt = rec.remoteAt || ''; writeSyncMeta();
+          lastCloudUpdatedAt = rec.remoteAt || ''
         }
-        try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) {}
-        cloudReady = true;
-        loadingUserId = null;
-        setAppVisible(true);
+        syncLoadedOnce = true; syncNeedPull = false;
+        cloudReady = true; loadingUserId = null;
         addAccountBar();
+        setAppVisible(true);
         try { render() } catch (err) { console.error('Ошибка отображения после загрузки:', err) }
-        setCloudStatus('Синхронизировано');
-        if (cloudChannel) { await cloudClient.removeChannel(cloudChannel);
-          cloudChannel = null }
-        cloudChannel = cloudClient.channel('planner-sync-' + user.id).on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'planner_data', filter: 'user_id=eq.' + user.id }, function(payload) {
-          var row = payload.new;
-          if (!row || !row.data || !row.updated_at || row.updated_at === lastCloudUpdatedAt) return;
-          if (cloudTimer || cloudSaving) return;
-          S = normalizeState(row.data);
-          lastCloudUpdatedAt = row.updated_at;
-          try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) {}
-          try { render() } catch (err) { console.error('Ошибка отображения обновления:', err) }
-          setCloudStatus('Обновлено с другого устройства');
-        }).subscribe();
-        return true;
+        setCloudStatus(syncMeta.dirty ? 'Сохранение…' : 'Синхронизировано');
+        if (syncMeta.dirty) scheduleCloudSync(250);
+        ensureRealtimeChannel(); startPeriodicSync(); clearRetry();
+        return true
       } catch (e) {
+        var cls = cloudClassify(e);
+        if ((cls.kind === 'network' || cls.kind === 'timeout') && localExists) {
+          openOfflineFallback(user);
+          return true
+        }
         console.error('Ошибка загрузки планера из облака:', e && (e.stack || e.message) || e);
-        loadingUserId = null;
-        cloudReady = false;
-        setAppVisible(false);
+        loadingUserId = null; cloudReady = false; setAppVisible(false);
         authMessage('Не удалось открыть планер: ' + cloudErrText(e), true);
-        return false;
-      } finally { cloudLoadPromise = null;
-        cloudLoadUserId = null }
+        return false
+      } finally { cloudLoadPromise = null; cloudLoadUserId = null }
     })();
-    return cloudLoadPromise;
+    return cloudLoadPromise
+  }
+  function openOfflineFallback(user) {
+    loadingUserId = null;
+    cloudUser = user;
+    cloudReady = true;
+    syncNeedPull = true; syncLoadedOnce = false;
+    addAccountBar();
+    setAppVisible(true);
+    setOfflineStatus();
+    try { render() } catch (e) { console.error('Ошибка отрисовки офлайн-режима:', e) }
+    ensureRealtimeChannel();
+    startPeriodicSync();
+    ensureRetry(3000)
+  }
+  function stopSyncForLogout() {
+    clearSyncTimer(); clearRetry();
+    if (syncPeriodicTimer) { clearInterval(syncPeriodicTimer); syncPeriodicTimer = null }
+    syncRunning = false; syncAgain = false; pendingRemoteRow = null;
+    if (cloudChannel && cloudClient) { try { cloudClient.removeChannel(cloudChannel) } catch (e) {} }
+    cloudChannel = null;
+    syncLoadedOnce = false; syncNeedPull = false
   }
   async function handleLogin(e) {
     e.preventDefault();
@@ -10061,7 +10417,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   var REMEMBER_KEY = 'life-planner-remember-device';
   function rememberSession(session) {
     if (!session || !session.refresh_token) return;
-    try { localStorage.setItem(REMEMBER_KEY, JSON.stringify({ refresh_token: session.refresh_token, access_token: session.access_token || '', email: (session.user && session.user.email) || '', savedAt: new Date().toISOString() })) } catch (e) {}
+    try { localStorage.setItem(REMEMBER_KEY, JSON.stringify({ refresh_token: session.refresh_token, access_token: session.access_token || '', email: (session.user && session.user.email) || '', userId: (session.user && session.user.id) || '', savedAt: new Date().toISOString() })) } catch (e) {}
   }
   function forgetRememberedDevice() { try { localStorage.removeItem(REMEMBER_KEY) } catch (e) {} }
   function rememberedDevice() { try { var raw = localStorage.getItem(REMEMBER_KEY), d = raw ? JSON.parse(raw) : null; return d && d.refresh_token ? d : null } catch (e) { return null } }
@@ -10074,7 +10430,16 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var r = await cloudClient.auth.refreshSession({ refresh_token: dev.refresh_token });
       if (r && r.data && r.data.session && r.data.session.user) { rememberSession(r.data.session); return r.data.session }
       if (r && r.error) throw r.error;
-    } catch (e) { console.warn('Не удалось восстановить вход на устройстве:', e && e.message || e); forgetRememberedDevice() }
+    } catch (e) {
+      var cls = cloudClassify(e);
+      var uid = dev.userId || (syncMeta && syncMeta.userId) || '';
+      if ((cls.kind === 'network' || cls.kind === 'timeout') && uid) {
+        // Интернета нет — устройство остаётся в аккаунте, открываем локальные данные
+        return { user: { id: uid, email: dev.email || '' }, offline: true }
+      }
+      console.warn('Не удалось восстановить вход на устройстве:', e && e.message || e);
+      if (cls.kind !== 'network' && cls.kind !== 'timeout') forgetRememberedDevice()
+    }
     return null;
   }
   if (!window.supabase || !window.supabase.createClient) { authMessage('Не загрузилась библиотека подключения. Проверь интернет и обнови страницу.', true) } else {
@@ -10083,26 +10448,61 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (authStore) authOpts.storage = authStore;
     cloudClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { auth: authOpts });
     cloudClient.auth.onAuthStateChange(function(event, session) {
-      if (event === 'SIGNED_OUT') forgetRememberedDevice(); else if (session) rememberSession(session);
-      if (session && session.user) {
-        // Откладываем работу с базой, чтобы дождаться завершения колбэка авторизации Supabase.
-        setTimeout(function() {
-          if (!cloudUser || cloudUser.id !== session.user.id || !cloudReady) loadCloudForUser(session.user);
-        }, 0);
-      } else if (event === 'SIGNED_OUT') {
+      if (event === 'SIGNED_OUT') {
+        forgetRememberedDevice();
+        stopSyncForLogout();
         cloudReady = false;
         cloudUser = null;
         loadingUserId = null;
         setAppVisible(false);
         authMessage('Ты вышел из планера. Войди снова, чтобы продолжить.');
+        return
+      }
+      if (session) rememberSession(session);
+      if (session && session.user) {
+        // Откладываем работу с базой, чтобы дождаться завершения колбэка авторизации Supabase.
+        setTimeout(function() {
+          if (!cloudUser || cloudUser.id !== session.user.id || !cloudReady) loadCloudForUser(session.user);
+        }, 0);
       }
     });
+    function handleAuthStartupError(e) {
+      console.error('Ошибка авторизации:', e);
+      var rem = rememberedDevice();
+      if (rem) {
+        resumeRememberedDevice().then(function(restored) {
+          if (restored && restored.user) loadCloudForUser(restored.user);
+          else { setAppVisible(false); authMessage('Ошибка авторизации: ' + cloudErrText(e), true) }
+        });
+        return
+      }
+      authMessage('Ошибка авторизации: ' + cloudErrText(e), true)
+    }
     cloudClient.auth.getSession().then(function(r) {
       var sess = r && r.data && r.data.session;
       if (sess && sess.user) { rememberSession(sess); loadCloudForUser(sess.user); return null }
-      return resumeRememberedDevice().then(function(restored) { if (restored && restored.user) loadCloudForUser(restored.user);
-        else setAppVisible(false) });
-    }).catch(function(e) { console.error('Ошибка авторизации:', e); authMessage('Ошибка авторизации: ' + cloudErrText(e), true) });
+      return resumeRememberedDevice().then(function(restored) {
+        if (restored && restored.user) loadCloudForUser(restored.user);
+        else setAppVisible(false)
+      });
+    }).catch(handleAuthStartupError);
+    window.addEventListener('online', function() {
+      if (!cloudClient || !cloudUser) return;
+      syncNeedPull = true; clearRetry();
+      if (syncMeta && syncMeta.dirty) setCloudStatus('Ожидает синхронизации');
+      performSync('online')
+    });
+    window.addEventListener('offline', function() {
+      if (!cloudClient || !cloudUser) return;
+      syncNeedPull = true;
+      setOfflineStatus()
+    });
+    document.addEventListener('visibilitychange', function() {
+      if (document.hidden) return;
+      if (!cloudClient || !cloudUser) return;
+      syncNeedPull = true;
+      performSync('wake')
+    });
   }
 })();
 </script>
