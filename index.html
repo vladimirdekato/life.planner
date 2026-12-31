@@ -3580,6 +3580,63 @@ body{
 @media(max-width:760px){
   .today-view>.hero{margin-bottom:12px}
 }
+
+/* ===== Правки: трекер, мобильные привычки, календарь проектов ===== */
+
+/* Трекер: без внешней рамки фокуса; у кубика — только собственная обводка, пока нет отметки */
+.tr-check{-webkit-tap-highlight-color:transparent}
+.tr-check:focus,.tr-check:focus-visible,.tr-check:active{outline:none!important;box-shadow:none!important}
+.tr-check:not(.on){background:var(--card)!important;border:1.5px solid color-mix(in srgb,var(--tr-c,var(--accent)) 38%,var(--line-2))!important}
+.tr-check.on{outline:none!important}
+.tr-day.today{background:transparent!important;box-shadow:none!important}
+
+/* Мобильные привычки: только название и один квадратик для отметки */
+.hab-m{display:none}
+@media(max-width:760px){
+  .hab .scroll{display:none!important}
+  .hab .habit-month-nav{display:none!important}
+  .hab .ch{margin-bottom:10px}
+  .hab-m{display:grid;gap:8px;margin-top:2px}
+  .hab-m-row{display:flex;align-items:center;gap:10px;min-width:0}
+  .hab-m-row .hn{flex:1;min-width:0;margin:0;min-height:36px;padding:7px 12px;border-radius:13px;font-size:14px;line-height:1.35}
+  .hab .hab-m-row .hb.hab-m-check{flex:none;width:36px;height:36px;margin:0;border-radius:11px!important;font-size:16px}
+  .hab-m-empty{font-size:12px;line-height:1.4;color:var(--mut)}
+}
+
+/* Проекты: даты с публикациями заливаются цветом проекта, «сегодня» — только обводка */
+.pj-cal-shell .pj-cell.has-ev:not(.is-sel):not(.is-today),
+.pj-yday.has-ev:not(.is-sel):not(.is-today),
+.pj-mday.has-ev:not(.is-sel):not(.is-today){
+  background:var(--pc-bg,var(--pc,var(--accent)))!important;
+  color:var(--pc-ink,#fff)!important;
+  font-weight:600!important;
+  box-shadow:none!important;
+}
+.pj-cal-shell .pj-cell.has-ev:not(.is-sel):not(.is-today):hover,
+.pj-mday.has-ev:not(.is-sel):not(.is-today):hover,
+.pj-yday.has-ev:not(.is-sel):not(.is-today):hover{background:var(--pc-bg,var(--pc,var(--accent)))!important;filter:brightness(.95)}
+.pj-cal-shell .pj-cell.has-ev:not(.is-sel):not(.is-today) .pj-dnum,
+.pj-mday.has-ev:not(.is-sel):not(.is-today) .pj-mday-n{color:inherit!important;background:transparent!important;box-shadow:none!important}
+.pj-cal-shell .pj-cell.has-ev:not(.is-sel):not(.is-today) .pj-gdot,
+.pj-yday.has-ev:not(.is-sel):not(.is-today) .pj-gdot,
+.pj-mday.has-ev:not(.is-sel):not(.is-today) .pj-pdot{background:currentColor!important;opacity:.8!important;box-shadow:none!important}
+
+.pj-cal-shell .pj-cell.is-today:not(.is-sel),
+.pj-cal-card .pj-cell.is-today:not(.is-sel),
+.pj-pcard .pj-mday.is-today:not(.is-sel),
+.pj-yday.is-today:not(.is-sel),
+.pj-wday.is-today:not(.is-sel){
+  background:transparent!important;
+  box-shadow:inset 0 0 0 2px var(--accent)!important;
+  color:var(--ink)!important;
+  font-weight:600!important;
+}
+.pj-cal-shell .pj-cell.is-today:not(.is-sel) .pj-dnum,
+.pj-cal-card .pj-cell.is-today:not(.is-sel) .pj-dnum,
+.pj-pcard .pj-mday.is-today:not(.is-sel) .pj-mday-n{color:var(--ink)!important;background:transparent!important;box-shadow:none!important}
+
+/* Сегодня в календаре проекта: без заливки, но точки публикаций — цветом проекта */
+.pj-mday.is-today.has-ev:not(.is-sel) .pj-pdot{background:var(--pc,var(--accent))!important;opacity:1!important}
 </style>
 </head>
 <body>
@@ -4402,6 +4459,40 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     function fitHabitNames() { [].forEach.call(tb.querySelectorAll('.hn'), function(t) { t.style.height = 'auto';
         t.style.height = t.scrollHeight + 'px' }) }
     requestAnimationFrame(fitHabitNames);
+    /* Мобильная версия: только название привычки и один квадратик для отметки на выбранный (по умолчанию текущий) день */
+    var mDay = (sel.getFullYear() === y && sel.getMonth() === mo) ? sel.getDate() : ((now.getFullYear() === y && now.getMonth() === mo) ? now.getDate() : 1);
+    var mob = el('div', 'hab-m');
+    H.forEach(function(h, i) {
+      var row = el('div', 'hab-m-row'),
+        inp = document.createElement('textarea');
+      inp.className = 'hn hab-m-inp';
+      inp.rows = 1;
+      inp.maxLength = 40;
+      inp.value = h.name || '';
+      inp.placeholder = 'Название привычки';
+      inp.setAttribute('aria-label', 'Привычка ' + (i + 1));
+      inp.addEventListener('change', function() { h.name = inp.value.trim();
+        save();
+        keep(render) });
+      inp.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault();
+          inp.blur() } });
+      inp.addEventListener('input', function() { inp.style.height = 'auto';
+        inp.style.height = inp.scrollHeight + 'px' });
+      row.appendChild(inp);
+      var done = on(h.id, mDay),
+        cb = btn('hb hab-m-check', done ? '✓' : '', function() { toggle(h.id, mDay) }, (done ? 'Снять отметку' : 'Отметить') + ': ' + (h.name || 'Привычка') + ', ' + mDay + ' ' + MG[mo]);
+      cb.setAttribute('role', 'checkbox');
+      cb.setAttribute('aria-checked', String(done));
+      cb.dataset.habit = h.id;
+      cb.dataset.day = String(mDay);
+      if (!String(h.name || '').trim()) cb.disabled = true;
+      row.appendChild(cb);
+      mob.appendChild(row)
+    });
+    if (!H.length) mob.appendChild(el('div', 'hab-m-empty', 'Привычек пока нет — нажми «+ Привычка», чтобы добавить.'));
+    c.appendChild(mob);
+    requestAnimationFrame(function() { [].forEach.call(mob.querySelectorAll('.hn'), function(t) { t.style.height = 'auto';
+        t.style.height = t.scrollHeight + 'px' }) });
     return c
   }
 
@@ -8065,6 +8156,26 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
   function pjColorOk(v) { return /^#[0-9a-f]{6}$/i.test(v || '') }
   function pjColor(v, def) { return pjColorOk(v) ? String(v).toUpperCase() : (def || PJ_COLORS[0]) }
+  function pjEventColors(list) {
+    var cols = [];
+    (list || []).forEach(function(g) { var c = pjColor(g && (g.color || (g.rep && g.rep.color)), '#8E8E93'); if (cols.indexOf(c) < 0) cols.push(c) });
+    return cols
+  }
+  function pjEventInk(cols) {
+    if (!cols.length) return '#FFFFFF';
+    if (cols.length === 1) return bdyFg(cols[0]);
+    var r = 0, g = 0, b = 0;
+    cols.forEach(function(c) { r += parseInt(c.slice(1, 3), 16); g += parseInt(c.slice(3, 5), 16); b += parseInt(c.slice(5, 7), 16) });
+    var n = cols.length, avg = '#' + [r, g, b].map(function(v) { var x = Math.round(v / n); return (x < 16 ? '0' : '') + x.toString(16) }).join('');
+    return bdyFg(avg)
+  }
+  function pjApplyEventFill(node, list) {
+    var cols = pjEventColors(list);
+    if (!cols.length) return;
+    node.style.setProperty('--pc', cols[0]);
+    node.style.setProperty('--pc-bg', cols.length === 1 ? cols[0] : 'linear-gradient(135deg,' + cols.join(',') + ')');
+    node.style.setProperty('--pc-ink', pjEventInk(cols))
+  }
   function pjIconLabel(k) { var f = PJ_ICONS.filter(function(x) { return x[0] === k })[0]; return f ? f[1] : 'Чат' }
   function pjGuessIcon(name) {
     var s = String(name || '').toLowerCase();
@@ -8469,6 +8580,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           pick() } });
       cell.appendChild(el('span', 'pj-dnum', String(day)));
       if (list.length) {
+        pjApplyEventFill(cell, list);
         var dw = el('div', 'pj-gdots');
         list.forEach(function(g) { var dot = el('i', 'pj-gdot');
           dot.style.background = pjColor(g.color || (g.rep && g.rep.color), '#8E8E93');
@@ -8504,6 +8616,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         var b = btn('pj-yday' + (kk === todayKey ? ' is-today' : '') + (kk === selKey ? ' is-sel' : '') + (list.length ? ' has-ev' : ''), '', function() { pjAnchor = new Date(dt); pjSel = dt;
           pjMode = 'month'; render() }, pjFmtFull(dt) + ', публикаций: ' + list.length);
         b.dataset.date = kk;
+        if (list.length) pjApplyEventFill(b, list);
         b.appendChild(el('span', '', String(day)));
         if (list.length) {
           var dw = el('div', 'pj-gdots pj-gdots-sm');
@@ -8865,6 +8978,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       b.dataset.date = kk;
       b.style.setProperty('--pc', pjColor(pr.color, '#8E8E93'));
       b.style.setProperty('--pc-ink', bdyFg(pjColor(pr.color, '#8E8E93')));
+      if (cnt) b.style.setProperty('--pc-bg', pjColor(pr.color, '#8E8E93'));
       b.appendChild(el('span', 'pj-mday-n', String(day)));
       if (cnt) {
         var mdots = el('div', 'pj-dots');
@@ -9748,7 +9862,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var signout = document.createElement('button');
     signout.type = 'button';
     signout.textContent = 'Выйти';
-    signout.addEventListener('click', async function() { await cloudClient.auth.signOut(); });
+    signout.addEventListener('click', async function() { forgetRememberedDevice(); await cloudClient.auth.signOut(); });
     bar.appendChild(signout);
     nav.appendChild(bar);
   }
@@ -9831,6 +9945,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var r = await cloudClient.auth.signInWithPassword({ email: email, password: password });
       if (r.error) throw r.error;
       if (!r.data || !r.data.session || !r.data.user) throw new Error('Сервис не вернул активную сессию. Проверь почту и пароль.');
+      rememberSession(r.data.session);
       authMessage('Вход выполнен. Загружаю планер…');
       var ok = await loadCloudForUser(r.data.user);
       if (ok === false) return;
@@ -9860,24 +9975,53 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       if (r.data.session) { authMessage('Аккаунт создан. Открываю планер…') } else { authMessage('Аккаунт создан. Проверь почту и перейди по ссылке подтверждения, затем вернись сюда и войди.') }
     } catch (e) { console.error('Ошибка регистрации:', e); authMessage(cloudErrText(e), true) }
   });
+  /* Запоминание устройства: сессия Supabase хранится в localStorage, плюс резервная копия refresh-токена.
+     Пока пользователь сам не нажал «Выйти», устройство остаётся в аккаунте и после перезапуска браузера. */
+  var REMEMBER_KEY = 'life-planner-remember-device';
+  function rememberSession(session) {
+    if (!session || !session.refresh_token) return;
+    try { localStorage.setItem(REMEMBER_KEY, JSON.stringify({ refresh_token: session.refresh_token, access_token: session.access_token || '', email: (session.user && session.user.email) || '', savedAt: new Date().toISOString() })) } catch (e) {}
+  }
+  function forgetRememberedDevice() { try { localStorage.removeItem(REMEMBER_KEY) } catch (e) {} }
+  function rememberedDevice() { try { var raw = localStorage.getItem(REMEMBER_KEY), d = raw ? JSON.parse(raw) : null; return d && d.refresh_token ? d : null } catch (e) { return null } }
+  function authPersistentStorage() { try { var s = window.localStorage, k = '__lp_storage_check__'; s.setItem(k, '1'); s.removeItem(k); return s } catch (e) { return null } }
+  async function resumeRememberedDevice() {
+    if (!cloudClient || !cloudClient.auth || typeof cloudClient.auth.refreshSession !== 'function') return null;
+    var dev = rememberedDevice();
+    if (!dev) return null;
+    try {
+      var r = await cloudClient.auth.refreshSession({ refresh_token: dev.refresh_token });
+      if (r && r.data && r.data.session && r.data.session.user) { rememberSession(r.data.session); return r.data.session }
+      if (r && r.error) throw r.error;
+    } catch (e) { console.warn('Не удалось восстановить вход на устройстве:', e && e.message || e); forgetRememberedDevice() }
+    return null;
+  }
   if (!window.supabase || !window.supabase.createClient) { authMessage('Не загрузилась библиотека подключения. Проверь интернет и обнови страницу.', true) } else {
-    cloudClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    var authOpts = { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true };
+    var authStore = authPersistentStorage();
+    if (authStore) authOpts.storage = authStore;
+    cloudClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { auth: authOpts });
     cloudClient.auth.onAuthStateChange(function(event, session) {
+      if (event === 'SIGNED_OUT') forgetRememberedDevice(); else if (session) rememberSession(session);
       if (session && session.user) {
         // Откладываем работу с базой, чтобы дождаться завершения колбэка авторизации Supabase.
         setTimeout(function() {
           if (!cloudUser || cloudUser.id !== session.user.id || !cloudReady) loadCloudForUser(session.user);
         }, 0);
-      } else {
+      } else if (event === 'SIGNED_OUT') {
         cloudReady = false;
         cloudUser = null;
         loadingUserId = null;
         setAppVisible(false);
-        if (event === 'SIGNED_OUT') authMessage('Ты вышел из планера. Войди снова, чтобы продолжить.');
+        authMessage('Ты вышел из планера. Войди снова, чтобы продолжить.');
       }
     });
-    cloudClient.auth.getSession().then(function(r) { if (r.data && r.data.session) loadCloudForUser(r.data.session.user);
-      else setAppVisible(false) }).catch(function(e) { console.error('Ошибка авторизации:', e); authMessage('Ошибка авторизации: ' + cloudErrText(e), true) });
+    cloudClient.auth.getSession().then(function(r) {
+      var sess = r && r.data && r.data.session;
+      if (sess && sess.user) { rememberSession(sess); loadCloudForUser(sess.user); return null }
+      return resumeRememberedDevice().then(function(restored) { if (restored && restored.user) loadCloudForUser(restored.user);
+        else setAppVisible(false) });
+    }).catch(function(e) { console.error('Ошибка авторизации:', e); authMessage('Ошибка авторизации: ' + cloudErrText(e), true) });
   }
 })();
 </script>
