@@ -4012,8 +4012,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   function mergeStates(base, local, remote) { return normalizeState(mergeValues(base || undefined, local, remote)) }
 
   function loadSyncMeta() {
-    try { var m = JSON.parse(localStorage.getItem(SYNC_META_KEY) || 'null'); if (m && typeof m === 'object') return { userId: m.userId || '', dirty: !!m.dirty, syncedAt: m.syncedAt || '', cloudUpdatedAt: m.cloudUpdatedAt || '' } } catch (e) {}
-    return { userId: '', dirty: false, syncedAt: '', cloudUpdatedAt: '' }
+    try { var m = JSON.parse(localStorage.getItem(SYNC_META_KEY) || 'null'); if (m && typeof m === 'object') return { userId: m.userId || '', dirty: !!m.dirty, syncedAt: m.syncedAt || '', cloudUpdatedAt: m.cloudUpdatedAt || '', epoch: m.epoch ? String(m.epoch) : '', pendingAbsentPush: !!m.pendingAbsentPush } } catch (e) {}
+    return { userId: '', dirty: false, syncedAt: '', cloudUpdatedAt: '', epoch: '', pendingAbsentPush: false }
   }
   function writeSyncMeta() { try { localStorage.setItem(SYNC_META_KEY, JSON.stringify(syncMeta)) } catch (e) {} }
   function readSyncBase() { try { var raw = localStorage.getItem(SYNC_BASE_KEY), b = raw ? JSON.parse(raw) : null; return b && typeof b === 'object' ? b : null } catch (e) { return null } }
@@ -4028,11 +4028,45 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
   function setOfflineStatus() { setCloudStatus('Офлайн — изменения сохраняются на устройстве', false, 'Данные сохранены на устройстве. Синхронизация повторится автоматически, когда появится интернет.') }
 
+  /* Поколение данных (epoch): меняется только при полном сбросе/создании чистой копии.
+     Хранится в sync-meta локально и в data.__sync.epoch в облачной записи. */
+  function currentEpoch() { return syncMeta && syncMeta.epoch ? String(syncMeta.epoch) : '' }
+  function epochNum(e) { var n = parseInt(e, 10); return isFinite(n) ? n : 0 }
+  function nextEpoch() { var n = Date.now(), cur = epochNum(currentEpoch()); if (n <= cur) n = cur + 1; return String(n) }
+  function remoteEpochOf(row) { try { return row && row.data && row.data.__sync && row.data.__sync.epoch ? String(row.data.__sync.epoch) : '' } catch (e) { return '' } }
+  function cleanStateNorm() { return normalizeState({}) }
+  function wipeLocalUserKeys() {
+    try { localStorage.removeItem(KEY); localStorage.removeItem(SYNC_BASE_KEY); localStorage.removeItem(SYNC_META_KEY) } catch (e) {}
+  }
+  /* Полный сброс пользовательских данных на устройстве: чистим только данные планера,
+     не трогая сессию Supabase, запомненное устройство и оформление. */
+  function applyCleanReset(epoch) {
+    wipeLocalUserKeys();
+    S = cleanStateNorm();
+    try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) {}
+    syncBase = null;
+    syncMeta = { userId: cloudUser ? cloudUser.id : (syncMeta ? syncMeta.userId : ''), dirty: true, syncedAt: '', cloudUpdatedAt: '', epoch: epoch || nextEpoch(), pendingAbsentPush: true };
+    writeSyncMeta();
+    try { render() } catch (e) { console.error('Ошибка отрисовки после сброса:', e) }
+  }
+  /* В облаке более новое поколение (данные удалили и создали заново на другом устройстве):
+     старую локальную копию выбрасываем целиком, принимаем облачное состояние. */
+  function applyRemoteReset(rec) {
+    wipeLocalUserKeys();
+    S = normalizeState(cloudClone(rec.merged));
+    try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) {}
+    syncBase = cloudClone(S); writeSyncBase(syncBase);
+    syncMeta = { userId: cloudUser ? cloudUser.id : (syncMeta ? syncMeta.userId : ''), dirty: false, syncedAt: rec.remoteAt || '', cloudUpdatedAt: rec.remoteAt || '', epoch: rec.remoteEpoch || '', pendingAbsentPush: false };
+    writeSyncMeta();
+    lastCloudUpdatedAt = rec.remoteAt || '';
+    try { render() } catch (e) { console.error('Ошибка отрисовки после сброса из облака:', e) }
+  }
+
   function prepareSyncForUser(user) {
     if (!user) return;
     if (!syncMeta) syncMeta = loadSyncMeta();
     if (syncMeta.userId !== user.id) {
-      syncMeta = { userId: user.id, dirty: false, syncedAt: '', cloudUpdatedAt: '' };
+      syncMeta = { userId: user.id, dirty: false, syncedAt: '', cloudUpdatedAt: '', epoch: '', pendingAbsentPush: false };
       syncBase = null;
       writeSyncBase(null);
       writeSyncMeta()
@@ -4057,6 +4091,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   async function pushCloudState(state, stamp) {
     if (!cloudClient || !cloudUser) throw new Error('Нет подключения к аккаунту');
     var payload = JSON.parse(JSON.stringify(state));
+    var ep = currentEpoch();
+    if (ep) payload.__sync = { epoch: ep, at: stamp || new Date().toISOString() };
     var res = await cloudTimeout(cloudClient.from('planner_data').upsert({ user_id: cloudUser.id, data: payload, updated_at: stamp }, { onConflict: 'user_id' }), 'запрос сохранения не завершился за 15 секунд');
     if (res && res.error) throw res.error;
     return stamp
@@ -4066,9 +4102,29 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var localNorm = currentStateNorm();
     var remote = remoteRow && remoteRow.data ? normalizeState(remoteRow.data) : null;
     var remoteAt = remoteRow ? (remoteRow.updated_at || '') : '';
+    var remoteEpoch = remoteEpochOf(remoteRow);
+    var localEpoch = currentEpoch();
     var base = syncBase && isPlainObj(syncBase) ? syncBase : null;
     var dirty = !!(syncMeta && syncMeta.dirty) || !!(base && !sameValue(localNorm, base));
-    if (!remote) return { merged: localNorm, push: true, baseAfter: null, remote: null, remoteAt: '', dirty: true };
+    if (!remote) {
+      /* Запись в облаке отсутствует. Это НЕ команда «залить локальную копию обратно»:
+         если сброс уже начат и ждёт отправки (pendingAbsentPush), досылаем только текущее чистое/новое состояние;
+         иначе считаем, что облачные данные удалены (или аккаунт новый) — полностью сбрасываем локальную копию. */
+      if (syncMeta && syncMeta.pendingAbsentPush && localEpoch) {
+        return { merged: localNorm, push: true, baseAfter: null, remote: null, remoteAt: '', dirty: true, absentPending: true }
+      }
+      return { cleanReset: true, newEpoch: nextEpoch(), merged: cleanStateNorm(), push: true, baseAfter: null, remote: null, remoteAt: '', dirty: true }
+    }
+    /* В облаке другое поколение данных этого пользователя. */
+    if (remoteEpoch && remoteEpoch !== localEpoch) {
+      if (epochNum(remoteEpoch) > epochNum(localEpoch)) {
+        return { merged: remote, push: false, baseAfter: remote, remote: remote, remoteAt: remoteAt, dirty: false, remoteReset: true, remoteEpoch: remoteEpoch }
+      }
+      return { merged: localNorm, push: true, baseAfter: remote, remote: remote, remoteAt: remoteAt, dirty: true, localResetWins: true }
+    }
+    if (localEpoch && !remoteEpoch) {
+      return { merged: localNorm, push: true, baseAfter: remote, remote: remote, remoteAt: remoteAt, dirty: true, localResetWins: true }
+    }
     if (!base) {
       if (!dirty) return { merged: remote, push: false, baseAfter: remote, remote: remote, remoteAt: remoteAt, dirty: false, fromRemote: true };
       var m0 = mergeStates(undefined, localNorm, remote);
@@ -4116,14 +4172,24 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
   async function handleRemoteRow(row) {
     if (!cloudUser || !row || !row.data) return;
+    var remoteEpoch = remoteEpochOf(row), localEpoch = currentEpoch();
+    if (remoteEpoch && remoteEpoch !== localEpoch) {
+      if (epochNum(remoteEpoch) > epochNum(localEpoch)) {
+        applyRemoteReset({ merged: normalizeState(row.data), remoteAt: row.updated_at || '', remoteEpoch: remoteEpoch });
+        setCloudStatus('Обновлено с другого устройства');
+        return
+      }
+      syncNeedPull = true; scheduleCloudSync(80);
+      return
+    }
     var remote = normalizeState(row.data), remoteAt = row.updated_at || '';
     var localNorm = currentStateNorm();
-    if (sameValue(localNorm, remote)) { syncBase = remote; writeSyncBase(remote); syncMeta.dirty = false; syncMeta.cloudUpdatedAt = remoteAt; writeSyncMeta(); lastCloudUpdatedAt = remoteAt; return }
+    if (sameValue(localNorm, remote)) { syncBase = remote; writeSyncBase(remote); syncMeta.dirty = false; syncMeta.pendingAbsentPush = false; syncMeta.cloudUpdatedAt = remoteAt; writeSyncMeta(); lastCloudUpdatedAt = remoteAt; return }
     var base = syncBase && isPlainObj(syncBase) ? syncBase : null;
     var dirty = !!(syncMeta && syncMeta.dirty) || !!(base && !sameValue(localNorm, base));
     if (!dirty) {
       applyStateLocal(remote);
-      syncBase = remote; writeSyncBase(remote); syncMeta.dirty = false; syncMeta.cloudUpdatedAt = remoteAt; writeSyncMeta();
+      syncBase = remote; writeSyncBase(remote); syncMeta.dirty = false; syncMeta.pendingAbsentPush = false; syncMeta.epoch = remoteEpoch || syncMeta.epoch || ''; syncMeta.cloudUpdatedAt = remoteAt; writeSyncMeta();
       lastCloudUpdatedAt = remoteAt;
       setCloudStatus('Обновлено с другого устройства');
       return
@@ -4135,7 +4201,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       setCloudStatus('Сохранение…');
       await performSync('realtime-merge')
     } else {
-      syncBase = merged; writeSyncBase(merged); syncMeta.dirty = false; syncMeta.cloudUpdatedAt = remoteAt; writeSyncMeta();
+      syncBase = merged; writeSyncBase(merged); syncMeta.dirty = false; syncMeta.pendingAbsentPush = false; syncMeta.cloudUpdatedAt = remoteAt; writeSyncMeta();
       lastCloudUpdatedAt = remoteAt;
       setCloudStatus('Обновлено с другого устройства')
     }
@@ -4158,44 +4224,41 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (typeof navigator !== 'undefined' && navigator.onLine === false) { syncNeedPull = true; setOfflineStatus(); ensureRetry(5000); return false }
     syncRunning = true; syncAgain = false;
     try {
-      var localNorm = currentStateNorm();
-      var base = syncBase && isPlainObj(syncBase) ? syncBase : null;
-      var dirty = !!(syncMeta && syncMeta.dirty) || !!(base && !sameValue(localNorm, base));
-      var needPull = syncNeedPull || !syncLoadedOnce || !base || reason === 'online' || reason === 'retry' || reason === 'wake' || reason === 'realtime-merge';
-      if (!needPull) {
-        if (!dirty) { setCloudStatus('Синхронизировано'); return true }
-        var stamp = new Date().toISOString();
-        await pushCloudState(localNorm, stamp);
-        lastCloudUpdatedAt = stamp;
-        syncBase = localNorm; writeSyncBase(syncBase);
-        syncMeta.dirty = !sameValue(currentStateNorm(), localNorm);
-        syncMeta.syncedAt = stamp; syncMeta.cloudUpdatedAt = stamp; writeSyncMeta();
-        syncLoadedOnce = true; syncNeedPull = false;
-        ensureRealtimeChannel(); startPeriodicSync();
-        if (syncMeta.dirty) { setCloudStatus('Сохранение…'); scheduleCloudSync(250) } else setCloudStatus('Синхронизировано');
-        if (pendingRemoteRow) { pendingRemoteRow = null; syncNeedPull = true; scheduleCloudSync(80) }
-        return true
-      }
+      /* Всегда сверяемся с облаком перед отправкой: так мы замечаем и удаление записи, и сброс с другого устройства. */
       var row = await fetchCloudRow();
       var rec = reconcileWithRemote(row);
+      if (rec.cleanReset) {
+        applyCleanReset(rec.newEpoch);
+        rec = { merged: currentStateNorm(), push: true, baseAfter: null, remote: null, remoteAt: '', dirty: true, cleanReset: true };
+      }
+      if (rec.remoteReset) {
+        applyRemoteReset(rec);
+        syncLoadedOnce = true; syncNeedPull = false;
+        setCloudStatus('Синхронизировано');
+        ensureRealtimeChannel(); startPeriodicSync(); clearRetry();
+        return true
+      }
       syncBase = rec.baseAfter; writeSyncBase(syncBase);
       if (!sameValue(currentStateNorm(), rec.merged)) applyStateLocal(rec.merged);
       if (!rec.push) {
         syncBase = rec.merged; writeSyncBase(syncBase);
-        syncMeta.dirty = false; syncMeta.cloudUpdatedAt = rec.remoteAt || ''; writeSyncMeta();
+        syncMeta.dirty = false; syncMeta.pendingAbsentPush = false; syncMeta.cloudUpdatedAt = rec.remoteAt || ''; writeSyncMeta();
         if (rec.remoteAt) lastCloudUpdatedAt = rec.remoteAt;
         syncLoadedOnce = true; syncNeedPull = false;
         setCloudStatus(reason === 'realtime-merge' ? 'Обновлено с другого устройства' : 'Синхронизировано');
         ensureRealtimeChannel(); startPeriodicSync(); clearRetry();
         return true
       }
-      syncMeta.dirty = true; writeSyncMeta();
+      syncMeta.dirty = true;
+      if (rec.baseAfter === null) syncMeta.pendingAbsentPush = true;
+      writeSyncMeta();
       var stamp2 = new Date().toISOString();
       if (reason === 'online' || reason === 'retry' || reason === 'wake') setCloudStatus('Ожидает синхронизации');
       await pushCloudState(rec.merged, stamp2);
       lastCloudUpdatedAt = stamp2;
       syncBase = rec.merged; writeSyncBase(syncBase);
       syncMeta.dirty = !sameValue(currentStateNorm(), rec.merged);
+      syncMeta.pendingAbsentPush = false;
       syncMeta.syncedAt = stamp2; syncMeta.cloudUpdatedAt = stamp2; writeSyncMeta();
       syncLoadedOnce = true; syncNeedPull = false;
       ensureRealtimeChannel(); startPeriodicSync(); clearRetry();
@@ -10303,6 +10366,20 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       try {
         var row = await fetchCloudRow();
         var rec = reconcileWithRemote(row);
+        if (rec.cleanReset) {
+          applyCleanReset(rec.newEpoch);
+          rec = { merged: currentStateNorm(), push: true, baseAfter: null, remote: null, remoteAt: '', dirty: true };
+        }
+        if (rec.remoteReset) {
+          applyRemoteReset(rec);
+          localPreviewOpen = false;
+          syncLoadedOnce = true; syncNeedPull = false;
+          cloudReady = true; loadingUserId = null;
+          addAccountBar(); setAppVisible(true);
+          setCloudStatus('Синхронизировано');
+          ensureRealtimeChannel(); startPeriodicSync(); clearRetry();
+          return true
+        }
         syncBase = rec.baseAfter; writeSyncBase(syncBase);
         if (!sameValue(currentStateNorm(), rec.merged)) applyStateLocal(rec.merged, false);
         if (rec.push) {
@@ -10326,10 +10403,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           lastCloudUpdatedAt = stamp;
           syncBase = rec.merged; writeSyncBase(syncBase);
           syncMeta.dirty = !sameValue(currentStateNorm(), rec.merged);
+          syncMeta.pendingAbsentPush = false;
           syncMeta.syncedAt = stamp; syncMeta.cloudUpdatedAt = stamp; writeSyncMeta()
         } else {
           syncBase = rec.merged; writeSyncBase(syncBase);
-          syncMeta.dirty = false; syncMeta.cloudUpdatedAt = rec.remoteAt || ''; writeSyncMeta();
+          syncMeta.dirty = false; syncMeta.pendingAbsentPush = false; syncMeta.cloudUpdatedAt = rec.remoteAt || ''; writeSyncMeta();
           lastCloudUpdatedAt = rec.remoteAt || ''
         }
         localPreviewOpen = false;
