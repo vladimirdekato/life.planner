@@ -3862,7 +3862,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     syncNeedPull = false,
     pendingRemoteRow = null,
     syncRetryDelay = 5000,
-    syncPeriodicTimer = null;
+    syncPeriodicTimer = null,
+    localPreviewOpen = false;
 
   function cloudSafe(v) {
     return String(v == null ? '' : v).replace(/eyJ[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}/g, '[токен скрыт]').replace(/Bearer\s+[A-Za-z0-9._\-]+/gi, 'Bearer [скрыт]')
@@ -4037,7 +4038,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       writeSyncMeta()
     } else {
       syncBase = readSyncBase();
-      if (syncBase) { try { if (!sameValue(currentStateNorm(), syncBase)) syncMeta.dirty = true } catch (e) {} }
+      if (syncBase) { try { if (!sameValue(currentStateNorm(), syncBase)) { syncMeta.dirty = true; writeSyncMeta() } } catch (e) {} }
     }
     pendingRemoteRow = null;
     syncLoadedOnce = false;
@@ -10292,7 +10293,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       cloudUser = user;
       cloudReady = false;
       prepareSyncForUser(user);
-      setAppVisible(false);
+      if (!localPreviewOpen) setAppVisible(false);
       authMessage('Загружаю данные из облака…');
       var localExists = hasLocalState();
       if (typeof navigator !== 'undefined' && navigator.onLine === false && localExists) {
@@ -10312,6 +10313,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           } catch (pushErr) {
             var pcls = cloudClassify(pushErr), pfull = cloudErrText(pushErr);
             var poffline = (typeof navigator !== 'undefined' && navigator.onLine === false) || pcls.kind === 'network' || pcls.kind === 'timeout';
+            localPreviewOpen = false;
             cloudReady = true; loadingUserId = null;
             syncLoadedOnce = false; syncNeedPull = true;
             addAccountBar(); setAppVisible(true);
@@ -10330,6 +10332,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           syncMeta.dirty = false; syncMeta.cloudUpdatedAt = rec.remoteAt || ''; writeSyncMeta();
           lastCloudUpdatedAt = rec.remoteAt || ''
         }
+        localPreviewOpen = false;
         syncLoadedOnce = true; syncNeedPull = false;
         cloudReady = true; loadingUserId = null;
         addAccountBar();
@@ -10346,6 +10349,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           return true
         }
         console.error('Ошибка загрузки планера из облака:', e && (e.stack || e.message) || e);
+        localPreviewOpen = false;
         loadingUserId = null; cloudReady = false; setAppVisible(false);
         authMessage('Не удалось открыть планер: ' + cloudErrText(e), true);
         return false
@@ -10354,6 +10358,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     return cloudLoadPromise
   }
   function openOfflineFallback(user) {
+    localPreviewOpen = false;
     loadingUserId = null;
     cloudUser = user;
     cloudReady = true;
@@ -10372,7 +10377,28 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     syncRunning = false; syncAgain = false; pendingRemoteRow = null;
     if (cloudChannel && cloudClient) { try { cloudClient.removeChannel(cloudChannel) } catch (e) {} }
     cloudChannel = null;
-    syncLoadedOnce = false; syncNeedPull = false
+    syncLoadedOnce = false; syncNeedPull = false;
+    localPreviewOpen = false
+  }
+  /* Если на устройстве уже есть сохранённый вход — сразу показываем планер из локальной копии,
+     не показывая форму пароля, пока в фоне проверяется сессия и идёт синхронизация. */
+  function authHasStoredSession() {
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && /^sb-.*-auth-token$/.test(k) && localStorage.getItem(k)) return true } } catch (e) {}
+    return false
+  }
+  function openLocalPreview() {
+    if (localPreviewOpen || !hasLocalState()) return;
+    localPreviewOpen = true;
+    addAccountBar();
+    setAppVisible(true);
+    setCloudStatus('Загрузка…', false, 'Проверяю вход и синхронизацию…');
+    try { render() } catch (e) { console.error('Ошибка предпросмотра локальных данных:', e) }
+  }
+  function closeLocalPreview(msg, isErr) {
+    if (!localPreviewOpen) return;
+    localPreviewOpen = false;
+    setAppVisible(false);
+    if (msg) authMessage(msg, !!isErr)
   }
   async function handleLogin(e) {
     e.preventDefault();
@@ -10456,6 +10482,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       if (event === 'SIGNED_OUT') {
         forgetRememberedDevice();
         stopSyncForLogout();
+        localPreviewOpen = false;
         cloudReady = false;
         cloudUser = null;
         loadingUserId = null;
@@ -10477,18 +10504,19 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       if (rem) {
         resumeRememberedDevice().then(function(restored) {
           if (restored && restored.user) loadCloudForUser(restored.user);
-          else { setAppVisible(false); authMessage('Ошибка авторизации: ' + cloudErrText(e), true) }
+          else { closeLocalPreview('Ошибка авторизации: ' + cloudErrText(e), true); setAppVisible(false); authMessage('Ошибка авторизации: ' + cloudErrText(e), true) }
         });
         return
       }
       authMessage('Ошибка авторизации: ' + cloudErrText(e), true)
     }
+    if (hasLocalState() && (rememberedDevice() || authHasStoredSession())) openLocalPreview();
     cloudClient.auth.getSession().then(function(r) {
       var sess = r && r.data && r.data.session;
       if (sess && sess.user) { rememberSession(sess); loadCloudForUser(sess.user); return null }
       return resumeRememberedDevice().then(function(restored) {
         if (restored && restored.user) loadCloudForUser(restored.user);
-        else setAppVisible(false)
+        else { closeLocalPreview('Войди в аккаунт снова.', true); setAppVisible(false) }
       });
     }).catch(handleAuthStartupError);
     window.addEventListener('online', function() {
